@@ -2,139 +2,208 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Mail, MessageSquare } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { scrollToSection } from './SmoothScrollProvider';
+import { scrollToSection, scrollToWorld } from './SmoothScrollProvider';
 import { useSceneStore } from '@/store/useSceneStore';
-import { MagneticButton } from './MagneticButton';
-
-const NAV_ITEMS = [
-  { id: 'approach', label: 'Approach' },
-  { id: 'capabilities', label: 'Capabilities' },
-  { id: 'industries', label: 'Industries' },
-  { id: 'ai-planning', label: 'AI Plan' },
-  { id: 'integrations', label: 'Delivery' },
-  { id: 'stack', label: 'Stack' },
-];
+import { WORLD_BEATS } from '@/data/worlds';
+import { CONTACT_EMAIL, CONTACT_PHONE, WHATSAPP_URL } from '@/lib/utils';
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [inDock, setInDock] = useState(false);
   const setBriefOpen = useSceneStore((s) => s.setBriefOpen);
   const activeChapter = useSceneStore((s) => s.activeChapter);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 48);
+    const onScroll = () => {
+      const stage = document.getElementById('flight-stage');
+      if (stage) {
+        setInDock(stage.getBoundingClientRect().bottom < 96);
+      } else {
+        setInDock(window.scrollY > 40);
+      }
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleNav = (id: string) => {
-    setMobileOpen(false);
-    scrollToSection(id);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
+  const jumpWorld = (idx: number) => {
+    setMenuOpen(false);
+    scrollToWorld(idx);
   };
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 sm:px-6 sm:pt-5">
+      {/* Fully transparent header — stays above the menu overlay (z-[70]) and below drawers (z-[80]) */}
+      <header
+        className={`fixed inset-x-0 top-0 z-[75] transition-all duration-500 ${
+          menuOpen
+            ? 'bg-transparent'
+            : inDock
+              ? 'bg-[#0a0c10]/35 backdrop-blur-xl'
+              : 'bg-transparent'
+        }`}
+      >
         <nav
           aria-label="Primary navigation"
-          className={`flex w-full max-w-6xl items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-500 sm:px-5 ${
-            scrolled
-              ? 'border-white/14 bg-[#090a16]/78 shadow-[0_18px_50px_-16px_rgba(0,0,0,0.85)] backdrop-blur-2xl'
-              : 'border-white/[0.08] bg-[#06060c]/40 backdrop-blur-md'
-          }`}
+          className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-5 py-4 sm:px-9 sm:py-5"
         >
+          {/* Authentic original InfiniteSol logo — completely untouched colors */}
           <button
             type="button"
-            onClick={() => handleNav('hero')}
-            className="group cursor-pointer focus-visible:outline-none"
+            onClick={() => jumpWorld(0)}
+            className="group cursor-pointer rounded-full px-1 py-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] focus-visible:outline-none"
             aria-label="InfiniteSol Home"
           >
             <BrandLogo />
           </button>
 
-          <div className="hidden items-center gap-1 lg:flex">
-            {NAV_ITEMS.map((item, idx) => {
-              const isActive = activeChapter === idx + 1;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNav(item.id)}
-                  className={`relative cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
-                    isActive ? 'text-ink' : 'text-muted hover:text-ink'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-full border border-white/12 bg-white/[0.07]"
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <MagneticButton
-              variant="ghost"
-              cursorHint="BRIEF"
-              onClick={() => setBriefOpen(true)}
-              className="hidden px-4 py-2 text-xs sm:inline-flex"
+          {/* Right cluster matching reference: round icon + LET'S TALK • + white MENU •• pill */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <a
+              href={`mailto:${CONTACT_EMAIL}?subject=Project%20enquiry`}
+              aria-label="Email InfiniteSol"
+              className="hidden h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a0c10] shadow-md transition-transform duration-300 hover:scale-105 sm:flex"
             >
-              Start a project
-              <ArrowUpRight className="h-3.5 w-3.5 text-glacier" />
-            </MagneticButton>
+              <Mail className="h-4 w-4" />
+            </a>
+
             <button
               type="button"
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-label="Toggle menu"
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-ink lg:hidden"
+              onClick={() => {
+                setMenuOpen(false);
+                setBriefOpen(true);
+              }}
+              className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md transition hover:border-white/40 hover:bg-white/[0.16]"
             >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              <span>Let&apos;s Talk</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-[#0097d9]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-expanded={menuOpen}
+              aria-label="Toggle navigation menu"
+              className="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#f2f4f8] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0a0c10] transition hover:bg-white"
+            >
+              <span>{menuOpen ? 'Close' : 'Menu'}</span>
+              <span className="flex items-center gap-1" aria-hidden="true">
+                <span className={`h-1.5 w-1.5 rounded-full bg-[#0a0c10] transition-transform ${menuOpen ? 'translate-x-1' : ''}`} />
+                <span className={`h-1.5 w-1.5 rounded-full bg-[#0a0c10] transition-transform ${menuOpen ? '-translate-x-1' : ''}`} />
+              </span>
             </button>
           </div>
         </nav>
       </header>
 
+      {/* Full-screen cinema menu overlay */}
       <AnimatePresence>
-        {mobileOpen && (
+        {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-x-4 top-20 z-50 rounded-3xl border border-white/15 bg-[#0a0b17]/95 p-6 backdrop-blur-2xl lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28 }}
+            className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#0a0c10]/96 px-6 py-24 backdrop-blur-2xl sm:px-14"
           >
-            <div className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNav(item.id)}
-                  className="flex cursor-pointer items-center justify-between rounded-2xl px-4 py-3 text-left text-base font-medium text-ink transition hover:bg-white/[0.06]"
-                >
-                  <span>{item.label}</span>
-                  <span className="font-mono text-xs text-glacier">0{idx + 2}</span>
-                </button>
-              ))}
+            <div className="mx-auto grid w-full max-w-6xl gap-12 md:grid-cols-12">
+              <div className="md:col-span-8">
+                <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-slate-400">
+                  InfiniteSol Capabilities
+                </span>
+                <div className="mt-6 divide-y divide-white/10">
+                  {WORLD_BEATS.map((beat, idx) => {
+                    const active = activeChapter === idx;
+                    return (
+                      <motion.button
+                        key={beat.id}
+                        type="button"
+                        initial={{ opacity: 0, x: -24 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: idx * 0.045 }}
+                        onClick={() => jumpWorld(idx)}
+                        className="group flex w-full cursor-pointer items-center justify-between py-4 text-left"
+                      >
+                        <span className="flex items-baseline gap-5">
+                          <span className="font-mono text-xs tracking-[0.2em] text-slate-500 group-hover:text-[#0097d9]">
+                            {beat.index}
+                          </span>
+                          <span
+                            className={`font-display text-3xl font-bold tracking-[-0.03em] transition-all sm:text-5xl ${
+                              active
+                                ? 'italic text-[#5cc8f5]'
+                                : 'text-[#f2f4f8] group-hover:translate-x-2 group-hover:italic group-hover:text-white'
+                            }`}
+                          >
+                            {beat.label}
+                          </span>
+                        </span>
+                        <ArrowUpRight className="h-5 w-5 text-slate-500 transition group-hover:text-[#0097d9]" />
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-end gap-8 md:col-span-4">
+                <div className="space-y-3">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
+                    More on this page
+                  </span>
+                  <div className="flex flex-col items-start gap-2.5 text-lg font-medium text-slate-300">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        scrollToSection('integrations');
+                      }}
+                      className="cursor-pointer transition hover:text-white"
+                    >
+                      Integrations &amp; Delivery →
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        scrollToSection('stack');
+                      }}
+                      className="cursor-pointer transition hover:text-white"
+                    >
+                      Tech Stack &amp; Careers →
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-2 border-t border-white/10 pt-6 text-sm text-slate-400">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
+                    Dubai · Coimbatore
+                  </p>
+                  <p className="text-white">{CONTACT_EMAIL}</p>
+                  <p>{CONTACT_PHONE}</p>
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 pt-2 text-[#5cc8f5] hover:underline"
+                  >
+                    <MessageSquare className="h-3.5 w-3.5" />
+                    WhatsApp direct
+                  </a>
+                </div>
+              </div>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                setBriefOpen(true);
-              }}
-              className="mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#6e56ff] to-[#22f0d8] py-3.5 text-sm font-semibold text-[#06060c]"
-            >
-              Start a project
-              <ArrowUpRight className="h-4 w-4" />
-            </button>
           </motion.div>
         )}
       </AnimatePresence>

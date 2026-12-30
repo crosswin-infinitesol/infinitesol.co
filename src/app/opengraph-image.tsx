@@ -19,8 +19,8 @@ export default function OpenGraphImage() {
           justifyContent: 'space-between',
           padding: '72px 80px',
           background:
-            'radial-gradient(circle at 78% 35%, rgba(110, 86, 255, 0.42) 0%, rgba(34, 240, 216, 0.14) 36%, #06060c 72%)',
-          color: '#f4f5f8',
+            'radial-gradient(ellipse at 50% 0%, rgba(242, 244, 248, 0.22) 0%, rgba(0, 151, 217, 0.14) 36%, #0a0c10 74%)',
+          color: '#f2f4f8',
           fontFamily: 'system-ui, sans-serif',
         }}
       >
@@ -34,28 +34,19 @@ export default function OpenGraphImage() {
             letterSpacing: '-0.04em',
           }}
         >
-          <span
-            style={{
-              width: 18,
-              height: 18,
-              borderRadius: '999px',
-              background: 'linear-gradient(135deg, #6e56ff 0%, #22f0d8 100%)',
-              display: 'flex',
-            }}
-          />
-          <span>
-            infinite<span style={{ color: '#22f0d8' }}>sol</span>
-          </span>
+          <span style={{ color: '#838587' }}>infinite</span>
+          <span style={{ color: '#0097d9', marginLeft: '-14px' }}>sol</span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', maxWidth: 880 }}>
           <div
             style={{
-              fontSize: 72,
-              fontWeight: 800,
+              fontSize: 70,
+              fontWeight: 700,
               lineHeight: 1.02,
-              letterSpacing: '-0.04em',
+              letterSpacing: '-0.03em',
               marginBottom: 24,
+              textTransform: 'uppercase',
             }}
           >
             Software for the way your business works
@@ -63,7 +54,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: 28,
-              color: '#98a0b8',
+              color: '#98a2b3',
               lineHeight: 1.4,
             }}
           >
@@ -76,13 +67,13 @@ export default function OpenGraphImage() {
             display: 'flex',
             justifyContent: 'space-between',
             fontSize: 22,
-            color: '#98a0b8',
-            borderTop: '1px solid rgba(180, 190, 255, 0.16)',
+            color: '#98a2b3',
+            borderTop: '1px solid rgba(255, 255, 255, 0.12)',
             paddingTop: 24,
           }}
         >
           <span>Dubai Internet City · Coimbatore, India</span>
-          <span style={{ color: '#22f0d8' }}>infinitesol.co</span>
+          <span style={{ color: '#5cc8f5' }}>infinitesol.co</span>
         </div>
       </div>
     ),

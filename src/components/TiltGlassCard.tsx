@@ -16,7 +16,7 @@ interface TiltGlassCardProps {
 export function TiltGlassCard({
   children,
   className,
-  accent = '#6e56ff',
+  accent = '#0097d9',
   cursorHint = 'OPEN',
   onClick,
   onHoverChange,
@@ -31,9 +31,9 @@ export function TiltGlassCard({
     const rect = el.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    const rx = (0.5 - py) * 9;
-    const ry = (px - 0.5) * 9;
-    el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(6px)`;
+    const rx = (0.5 - py) * 6;
+    const ry = (px - 0.5) * 6;
+    el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(4px)`;
     setSpot({ x: px * 100, y: py * 100, active: true });
   };
 
@@ -44,9 +44,7 @@ export function TiltGlassCard({
 
   const handleLeave = () => {
     const el = ref.current;
-    if (el) {
-      el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
-    }
+    if (el) el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
     setSpot((s) => ({ ...s, active: false }));
     onHoverChange?.(false);
     setCursorLabel('');
@@ -73,23 +71,19 @@ export function TiltGlassCard({
       onPointerLeave={handleLeave}
       className={cn(
         'glass-panel group relative overflow-hidden rounded-3xl transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform',
-        onClick && 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glacier/70',
+        onClick && 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0097d9]/60',
         className
       )}
       style={{
-        borderColor: spot.active ? `${accent}70` : undefined,
-        boxShadow: spot.active
-          ? `0 28px 72px -24px ${accent}45, inset 0 1px 0 rgba(255,255,255,0.14)`
-          : undefined,
+        borderColor: spot.active ? 'rgba(255,255,255,0.22)' : undefined,
       }}
     >
-      {/* Dynamic cursor-tracked specular sheen */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: spot.active ? 1 : 0,
-          background: `radial-gradient(360px circle at ${spot.x}% ${spot.y}%, ${accent}2a, transparent 60%)`,
+          background: `radial-gradient(320px circle at ${spot.x}% ${spot.y}%, ${accent}22, transparent 62%)`,
         }}
       />
       <div className="relative z-10 h-full">{children}</div>

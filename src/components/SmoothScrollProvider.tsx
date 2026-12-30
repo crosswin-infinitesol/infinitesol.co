@@ -5,13 +5,12 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scrollTelemetry, useSceneStore } from '@/store/useSceneStore';
-import { CHAPTERS } from '@/data/homepage';
+import { WORLD_BEATS } from '@/data/worlds';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
-  const setActiveChapter = useSceneStore((s) => s.setActiveChapter);
   const drawerOpen = useSceneStore((s) => Boolean(s.drawer) || s.briefOpen);
 
   useEffect(() => {
@@ -28,7 +27,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     }
 
     const lenis = new Lenis({
-      duration: 1.22,
+      duration: 1.28,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.4,
@@ -48,43 +47,14 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     gsap.ticker.add(onTick);
     gsap.ticker.lagSmoothing(0);
 
-    // Chapter tracker via IntersectionObserver
-    const observer = new IntersectionObserver(
-      (entries) => {
-        let bestIdx = -1;
-        let bestRatio = 0;
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
-            const id = entry.target.getAttribute('id');
-            const idx = CHAPTERS.findIndex((c) => c.id === id);
-            if (idx !== -1) {
-              bestRatio = entry.intersectionRatio;
-              bestIdx = idx;
-            }
-          }
-        });
-        if (bestIdx !== -1) {
-          setActiveChapter(bestIdx);
-        }
-      },
-      { threshold: [0.25, 0.5, 0.75] }
-    );
-
-    CHAPTERS.forEach((ch) => {
-      const el = document.getElementById(ch.id);
-      if (el) observer.observe(el);
-    });
-
     return () => {
-      observer.disconnect();
       gsap.ticker.remove(onTick);
       lenis.destroy();
       lenisRef.current = null;
       delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
-  }, [setActiveChapter]);
+  }, []);
 
-  // Pause background smooth scroll when drawer/modal is open
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
@@ -98,12 +68,34 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   return <>{children}</>;
 }
 
-export function scrollToSection(id: string) {
-  const target = document.getElementById(id);
-  if (!target) return;
+export function scrollToWorld(index: number) {
+  const stage = document.getElementById('flight-stage');
+  if (!stage) return;
+  const maxScroll = Math.max(1, stage.offsetHeight - window.innerHeight);
+  const ratio = index / Math.max(1, WORLD_BEATS.length - 1);
+  const targetY = stage.offsetTop + ratio * maxScroll;
+
   const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
   if (lenis) {
-    lenis.scrollTo(target, { offset: 0, duration: 1.35 });
+    lenis.scrollTo(targetY, { duration: 1.4 });
+  } else {
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+  }
+}
+
+export function scrollToSection(id: string) {
+  if (id === 'hero') {
+    scrollToWorld(0);
+    return;
+  }
+  const target = document.getElementById(id);
+  if (!target) {
+    scrollToWorld(0);
+    return;
+  }
+  const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
+  if (lenis) {
+    lenis.scrollTo(target, { offset: 0, duration: 1.3 });
   } else {
     target.scrollIntoView({ behavior: 'smooth' });
   }

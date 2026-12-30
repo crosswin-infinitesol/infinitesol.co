@@ -52,6 +52,10 @@ export const useSceneStore = create<SceneState>((set) => ({
  * so 60fps 3D animations never trigger React re-renders.
  */
 export const scrollTelemetry = {
+  /** Progress strictly through the 6-world flight stage (0..1) */
+  flightProgress: 0,
+  targetFlightProgress: 0,
+  /** Full document progress (0..1) */
   progress: 0,
   velocity: 0,
   targetProgress: 0,
@@ -59,4 +63,6 @@ export const scrollTelemetry = {
   mouseY: 0,
   targetMouseX: 0,
   targetMouseY: 0,
+  /** Whether the visitor has passed the flight stage into the lower ecosystem dock */
+  inDock: false,
 };

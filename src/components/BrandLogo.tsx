@@ -8,52 +8,23 @@ interface BrandLogoProps {
 }
 
 /**
- * Uses the authentic InfiniteSol infinity-knot mark (`public/assets/favicon.png`)
- * via CSS mask so it seamlessly takes on the refreshed iridescent violet→glacier palette
- * on dark obsidian backgrounds while preserving 100% of the real brand geometry.
+ * Renders the authentic original InfiniteSol logo (`public/assets/infinitesol_logo.png`)
+ * with its exact original gray "infinite" text and cyan symbol + "sol" wordmark.
  */
 export function BrandLogo({ className, compact = false }: BrandLogoProps) {
   return (
-    <span className={cn('inline-flex items-center gap-2.5 select-none', className)}>
-      <span
-        aria-hidden="true"
-        className="relative inline-block h-7 w-7 shrink-0 transition-transform duration-500 ease-out group-hover:rotate-12 group-hover:scale-105"
-      >
-        <span
-          className="absolute inset-0 bg-gradient-to-tr from-[#6E56FF] via-[#3BC9F5] to-[#22F0D8]"
-          style={{
-            WebkitMaskImage: "url('/assets/favicon.png')",
-            maskImage: "url('/assets/favicon.png')",
-            WebkitMaskSize: 'contain',
-            maskSize: 'contain',
-            WebkitMaskRepeat: 'no-repeat',
-            maskRepeat: 'no-repeat',
-            WebkitMaskPosition: 'center',
-            maskPosition: 'center',
-          }}
-        />
-        <span
-          className="absolute inset-0 blur-[6px] opacity-55 bg-gradient-to-tr from-[#6E56FF] to-[#22F0D8]"
-          style={{
-            WebkitMaskImage: "url('/assets/favicon.png')",
-            maskImage: "url('/assets/favicon.png')",
-            WebkitMaskSize: 'contain',
-            maskSize: 'contain',
-            WebkitMaskRepeat: 'no-repeat',
-            maskRepeat: 'no-repeat',
-            WebkitMaskPosition: 'center',
-            maskPosition: 'center',
-          }}
-        />
-      </span>
-      {!compact && (
-        <span className="font-display text-[1.22rem] font-bold tracking-[-0.04em] leading-none">
-          <span className="text-[#F4F5F8]">infinite</span>
-          <span className="bg-gradient-to-r from-[#8E7AFF] to-[#22F0D8] bg-clip-text text-transparent">
-            sol
-          </span>
-        </span>
-      )}
+    <span className={cn('inline-flex items-center select-none', className)}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={compact ? '/assets/favicon.png' : '/assets/infinitesol_logo.png'}
+        alt="InfiniteSol"
+        width={compact ? 120 : 569}
+        height={120}
+        className={cn(
+          'w-auto object-contain transition-transform duration-300 ease-out group-hover:scale-[1.03]',
+          compact ? 'h-7' : 'h-7 sm:h-[30px]'
+        )}
+      />
     </span>
   );
 }

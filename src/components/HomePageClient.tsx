@@ -1,16 +1,11 @@
 'use client';
 
 import { SmoothScrollProvider } from './SmoothScrollProvider';
-import { ScrollSceneHost } from './three/ScrollSceneHost';
+import { OrbitScrollWorldHost } from './OrbitScrollWorldHost';
 import { PreloaderIntro } from './PreloaderIntro';
 import { MagneticCursor } from './MagneticCursor';
-import { ChapterHUD } from './ChapterHUD';
 import { Navbar } from './Navbar';
-import { HeroSection } from './sections/HeroSection';
-import { ApproachSection } from './sections/ApproachSection';
-import { CapabilitiesSection } from './sections/CapabilitiesSection';
-import { IndustriesSection } from './sections/IndustriesSection';
-import { AIPlanningSection } from './sections/AIPlanningSection';
+import { LusionStageHUD } from './LusionStageHUD';
 import { IntegrationsDeliverySection } from './sections/IntegrationsDeliverySection';
 import { StackCTASection } from './sections/StackCTASection';
 import { Footer } from './Footer';
@@ -21,19 +16,19 @@ export function HomePageClient() {
   return (
     <SmoothScrollProvider>
       <PreloaderIntro />
-      <ScrollSceneHost />
+      <OrbitScrollWorldHost />
       <MagneticCursor />
-      <ChapterHUD />
       <Navbar />
 
       <main className="relative z-10">
-        <HeroSection />
-        <ApproachSection />
-        <CapabilitiesSection />
-        <IndustriesSection />
-        <AIPlanningSection />
-        <IntegrationsDeliverySection />
-        <StackCTASection />
+        {/* Continuous 6-plate Lusion-inspired cosmic orbital flight + 3D dust/debris */}
+        <LusionStageHUD />
+
+        {/* Cohesive dark basalt ecosystem dock below the orbital flight */}
+        <div className="relative z-20 border-t border-white/[0.08] bg-gradient-to-b from-[#0a0c10]/94 via-[#0a0c10]/98 to-[#0a0c10] backdrop-blur-2xl">
+          <IntegrationsDeliverySection />
+          <StackCTASection />
+        </div>
       </main>
 
       <Footer />

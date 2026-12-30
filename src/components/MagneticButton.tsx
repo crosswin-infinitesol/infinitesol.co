@@ -25,8 +25,8 @@ export function MagneticButton({
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const x = (e.clientX - rect.left - rect.width / 2) * 0.24;
-    const y = (e.clientY - rect.top - rect.height / 2) * 0.28;
+    const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
+    const y = (e.clientY - rect.top - rect.height / 2) * 0.24;
     el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   };
 
@@ -45,21 +45,17 @@ export function MagneticButton({
       onPointerEnter={() => setCursorLabel(cursorHint)}
       onPointerLeave={handleLeave}
       className={cn(
-        'group relative inline-flex cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-full px-7 py-3.5 text-sm font-semibold tracking-[-0.01em] transition-[transform,box-shadow,border-color] duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-glacier/70',
+        'group relative inline-flex cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-full px-7 py-3.5 text-sm font-semibold tracking-[-0.01em] transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0097d9]/60',
         variant === 'primary' &&
-          'bg-gradient-to-r from-[#6e56ff] via-[#5944f5] to-[#22f0d8] text-[#06060c] shadow-[0_0_38px_-10px_rgba(110,86,255,0.85)] hover:shadow-[0_0_52px_-8px_rgba(34,240,216,0.75)]',
+          'bg-[#f2f4f8] text-[#0a0c10] shadow-[0_14px_34px_-12px_rgba(255,255,255,0.25)] hover:bg-[#5cc8f5]',
         variant === 'glacier' &&
-          'bg-[#22f0d8] text-[#06060c] shadow-[0_0_34px_-12px_rgba(34,240,216,0.85)] hover:shadow-[0_0_46px_-8px_rgba(34,240,216,0.95)]',
+          'bg-[#0097d9] text-white shadow-[0_14px_34px_-12px_rgba(0,151,217,0.5)] hover:bg-[#38bdf8]',
         variant === 'ghost' &&
-          'border border-white/18 bg-white/[0.04] text-ink backdrop-blur-md hover:border-glacier/55 hover:bg-white/[0.08]',
+          'border border-white/20 bg-white/[0.04] text-[#f2f4f8] backdrop-blur-md hover:border-white/50 hover:bg-white/[0.09]',
         className
       )}
       {...rest}
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
-      />
       <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
     </button>
   );

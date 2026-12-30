@@ -5,10 +5,11 @@ import { SITE_URL } from '@/lib/utils';
 import { JsonLd } from '@/components/JsonLd';
 
 export const viewport: Viewport = {
-  themeColor: '#06060c',
+  themeColor: '#0a0c10',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export const metadata: Metadata = {
@@ -64,7 +65,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className="bg-obsidian text-ink antialiased selection:bg-violet/40">
+      <body className="bg-obsidian text-ink antialiased selection:bg-brand/35">
         <JsonLd />
         <div className="film-grain" aria-hidden="true" />
         {children}

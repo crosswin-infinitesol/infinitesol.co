@@ -57,26 +57,26 @@ export function MagneticCursor() {
         ref={ringRef}
         className="fixed left-0 top-0 flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color,opacity] duration-300 ease-out"
         style={{
-          width: expanded ? 78 : 34,
-          height: expanded ? 78 : 34,
+          width: expanded ? 76 : 32,
+          height: expanded ? 76 : 32,
           opacity: visible ? 1 : 0,
-          borderColor: expanded ? 'rgba(34, 240, 216, 0.7)' : 'rgba(157, 140, 255, 0.48)',
-          backgroundColor: expanded ? 'rgba(110, 86, 255, 0.24)' : 'rgba(6, 6, 12, 0.08)',
+          borderColor: expanded ? 'rgba(242, 244, 248, 0.85)' : 'rgba(242, 244, 248, 0.35)',
+          backgroundColor: expanded ? 'rgba(242, 244, 248, 0.12)' : 'transparent',
           backdropFilter: expanded ? 'blur(8px)' : 'none',
         }}
       >
         {expanded && (
-          <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-ink">
+          <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-white">
             {cursorLabel}
           </span>
         )}
       </div>
       <div
         ref={dotRef}
-        className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-[#22f0d8] transition-opacity duration-200"
+        className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-white transition-opacity duration-200"
         style={{
           opacity: visible && !expanded ? 1 : 0,
-          boxShadow: '0 0 12px rgba(34, 240, 216, 0.9)',
+          boxShadow: '0 0 10px rgba(255,255,255,0.8)',
         }}
       />
     </div>
