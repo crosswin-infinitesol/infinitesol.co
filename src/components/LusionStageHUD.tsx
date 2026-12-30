@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { WORLD_BEATS } from '@/data/worlds';
@@ -35,7 +36,6 @@ export function LusionStageHUD() {
   const pctRef = useRef<HTMLSpanElement>(null);
   const [activeWorld, setActiveWorld] = useState(0);
 
-  const openDrawer = useSceneStore((s) => s.openDrawer);
   const setBriefOpen = useSceneStore((s) => s.setBriefOpen);
   const setActiveChapter = useSceneStore((s) => s.setActiveChapter);
   const preloaderDone = useSceneStore((s) => s.preloaderDone);
@@ -272,21 +272,13 @@ export function LusionStageHUD() {
 
                     {isHero ? (
                       <h1 className="font-display text-[clamp(1.65rem,3.1vw,2.7rem)] font-medium uppercase leading-[1.08] tracking-[-0.025em] text-white [text-shadow:0_4px_22px_rgba(0,0,0,0.9)]">
-                        <span className="block whitespace-nowrap">
-                          <CipherText
-                            text="INFINITE"
-                            active={isActive}
-                            delayMs={260}
-                            durationMs={495}
-                          />
-                          <CipherText
-                            text="SOL"
-                            active={isActive}
-                            delayMs={755}
-                            durationMs={185}
-                            className="text-[#0097d9]"
-                          />
-                        </span>
+                        <CipherText
+                          text="INFINITESOL"
+                          active={isActive}
+                          delayMs={260}
+                          durationMs={680}
+                          className="block whitespace-nowrap"
+                        />
                         <CipherText
                           text="SOFTWARE ENGINEERING"
                           active={isActive}
@@ -328,15 +320,14 @@ export function LusionStageHUD() {
                     {beat.quickActions && (
                       <div className="mt-4 flex flex-wrap gap-2">
                         {beat.quickActions.map((act) => (
-                          <button
+                          <Link
                             key={act.label}
-                            type="button"
-                            onClick={() => openDrawer(act.drawer)}
+                            href={act.href}
                             className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/22 bg-[#0d1016]/82 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white transition hover:border-[#0097d9] hover:bg-[#0097d9]/25"
                           >
                             <span>{act.label}</span>
                             <ArrowUpRight className="h-3 w-3 text-[#5cc8f5]" />
-                          </button>
+                          </Link>
                         ))}
                       </div>
                     )}
@@ -355,7 +346,7 @@ export function LusionStageHUD() {
                           type="button"
                           onClick={() => {
                             document
-                              .getElementById('integrations')
+                              .getElementById('ai-engineering')
                               ?.scrollIntoView({ behavior: 'smooth' });
                           }}
                           className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-[#0a0c10]/82 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white transition hover:border-white"

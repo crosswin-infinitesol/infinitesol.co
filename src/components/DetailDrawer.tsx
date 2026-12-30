@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, CheckCircle2, Mail, X } from 'lucide-react';
 import { useSceneStore } from '@/store/useSceneStore';
+import { BrandText } from './BrandText';
 import { CONTACT_EMAIL } from '@/lib/utils';
 
 export function DetailDrawer() {
@@ -66,7 +67,9 @@ export function DetailDrawer() {
                 {drawer.title}
               </h3>
 
-              <p className="text-base leading-relaxed text-slate-300">{drawer.summary}</p>
+              <p className="text-base leading-relaxed text-slate-300">
+                <BrandText text={drawer.summary} />
+              </p>
 
               <div className="space-y-3 pt-2">
                 <h4 className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">

@@ -126,7 +126,7 @@ export default function CareersPage() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/orbit-06-global.jpg"
+              src="/images/page-careers.jpg"
               alt=""
               loading="eager"
               decoding="sync"

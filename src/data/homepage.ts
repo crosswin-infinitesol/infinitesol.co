@@ -451,33 +451,33 @@ export const INTEGRATIONS = [
 export const DELIVERY_STAGES = [
   {
     step: '01',
-    title: 'Discovery & requirements blueprint',
+    title: 'Intent & spec inception',
     description:
-      'Map users, daily tasks, constraints and the outcome the first release needs to support.',
+      'Clarify goals, constraints and testable acceptance criteria into structured specs before code begins.',
   },
   {
     step: '02',
-    title: 'Architecture & systems assessment',
+    title: 'Context & architecture design',
     description:
-      'Review the applications, information and external services the work depends on.',
+      'Define ADRs, typed API contracts and scoped system boundaries shared by engineers and agents.',
   },
   {
     step: '03',
-    title: 'Sprint roadmap & milestone scoping',
+    title: 'Task decomposition & guardrails',
     description:
-      'Agree priorities, review points and the questions that still need an answer.',
+      'Break work into bounded tasks with review gates, tool permissions and explicit human approvals.',
   },
   {
     step: '04',
-    title: 'Agile engineering & continuous testing',
+    title: 'Agent-assisted build & verification',
     description:
-      'Build and review the agreed work in stages with the people who will use it.',
+      'Implement rapidly with AI coding agents alongside automated unit, type and integration checks.',
   },
   {
     step: '05',
-    title: 'Deployment & scaled evolution',
+    title: 'Release, telemetry & iteration',
     description:
-      'Plan the release, operating responsibilities and improvements that can follow.',
+      'Ship transparently with living docs, monitoring and production feedback guiding the next cycle.',
   },
 ];
 

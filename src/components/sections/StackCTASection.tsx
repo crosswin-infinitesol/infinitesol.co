@@ -1,10 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Mail, MessageSquare } from 'lucide-react';
-import { OFFICES, TECH_CATEGORIES } from '@/data/homepage';
+import { INTEGRATIONS, OFFICES, TECH_CATEGORIES } from '@/data/homepage';
 import { useSceneStore } from '@/store/useSceneStore';
 import { MagneticButton } from '@/components/MagneticButton';
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, WHATSAPP_URL } from '@/lib/utils';
@@ -17,14 +18,45 @@ const LOWER_ORBIT_NODES = [
   { left: '72%', top: '86%', size: 4, delay: '1.2s', cyan: true },
 ];
 
+const SKILL_ROUTES: Record<string, string> = {
+  'Next.js': '/services/hire-nextjs-developers',
+  React: '/services/hire-react-developers',
+  'Node.js': '/services/hire-nodejs-developers',
+  Python: '/services/hire-python-developers',
+  Java: '/services/hire-java-developers',
+  '.NET': '/services/hire-dotnet-developers',
+  Angular: '/services/hire-angular-developers',
+  'Vue.js': '/services/hire-vue-developers',
+  'PHP / MVC': '/services/hire-php-developers',
+  'Playwright QA': '/services/hire-playwright-developers',
+  'React Native': '/services/hire-react-native-developers',
+  Flutter: '/services/hire-flutter-developers',
+  'iOS / Swift': '/services/hire-ios-developers',
+  'Android / Kotlin': '/services/hire-android-developers',
+  'Xamarin Migration': '/services/hire-xamarin-developers',
+  Claude: '/services/claude-codex-development',
+  Gemini: '/services/hire-ai-full-stack-developers',
+  'OpenAI Codex': '/services/claude-codex-development',
+  PyTorch: '/services/data-science-analytics',
+  'Power BI & BI': '/services/hire-bi-developers',
+  Snowflake: '/services/data-science-analytics',
+  AWS: '/services/hire-aws-developers',
+  Azure: '/services/hire-azure-developers',
+  'Google Cloud': '/services/hire-google-cloud-developers',
+  'Docker & K8s': '/services/devops',
+  Terraform: '/services/cloud-engineering',
+  'CI/CD & APIs': '/services/hire-ci-cd-developers',
+};
+
 export function StackCTASection() {
   const [activeTab, setActiveTab] = useState(TECH_CATEGORIES[0].id);
-  const openDrawer = useSceneStore((s) => s.openDrawer);
   const setBriefOpen = useSceneStore((s) => s.setBriefOpen);
   const setCursorLabel = useSceneStore((s) => s.setCursorLabel);
 
   const current =
     TECH_CATEGORIES.find((c) => c.id === activeTab) ?? TECH_CATEGORIES[0];
+  const rowA = INTEGRATIONS.slice(0, 7);
+  const rowB = INTEGRATIONS.slice(7);
 
   return (
     <section
@@ -149,51 +181,124 @@ export function StackCTASection() {
             className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
           >
             {current.skills.map((skill, idx) => (
-              <motion.button
+              <motion.div
                 key={skill.name}
-                type="button"
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.035 }}
-                onPointerEnter={() => setCursorLabel('SKILL')}
-                onPointerLeave={() => setCursorLabel('')}
-                onClick={() =>
-                  openDrawer({
-                    eyebrow: `${current.label} Expertise`,
-                    title: `${skill.name} engineering`,
-                    summary: `${skill.summary} Discuss the work with InfiniteSol to agree scope, architecture and delivery responsibilities.`,
-                    bullets: skill.focus,
-                    accent: '#0097d9',
-                    emailSubject: `${skill.name} project enquiry`,
-                  })
-                }
-                className="group flex cursor-pointer items-start gap-4 rounded-none border border-slate-900/10 bg-white/90 p-5 text-left shadow-[0_12px_32px_-22px_rgba(10,12,16,0.18)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-slate-100 p-2 transition-transform duration-300 group-hover:scale-105">
-                  <Image
-                    src={skill.logo}
-                    alt={skill.name}
-                    width={28}
-                    height={28}
-                    className="h-7 w-7 object-contain"
-                  />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#0a0c10]">
-                      {skill.name}
-                    </h3>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0097d9]" />
+                <Link
+                  href={SKILL_ROUTES[skill.name] ?? '/hire-developers'}
+                  onPointerEnter={() => setCursorLabel('VIEW')}
+                  onPointerLeave={() => setCursorLabel('')}
+                  className="group flex h-full cursor-pointer items-start gap-4 rounded-none border border-slate-900/10 bg-white/90 p-5 text-left shadow-[0_12px_32px_-22px_rgba(10,12,16,0.18)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-slate-100 p-2 transition-transform duration-300 group-hover:scale-105">
+                    <Image
+                      src={skill.logo}
+                      alt={skill.name}
+                      width={28}
+                      height={28}
+                      className="h-7 w-7 object-contain"
+                    />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#0a0c10]">
+                        {skill.name}
+                      </h3>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0097d9]" />
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                      {skill.summary}
+                    </p>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                    {skill.summary}
-                  </p>
-                </div>
-              </motion.button>
+                </Link>
+              </motion.div>
             ))}
           </motion.div>
         </AnimatePresence>
 
+      </div>
+
+      {/* Enterprise Integrations — swapped cleanly into the lower light dock (full-bleed marquee) */}
+      <div id="integrations" className="relative z-10 mt-24 border-t border-slate-900/10 pt-20 sm:mt-28 sm:pt-24">
+        <div className="mx-auto max-w-6xl px-6 sm:px-8">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#007eb5]">
+              <span className="h-[1px] w-8 bg-[#0097d9]" />
+              Enterprise Integrations
+            </span>
+            <h2 className="mt-5 font-display text-[clamp(2rem,4.1vw,3.35rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-[#0a0c10]">
+              Work with the tools{' '}
+              <span className="not-italic text-[#0082bd]">you already use</span>
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              A new workflow often needs information from an existing system. We review vendor APIs, permissions and data requirements before agreeing what a connection should do.
+            </p>
+          </div>
+        </div>
+
+        <div className="marquee-wrap relative z-10 mt-12 space-y-4 overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 bg-gradient-to-r from-[#f6f8fb] to-transparent sm:w-28"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 bg-gradient-to-l from-[#f6f8fb] to-transparent sm:w-28"
+          />
+
+          <div className="marquee-track-left flex w-max gap-4 px-4">
+            {[...rowA, ...rowA, ...rowA, ...rowA].map((item, idx) => (
+              <div
+                key={`a-${idx}`}
+                className="flex items-center gap-3.5 rounded-none border border-slate-900/10 bg-white/92 px-5 py-3.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.22)] backdrop-blur-md transition-colors hover:border-[#0097d9]/50"
+              >
+                <span className="flex h-9 w-9 items-center justify-center bg-slate-100 p-1.5">
+                  <Image
+                    src={item.logo}
+                    alt={item.name}
+                    width={26}
+                    height={26}
+                    className="h-6 w-6 object-contain"
+                  />
+                </span>
+                <span className="font-display text-sm font-semibold tracking-[-0.01em] text-[#0a0c10]">
+                  {item.name}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="marquee-track-right flex w-max gap-4 px-4">
+            {[...rowB, ...rowB, ...rowB, ...rowB].map((item, idx) => (
+              <div
+                key={`b-${idx}`}
+                className="flex items-center gap-3.5 rounded-none border border-slate-900/10 bg-white/92 px-5 py-3.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.22)] backdrop-blur-md transition-colors hover:border-[#0097d9]/50"
+              >
+                <span className="flex h-9 w-9 items-center justify-center bg-slate-100 p-1.5">
+                  <Image
+                    src={item.logo}
+                    alt={item.name}
+                    width={26}
+                    height={26}
+                    className="h-6 w-6 object-contain"
+                  />
+                </span>
+                <span className="font-display text-sm font-semibold tracking-[-0.01em] text-[#0a0c10]">
+                  {item.name}
+                </span>
+              </div>
+            ))}
+          </div>
+          <p className="mx-auto max-w-6xl px-6 pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500 sm:px-8">
+            Platform examples for project planning · Each integration depends on the available interface and agreed scope.
+          </p>
+        </div>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-8">
         {/* Closing CTA — sharp light architectural orbital station block right above the dark Footer */}
         <div className="mt-20 sm:mt-24">
           <div className="relative w-full overflow-hidden border border-slate-900/14 bg-white/90 shadow-[0_26px_64px_-34px_rgba(10,12,16,0.22)] backdrop-blur-md">

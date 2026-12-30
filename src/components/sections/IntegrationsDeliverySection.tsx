@@ -1,11 +1,14 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import Image from 'next/image';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { DELIVERY_STAGES, INTEGRATIONS } from '@/data/homepage';
+import { ArrowUpRight } from 'lucide-react';
+import { DELIVERY_STAGES } from '@/data/homepage';
+import { AI_SERVICE_PAGES } from '@/data/ai-pages';
 import { TiltGlassCard } from '@/components/TiltGlassCard';
+import { useSceneStore } from '@/store/useSceneStore';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,6 +25,7 @@ const AMBIENT_NODES = [
 
 export function IntegrationsDeliverySection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const setCursorLabel = useSceneStore((s) => s.setCursorLabel);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -55,18 +59,14 @@ export function IntegrationsDeliverySection() {
     return () => ctx.revert();
   }, []);
 
-  const rowA = INTEGRATIONS.slice(0, 7);
-  const rowB = INTEGRATIONS.slice(7);
-
   return (
     <section
       ref={sectionRef}
-      id="integrations"
+      id="ai-engineering"
       className="relative z-10 overflow-x-clip pb-12 pt-28 text-[#0a0c10] sm:pb-16 sm:pt-36"
     >
       {/* Sunlit orbital station backdrop: rotating orbital rings & live satellite nodes */}
       <div aria-hidden="true" className="orbital-entry pointer-events-none absolute inset-0 overflow-hidden">
-        {/* Soft daylight atmospheric radiance */}
         <div
           className="absolute left-1/2 top-[8%] h-[560px] w-[960px] -translate-x-1/2 rounded-full opacity-75 blur-[110px]"
           style={{
@@ -75,13 +75,11 @@ export function IntegrationsDeliverySection() {
           }}
         />
 
-        {/* Concentric rotating orbital trajectories & satellite relays */}
         <svg
           viewBox="0 0 1200 900"
           className="absolute left-1/2 top-1/2 h-[112%] w-[112%] min-w-[960px] -translate-x-1/2 -translate-y-1/2"
           fill="none"
         >
-          {/* Outer static meridian ellipse */}
           <ellipse
             cx="600"
             cy="450"
@@ -92,7 +90,6 @@ export function IntegrationsDeliverySection() {
             strokeWidth="1"
           />
 
-          {/* Slow outer orbital ring + cyan satellite beacon */}
           <g className="orbit-ring-slow">
             <circle
               cx="600"
@@ -107,7 +104,6 @@ export function IntegrationsDeliverySection() {
             <circle cx="180" cy="450" r="3" fill="#334155" />
           </g>
 
-          {/* Counter-rotating mid orbital ring + dual relay nodes */}
           <g className="orbit-ring-mid">
             <circle
               cx="600"
@@ -121,7 +117,6 @@ export function IntegrationsDeliverySection() {
             <rect x="596" y="751" width="8" height="8" stroke="#0097d9" strokeWidth="1" fill="#ffffff" transform="rotate(45 600 755)" />
           </g>
 
-          {/* Inner fast sync ring */}
           <g className="orbit-ring-fast">
             <circle
               cx="600"
@@ -134,11 +129,9 @@ export function IntegrationsDeliverySection() {
             <circle cx="795" cy="450" r="2.8" fill="#0097d9" />
           </g>
 
-          {/* Center subtle reticle */}
           <path d="M588 450 H612 M600 438 V462" stroke="rgba(15,23,42,0.12)" strokeWidth="1" />
         </svg>
 
-        {/* Drifting orbital dust / satellite pips */}
         {AMBIENT_NODES.map((node, idx) => (
           <span
             key={idx}
@@ -154,108 +147,82 @@ export function IntegrationsDeliverySection() {
             }}
           />
         ))}
-
-        {/* Corner HUD telemetry tags */}
-        <span className="absolute left-6 top-28 hidden font-mono text-[9px] uppercase tracking-[0.22em] text-slate-400 sm:block">
-          + ORBITAL SYNC // DAYLIGHT
-        </span>
-        <span className="absolute right-6 top-28 hidden font-mono text-[9px] uppercase tracking-[0.22em] text-slate-400 sm:block">
-          API RELAY · ACTIVE +
-        </span>
       </div>
 
-      {/* Section Header */}
+      {/* AI-Native Software Delivery — links directly to the 5 dedicated SEO pages */}
       <div className="relative z-10 mx-auto max-w-6xl px-6 pt-6 sm:px-8">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#007eb5]">
-            <span className="h-[1px] w-8 bg-[#0097d9]" />
-            Enterprise Integrations
-          </span>
-          <h2 className="mt-5 font-display text-[clamp(2.2rem,4.6vw,3.85rem)] font-medium uppercase leading-[1.02] tracking-[-0.03em] text-[#0a0c10]">
-            Work with the tools{' '}
-            <span className="not-italic text-[#0082bd]">you already use</span>
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-600">
-            A new workflow often needs information from an existing system. We review vendor APIs, permissions and data requirements before agreeing what a connection should do.
-          </p>
-        </div>
-      </div>
-
-      {/* Dual-lane infinite logo marquee over sunlit white space */}
-      <div className="marquee-wrap relative z-10 mt-12 space-y-4 overflow-hidden">
-        {/* Crisp left/right light edge fade masks */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 bg-gradient-to-r from-[#f6f8fb] to-transparent sm:w-28"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 bg-gradient-to-l from-[#f6f8fb] to-transparent sm:w-28"
-        />
-
-        <div className="marquee-track-left flex w-max gap-4 px-4">
-          {[...rowA, ...rowA, ...rowA, ...rowA].map((item, idx) => (
-            <div
-              key={`a-${idx}`}
-              className="flex items-center gap-3.5 rounded-none border border-slate-900/10 bg-white/92 px-5 py-3.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.22)] backdrop-blur-md transition-colors hover:border-[#0097d9]/50"
-            >
-              <span className="flex h-9 w-9 items-center justify-center bg-slate-100 p-1.5">
-                <Image
-                  src={item.logo}
-                  alt={item.name}
-                  width={26}
-                  height={26}
-                  className="h-6 w-6 object-contain"
-                />
-              </span>
-              <span className="font-display text-sm font-semibold tracking-[-0.01em] text-[#0a0c10]">
-                {item.name}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <div className="marquee-track-right flex w-max gap-4 px-4">
-          {[...rowB, ...rowB, ...rowB, ...rowB].map((item, idx) => (
-            <div
-              key={`b-${idx}`}
-              className="flex items-center gap-3.5 rounded-none border border-slate-900/10 bg-white/92 px-5 py-3.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.22)] backdrop-blur-md transition-colors hover:border-[#0097d9]/50"
-            >
-              <span className="flex h-9 w-9 items-center justify-center bg-slate-100 p-1.5">
-                <Image
-                  src={item.logo}
-                  alt={item.name}
-                  width={26}
-                  height={26}
-                  className="h-6 w-6 object-contain"
-                />
-              </span>
-              <span className="font-display text-sm font-semibold tracking-[-0.01em] text-[#0a0c10]">
-                {item.name}
-              </span>
-            </div>
-          ))}
-        </div>
-        <p className="mx-auto max-w-6xl px-6 pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500 sm:px-8">
-          Platform examples for project planning · Each integration depends on the available interface and agreed scope.
-        </p>
-      </div>
-
-      {/* From Idea to Delivery */}
-      <div className="relative z-10 mx-auto mt-24 max-w-6xl px-6 sm:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-xl">
-            <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">
-              <span className="h-[1px] w-8 bg-slate-400" />
-              From idea to delivery
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#007eb5]">
+              <span className="h-[1px] w-8 bg-[#0097d9]" />
+              Modern AI Engineering
             </span>
-            <h2 className="mt-4 font-display text-[clamp(2.1rem,4.2vw,3.45rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-[#0a0c10]">
-              A clear path.{' '}
-              <span className="not-italic text-slate-500">Every stage.</span>
+            <h2 className="mt-5 font-display text-[clamp(2.2rem,4.6vw,3.85rem)] font-medium uppercase leading-[1.02] tracking-[-0.03em] text-[#0a0c10]">
+              AI-Native{' '}
+              <span className="not-italic text-[#0082bd]">Software Delivery</span>
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-slate-600">
-            Good delivery makes the next decision easier. We keep requirements, dependencies and feedback connected as your project takes shape.
+            Contract-first specifications, disciplined AI-DLC delivery, and evaluated agentic workflows engineered for real production teams.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {AI_SERVICE_PAGES.map((item, idx) => (
+            <Link
+              key={item.slug}
+              href={`/services/${item.slug}`}
+              onPointerEnter={() => setCursorLabel('EXPLORE')}
+              onPointerLeave={() => setCursorLabel('')}
+              className={`group relative flex flex-col justify-between overflow-hidden rounded-none border border-slate-900/12 bg-white/92 p-6 text-left shadow-[0_12px_32px_-22px_rgba(10,12,16,0.18)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/55 ${
+                idx === AI_SERVICE_PAGES.length - 1 ? 'sm:col-span-2 lg:col-span-2' : ''
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#0097d9] transition-transform duration-300 group-hover:scale-x-100"
+              />
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
+                    {item.category}
+                  </span>
+                  <span className="font-mono text-[10px] tracking-[0.18em] text-slate-400">
+                    0{idx + 1}
+                  </span>
+                </div>
+                <h3 className="mt-3.5 font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10]">
+                  {item.label}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-[13px]">
+                  {item.page.description}
+                </p>
+              </div>
+
+              <div className="mt-6 flex items-center justify-between border-t border-slate-900/10 pt-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0a0c10] transition-colors group-hover:text-[#007eb5]">
+                <span>Explore approach</span>
+                <ArrowUpRight className="h-4 w-4 text-[#0097d9] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* AI-Driven Development */}
+      <div className="relative z-10 mx-auto mt-24 max-w-6xl px-6 sm:px-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-xl">
+            <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#007eb5]">
+              <span className="h-[1px] w-8 bg-[#0097d9]" />
+              AI-driven development
+            </span>
+            <h2 className="mt-4 font-display text-[clamp(2.1rem,4.2vw,3.45rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-[#0a0c10]">
+              Built with AI.{' '}
+              <span className="not-italic text-[#0082bd]">Guided by engineers.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-slate-600">
+            AI accelerates discovery, specs, coding and verification across every cycle — while engineers stay accountable for architecture, security and release decisions.
           </p>
         </div>
 

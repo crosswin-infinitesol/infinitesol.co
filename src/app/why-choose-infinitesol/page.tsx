@@ -27,7 +27,7 @@ export default function WhyChoosePage() {
         { name: 'Home', href: '/' },
         { name: 'Why Choose InfiniteSol', href: '/why-choose-infinitesol' },
       ]}
-      heroImage="/images/orbit-02-systems.jpg"
+      heroImage="/images/page-why-choose.jpg"
       emailSubject="Project enquiry"
       primaryCtaLabel="Start a conversation"
       relatedEyebrow="Explore further"

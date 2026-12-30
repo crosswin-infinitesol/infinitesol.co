@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { WORLD_BEATS } from '@/data/worlds';
@@ -24,7 +25,6 @@ export function ScrollWorldStage() {
   const [activeWorld, setActiveWorld] = useState(0);
   const [pct, setPct] = useState(0);
 
-  const openDrawer = useSceneStore((s) => s.openDrawer);
   const setBriefOpen = useSceneStore((s) => s.setBriefOpen);
   const setActiveChapter = useSceneStore((s) => s.setActiveChapter);
 
@@ -277,10 +277,9 @@ export function ScrollWorldStage() {
                   {beat.quickActions && (
                     <div className="mt-6 flex flex-wrap gap-2">
                       {beat.quickActions.map((act) => (
-                        <button
+                        <Link
                           key={act.label}
-                          type="button"
-                          onClick={() => openDrawer(act.drawer)}
+                          href={act.href}
                           className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-900/12 bg-white/90 px-3.5 py-2 text-xs font-semibold text-[#0e1320] shadow-sm transition hover:-translate-y-0.5 hover:border-[#0b66e4]/45"
                         >
                           <span
@@ -289,7 +288,7 @@ export function ScrollWorldStage() {
                           />
                           <span>{act.label}</span>
                           <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 transition group-hover:text-[#0b66e4]" />
-                        </button>
+                        </Link>
                       ))}
                     </div>
                   )}
@@ -308,7 +307,7 @@ export function ScrollWorldStage() {
                         variant="ghost"
                         cursorHint="DOWN"
                         onClick={() => {
-                          const dock = document.getElementById('integrations');
+                          const dock = document.getElementById('ai-engineering');
                           dock?.scrollIntoView({ behavior: 'smooth' });
                         }}
                       >

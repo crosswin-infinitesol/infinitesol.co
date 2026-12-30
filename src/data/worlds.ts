@@ -1,5 +1,4 @@
-import { CAPABILITIES, INDUSTRIES, AI_STAGES } from './homepage';
-import type { DrawerContent } from '@/store/useSceneStore';
+import { INDUSTRIES, AI_STAGES } from './homepage';
 
 export interface ScrollWorldBeat {
   id: string;
@@ -14,8 +13,8 @@ export interface ScrollWorldBeat {
   align: 'left' | 'right' | 'center';
   /** World center Z position along the continuous camera flight */
   z: number;
-  /** Optional interactive drawer links displayed cleanly inside the beat */
-  quickActions?: { label: string; accent: string; drawer: DrawerContent }[];
+  /** Optional direct navigation links displayed cleanly inside the beat */
+  quickActions?: { label: string; accent: string; href: string }[];
 }
 
 /**
@@ -74,12 +73,12 @@ export const WORLD_BEATS: ScrollWorldBeat[] = [
       {
         label: 'Custom software & ERP',
         accent: '#0097d9',
-        drawer: CAPABILITIES[0].drawer,
+        href: '/services/software-development',
       },
       {
         label: 'Product design & UX',
         accent: '#5cc8f5',
-        drawer: CAPABILITIES[1].drawer,
+        href: '/services/ux-ui-design',
       },
     ],
   },
@@ -99,17 +98,17 @@ export const WORLD_BEATS: ScrollWorldBeat[] = [
       {
         label: 'Web applications',
         accent: '#5cc8f5',
-        drawer: CAPABILITIES[2].drawer,
+        href: '/services/web-applications',
       },
       {
         label: 'Mobile apps',
         accent: '#0097d9',
-        drawer: CAPABILITIES[3].drawer,
+        href: '/services/mobile-applications',
       },
       {
         label: 'Marketing & SEO',
         accent: '#f2f4f8',
-        drawer: CAPABILITIES[4].drawer,
+        href: '/services/digital-marketing',
       },
     ],
   },
@@ -128,7 +127,7 @@ export const WORLD_BEATS: ScrollWorldBeat[] = [
     quickActions: INDUSTRIES.map((ind) => ({
       label: ind.shortTitle,
       accent: '#0097d9',
-      drawer: ind.drawer,
+      href: `/industries/${ind.id}`,
     })),
   },
   {
@@ -145,9 +144,34 @@ export const WORLD_BEATS: ScrollWorldBeat[] = [
     z: -96,
     quickActions: [
       {
-        label: 'Inspect AI & Automation',
+        label: 'Claude & Codex',
         accent: '#5cc8f5',
-        drawer: CAPABILITIES[5].drawer,
+        href: '/services/claude-codex-development',
+      },
+      {
+        label: 'Amazon Kiro',
+        accent: '#0097d9',
+        href: '/services/amazon-kiro-development',
+      },
+      {
+        label: 'Spec-Driven',
+        accent: '#5cc8f5',
+        href: '/services/spec-driven-development',
+      },
+      {
+        label: 'AI-DLC',
+        accent: '#0097d9',
+        href: '/services/ai-driven-development-lifecycle',
+      },
+      {
+        label: 'Multi-Agent',
+        accent: '#5cc8f5',
+        href: '/services/multi-agent-development',
+      },
+      {
+        label: 'AI & Automation',
+        accent: '#0097d9',
+        href: '/services/ai-iot',
       },
     ],
   },

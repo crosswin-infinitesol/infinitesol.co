@@ -114,6 +114,21 @@ export function CipherText({
     };
   }, [active, delayMs, durationMs, text]);
 
+  // Automatically tint the "SOL" portion of any "INFINITESOL" match in exact logo cyan (#0097d9)
+  const renderHighlighted = (value: string) => {
+    const match = /infinitesol/i.exec(text);
+    if (!match) return value;
+    const solStart = match.index + 8;
+    const solEnd = solStart + 3;
+    return (
+      <>
+        {value.slice(0, solStart)}
+        <span className="text-[#0097d9]">{value.slice(solStart, solEnd)}</span>
+        {value.slice(solEnd)}
+      </>
+    );
+  };
+
   return (
     <span
       className={`relative align-top ${className?.includes('block') ? '' : 'inline-block'} ${className ?? ''}`}
@@ -127,7 +142,7 @@ export function CipherText({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 block overflow-hidden whitespace-pre-wrap"
       >
-        {display}
+        {renderHighlighted(display)}
       </span>
     </span>
   );

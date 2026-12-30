@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getAllIndustries, getAllServiceSlugs } from '@/lib/pages';
+import { AI_SERVICE_PAGES } from '@/data/ai-pages';
 import { SITE_URL } from '@/lib/utils';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -32,5 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: slug.startsWith('hire-') ? 0.75 : 0.85,
   }));
 
-  return [...staticRoutes, ...industryRoutes, ...serviceRoutes];
+  const aiRoutes: MetadataRoute.Sitemap = AI_SERVICE_PAGES.map((item) => ({
+    url: `${SITE_URL}/services/${item.slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  }));
+
+  return [...staticRoutes, ...industryRoutes, ...aiRoutes, ...serviceRoutes];
 }

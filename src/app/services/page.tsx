@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { HubPageTemplate } from '@/components/HubPageTemplate';
 import { getCoreServices } from '@/lib/pages';
+import { AI_SERVICE_PAGES } from '@/data/ai-pages';
 import { SITE_URL } from '@/lib/utils';
 
 export const metadata: Metadata = {
@@ -33,18 +34,30 @@ export default function ServicesPage() {
       headlineTail="to scale."
       intro="Sixteen core services connecting custom software, product design, web and mobile apps, cloud infrastructure, and practical AI."
       ctaLink={{ label: 'Hire Dedicated Developers →', href: '/hire-developers' }}
-      groups={categories.map((cat) => ({
-        eyebrow: 'Core capabilities',
-        heading: cat,
-        items: core
-          .filter((s) => s.category === cat)
-          .map((s) => ({
-            title: s.label,
-            description: s.page.description,
-            href: s.href,
-            tag: s.category,
+      groups={[
+        {
+          eyebrow: 'Modern AI delivery',
+          heading: 'AI-Native Software Delivery',
+          items: AI_SERVICE_PAGES.map((item) => ({
+            title: item.label,
+            description: item.page.description,
+            href: `/services/${item.slug}`,
+            tag: item.category,
           })),
-      }))}
+        },
+        ...categories.map((cat) => ({
+          eyebrow: 'Core capabilities',
+          heading: cat,
+          items: core
+            .filter((s) => s.category === cat)
+            .map((s) => ({
+              title: s.label,
+              description: s.page.description,
+              href: s.href,
+              tag: s.category,
+            })),
+        })),
+      ]}
     />
   );
 }

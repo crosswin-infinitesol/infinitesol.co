@@ -23,13 +23,19 @@ export function PreloaderIntro() {
   };
 
   useEffect(() => {
-    setPreloaderDone(false);
+    const navEntries = performance.getEntriesByType?.('navigation') as PerformanceNavigationTiming[] | undefined;
+    const isBackNav =
+      Boolean((window as unknown as { __skipPreloaderOnce?: boolean }).__skipPreloaderOnce) ||
+      navEntries?.[0]?.type === 'back_forward';
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (isBackNav || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      (window as unknown as { __skipPreloaderOnce?: boolean }).__skipPreloaderOnce = false;
       setPreloaderDone(true);
       setVisible(false);
       return;
     }
+
+    setPreloaderDone(false);
 
     const start = performance.now();
     const duration = 1800;

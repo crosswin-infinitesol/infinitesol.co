@@ -36,11 +36,23 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
     if (!window.location.hash) {
-      scrollTelemetry.flightProgress = 0;
-      scrollTelemetry.targetFlightProgress = 0;
-      scrollTelemetry.progress = 0;
-      scrollTelemetry.targetProgress = 0;
-      lenis.scrollTo(0, { immediate: true, force: true });
+      const restoreY = (window as unknown as { __restoreScrollY?: number | null }).__restoreScrollY;
+      if (typeof restoreY === 'number' && restoreY > 0) {
+        lenis.scrollTo(restoreY, { immediate: true, force: true });
+        const stage = document.getElementById('flight-stage');
+        if (stage) {
+          const maxScroll = Math.max(1, stage.offsetHeight - window.innerHeight);
+          const ratio = Math.min(1, Math.max(0, (restoreY - stage.offsetTop) / maxScroll));
+          scrollTelemetry.flightProgress = ratio;
+          scrollTelemetry.targetFlightProgress = ratio;
+        }
+      } else {
+        scrollTelemetry.flightProgress = 0;
+        scrollTelemetry.targetFlightProgress = 0;
+        scrollTelemetry.progress = 0;
+        scrollTelemetry.targetProgress = 0;
+        lenis.scrollTo(0, { immediate: true, force: true });
+      }
     }
 
     lenis.on('scroll', (e: { progress: number; velocity: number }) => {

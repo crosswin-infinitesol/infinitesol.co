@@ -27,7 +27,7 @@ export default function PrivacyPolicyPage() {
         { name: 'Home', href: '/' },
         { name: 'Privacy Policy', href: '/privacy-policy' },
       ]}
-      heroImage="/images/orbit-03-products.jpg"
+      heroImage="/images/page-privacy.jpg"
       emailSubject="Privacy request"
       primaryCtaLabel="Email privacy enquiry"
       relatedEyebrow="Legal & company"

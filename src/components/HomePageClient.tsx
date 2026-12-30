@@ -9,7 +9,6 @@ import { LusionStageHUD } from './LusionStageHUD';
 import { IntegrationsDeliverySection } from './sections/IntegrationsDeliverySection';
 import { StackCTASection } from './sections/StackCTASection';
 import { Footer } from './Footer';
-import { DetailDrawer } from './DetailDrawer';
 import { BriefModal } from './BriefModal';
 import { SolarHorizonTransition } from './SolarHorizonTransition';
 
@@ -71,7 +70,6 @@ export function HomePageClient() {
       </main>
 
       <Footer />
-      <DetailDrawer />
       <BriefModal />
     </SmoothScrollProvider>
   );

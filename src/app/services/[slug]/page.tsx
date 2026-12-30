@@ -41,13 +41,18 @@ export async function generateMetadata({
   };
 }
 
-function pickHeroImage(slug: string, kind: 'service' | 'hire') {
-  if (slug.includes('ai') || slug.includes('data')) return '/images/orbit-05-ai.jpg';
-  if (slug.includes('mobile') || slug.includes('web') || slug.includes('ux') || slug.includes('brand') || slug.includes('react') || slug.includes('flutter') || slug.includes('ios') || slug.includes('android')) {
-    return '/images/orbit-03-products.jpg';
+function pickHeroImage(category: string, kind: 'service' | 'hire') {
+  if (kind === 'hire') {
+    if (category === 'AI & Data') return '/images/hire-ai-data.jpg';
+    if (category === 'Mobile') return '/images/hire-mobile.jpg';
+    if (category === 'Cloud & APIs') return '/images/hire-cloud-api.jpg';
+    return '/images/hire-web.jpg';
   }
-  if (kind === 'hire') return '/images/orbit-04-industries.jpg';
-  return '/images/orbit-02-systems.jpg';
+  if (category === 'AI & Data') return '/images/orbit-05-ai.jpg';
+  if (category === 'Design & Web' || category === 'Mobile & Apps') return '/images/orbit-03-products.jpg';
+  if (category === 'Growth') return '/images/page-industries.jpg';
+  if (category === 'Cloud & Ops') return '/images/orbit-02-systems.jpg';
+  return '/images/page-services.jpg';
 }
 
 export default async function ServiceDetailPage({
@@ -84,7 +89,7 @@ export default async function ServiceDetailPage({
         parentCrumb,
         { name: item.label, href: `/services/${slug}` },
       ]}
-      heroImage={pickHeroImage(slug, item.kind)}
+      heroImage={pickHeroImage(item.category, item.kind)}
       emailSubject={`${item.label} enquiry`}
       primaryCtaLabel={item.kind === 'hire' ? 'Enquire about specialists' : 'Discuss this service'}
       serviceSchema={{

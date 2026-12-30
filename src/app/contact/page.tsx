@@ -27,7 +27,7 @@ export default function ContactPage() {
         { name: 'Home', href: '/' },
         { name: 'Contact', href: '/contact' },
       ]}
-      heroImage="/images/orbit-06-global.jpg"
+      heroImage="/images/page-contact.jpg"
       emailSubject="Project enquiry"
       primaryCtaLabel="Email info@infinitesol.co"
       relatedEyebrow="Quick navigation"

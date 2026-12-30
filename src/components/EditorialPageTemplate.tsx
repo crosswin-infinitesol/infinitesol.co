@@ -6,6 +6,7 @@ import { Footer } from '@/components/Footer';
 import { BriefModal } from '@/components/BriefModal';
 import { MagneticCursor } from '@/components/MagneticCursor';
 import { CipherText } from '@/components/CipherText';
+import { BrandText } from '@/components/BrandText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
 import {
   cleanCopy,
@@ -270,7 +271,7 @@ export function EditorialPageTemplate({
 
               {heroIntro && (
                 <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300">
-                  {heroIntro}
+                  <BrandText text={heroIntro} />
                 </p>
               )}
 
@@ -280,7 +281,7 @@ export function EditorialPageTemplate({
                   className="inline-flex items-center gap-2 rounded-full bg-[#f2f4f8] px-6 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0a0c10] transition hover:bg-[#5cc8f5]"
                 >
                   <Mail className="h-3.5 w-3.5" />
-                  {primaryCtaLabel}
+                  <BrandText text={primaryCtaLabel} />
                 </a>
                 <Link
                   href="/contact"
@@ -445,7 +446,7 @@ export function EditorialPageTemplate({
                           if (u.kind === 'p') {
                             return (
                               <p key={uIdx} className="max-w-3xl text-base leading-relaxed text-slate-600">
-                                {u.text}
+                                <BrandText text={u.text} />
                               </p>
                             );
                           }
@@ -468,7 +469,7 @@ export function EditorialPageTemplate({
                                     </h3>
                                     {card.body && (
                                       <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                                        {card.body}
+                                        <BrandText text={card.body} />
                                       </p>
                                     )}
                                   </article>
@@ -537,7 +538,7 @@ export function EditorialPageTemplate({
                                     : 'text-base leading-relaxed text-slate-600'
                                 }
                               >
-                                {u.text}
+                                <BrandText text={u.text} />
                               </p>
                             );
                           }
@@ -576,7 +577,7 @@ export function EditorialPageTemplate({
                     {relatedEyebrow}
                   </span>
                   <h2 className="mt-2 font-display text-2xl font-medium uppercase tracking-[-0.025em] text-[#0a0c10] sm:text-3xl">
-                    {relatedTitle}
+                    <BrandText text={relatedTitle} />
                   </h2>
                 </div>
               </div>
@@ -594,7 +595,7 @@ export function EditorialPageTemplate({
                         </span>
                       )}
                       <span className="mt-0.5 block truncate font-display text-base font-semibold text-[#0a0c10]">
-                        {link.label}
+                        <BrandText text={link.label} />
                       </span>
                     </div>
                     <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0097d9]" />

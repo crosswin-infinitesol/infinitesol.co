@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { ArrowUpRight } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { BrandText } from './BrandText';
 import { scrollToWorld } from './SmoothScrollProvider';
 import { useSceneStore } from '@/store/useSceneStore';
 import {
@@ -64,7 +65,7 @@ export function Footer() {
               Digital Systems
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
-              Partner with InfiniteSol to engineer custom software, cloud platforms, and practical AI built around your real workflows.
+              Partner with <BrandText text="InfiniteSol" /> to engineer custom software, cloud platforms, and practical AI built around your real workflows.
             </p>
           </div>
 
@@ -99,7 +100,7 @@ export function Footer() {
               <BrandLogo />
             </button>
             <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
-              © 2026 InfiniteSol Software House. All rights reserved.
+              © 2026 <BrandText text="InfiniteSol" /> Software House. All rights reserved.
             </p>
             <div className="space-y-1 text-xs leading-relaxed text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
               <p>Dubai — Al Shafar Tower 1, TECOM, Dubai Internet City</p>
