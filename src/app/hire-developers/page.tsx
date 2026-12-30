@@ -27,7 +27,7 @@ export default function HireDevelopersPage() {
       title="Hire Dedicated Software & AI Developers | InfiniteSol"
       description="Explore 23 specialist engineering profiles across AI & Data, Web, Mobile, and Cloud & APIs."
       canonicalPath="/hire-developers"
-      heroImage="/images/orbit-05-ai.jpg"
+      heroImage="/images/page-hire.jpg"
       eyebrow="Hire Developers"
       headlineLead="Specialist talent"
       headlineTail="around your stack."

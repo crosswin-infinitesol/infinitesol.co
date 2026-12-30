@@ -27,7 +27,7 @@ export default function ServicesPage() {
       title="Software, Web, Mobile & AI Services | InfiniteSol"
       description="Explore custom software development, ERP, AI & IoT, design, cloud, DevOps, and growth services built around your business."
       canonicalPath="/services"
-      heroImage="/images/orbit-02-systems.jpg"
+      heroImage="/images/page-services.jpg"
       eyebrow="Services"
       headlineLead="Engineering built"
       headlineTail="to scale."

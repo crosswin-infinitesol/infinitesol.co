@@ -65,7 +65,7 @@ export function LusionStageHUD() {
         smoothScaled += (targetScaled - smoothScaled) * (reduce ? 1 : 0.14);
 
         if (pctRef.current) {
-          pctRef.current.textContent = `${String(Math.round(raw * 100)).padStart(3, '0')}%`;
+          pctRef.current.textContent = `${String(Math.round(raw * 100)).padStart(2, '0')}%`;
         }
 
         // Precision horizon crosshairs drift & rotate (+ -> × -> +) through seams
@@ -191,7 +191,7 @@ export function LusionStageHUD() {
           ref={pctRef}
           className="mt-2 font-mono text-[9px] tracking-[0.22em] text-[#5cc8f5]/85"
         >
-          000%
+          00%
         </span>
       </div>
 
@@ -267,13 +267,21 @@ export function LusionStageHUD() {
 
                     {isHero ? (
                       <h1 className="font-display text-[clamp(1.65rem,3.1vw,2.7rem)] font-medium uppercase leading-[1.08] tracking-[-0.025em] text-white [text-shadow:0_4px_22px_rgba(0,0,0,0.9)]">
-                        <CipherText
-                          text="INFINITESOL"
-                          active={isActive}
-                          delayMs={80}
-                          durationMs={620}
-                          className="block"
-                        />
+                        <span className="block">
+                          <CipherText
+                            text="INFINITE"
+                            active={isActive}
+                            delayMs={80}
+                            durationMs={520}
+                          />
+                          <CipherText
+                            text="SOL"
+                            active={isActive}
+                            delayMs={180}
+                            durationMs={420}
+                            className="text-[#0097d9]"
+                          />
+                        </span>
                         <CipherText
                           text="SOFTWARE ENGINEERING"
                           active={isActive}

@@ -155,7 +155,7 @@ export const WORLD_BEATS: ScrollWorldBeat[] = [
     id: 'world-global',
     index: '06',
     label: 'Connect',
-    eyebrow: 'Dubai Internet City ↔ Coimbatore, India',
+    eyebrow: 'Start your next build',
     title: 'Build what comes next',
     body: 'Bring a rough outline, an old workflow, or a bold new product idea. We plan the first practical step together and ship transparently.',
     accent: '#5cc8f5',

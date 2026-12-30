@@ -76,7 +76,7 @@ export default function IndustriesPage() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/orbit-04-industries.jpg"
+              src="/images/page-industries.jpg"
               alt=""
               loading="eager"
               decoding="sync"
