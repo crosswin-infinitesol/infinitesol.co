@@ -6,10 +6,34 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Mail, MessageSquare } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { scrollToSection, scrollToWorld } from './SmoothScrollProvider';
+import { scrollToWorld } from './SmoothScrollProvider';
 import { useSceneStore } from '@/store/useSceneStore';
-import { WORLD_BEATS } from '@/data/worlds';
 import { CONTACT_EMAIL, CONTACT_PHONE, WHATSAPP_URL } from '@/lib/utils';
+
+const PRIMARY_MENU = [
+  { index: '01', label: 'Home', href: '/', match: (p: string) => p === '/' },
+  { index: '02', label: 'Services', href: '/services', match: (p: string) => p.startsWith('/services') },
+  { index: '03', label: 'Industries', href: '/industries', match: (p: string) => p.startsWith('/industries') },
+  { index: '04', label: 'Hire Developers', href: '/hire-developers', match: (p: string) => p === '/hire-developers' },
+  { index: '05', label: 'About', href: '/about', match: (p: string) => p === '/about' },
+  { index: '06', label: 'Careers', href: '/careers', match: (p: string) => p === '/careers' },
+  { index: '07', label: 'Contact', href: '/contact', match: (p: string) => p === '/contact' },
+];
+
+const INDUSTRY_LINKS = [
+  { label: 'FinTech', href: '/industries/fintech' },
+  { label: 'HealthTech', href: '/industries/healthtech' },
+  { label: 'EdTech', href: '/industries/edtech' },
+  { label: 'E-Commerce', href: '/industries/ecommerce' },
+  { label: 'Logistics', href: '/industries/logistics' },
+  { label: 'Telecom', href: '/industries/telecom' },
+];
+
+const COMPANY_LINKS = [
+  { label: 'Why Choose InfiniteSol', href: '/why-choose-infinitesol' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Terms & Conditions', href: '/terms-conditions' },
+];
 
 export function Navbar() {
   const pathname = usePathname();
@@ -19,7 +43,10 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [overLight, setOverLight] = useState(false);
   const setBriefOpen = useSceneStore((s) => s.setBriefOpen);
-  const activeChapter = useSceneStore((s) => s.activeChapter);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -47,22 +74,13 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
-  const jumpWorld = (idx: number) => {
+  const goHomeTop = () => {
     setMenuOpen(false);
     if (!isHome) {
       router.push('/');
       return;
     }
-    scrollToWorld(idx);
-  };
-
-  const jumpSection = (id: string) => {
-    setMenuOpen(false);
-    if (!isHome) {
-      router.push(`/#${id}`);
-      return;
-    }
-    scrollToSection(id);
+    scrollToWorld(0);
   };
 
   return (
@@ -74,7 +92,7 @@ export function Navbar() {
         >
           <button
             type="button"
-            onClick={() => jumpWorld(0)}
+            onClick={goHomeTop}
             className={`group cursor-pointer rounded-full px-1 py-1 focus-visible:outline-none ${
               overLight && !menuOpen ? '' : 'drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]'
             }`}
@@ -151,73 +169,93 @@ export function Navbar() {
             className="fixed inset-0 z-[70] flex flex-col justify-between overflow-y-auto bg-[#0a0c10]/96 px-6 py-24 backdrop-blur-2xl sm:px-14"
           >
             <div className="mx-auto grid w-full max-w-6xl gap-12 md:grid-cols-12">
-              <div className="md:col-span-8">
+              <div className="md:col-span-7">
                 <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-slate-400">
-                  InfiniteSol Capabilities
+                  Navigation
                 </span>
                 <div className="mt-6 divide-y divide-white/10">
-                  {WORLD_BEATS.map((beat, idx) => {
-                    const active = isHome && activeChapter === idx;
+                  {PRIMARY_MENU.map((item, idx) => {
+                    const active = item.match(pathname);
                     return (
-                      <motion.button
-                        key={beat.id}
-                        type="button"
+                      <motion.div
+                        key={item.href}
                         initial={{ opacity: 0, x: -24 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.04 }}
-                        onClick={() => jumpWorld(idx)}
-                        className="group flex w-full cursor-pointer items-center justify-between py-4 text-left"
+                        transition={{ delay: idx * 0.035 }}
                       >
-                        <span className="flex items-baseline gap-5">
-                          <span className="font-mono text-xs tracking-[0.2em] text-slate-500 group-hover:text-[#0097d9]">
-                            {beat.index}
+                        <Link
+                          href={item.href}
+                          onClick={(e) => {
+                            if (item.href === '/' && isHome) {
+                              e.preventDefault();
+                              goHomeTop();
+                            } else {
+                              setMenuOpen(false);
+                            }
+                          }}
+                          className="group flex w-full items-center justify-between py-3.5 text-left"
+                        >
+                          <span className="flex items-baseline gap-5">
+                            <span className="font-mono text-xs tracking-[0.2em] text-slate-500 group-hover:text-[#0097d9]">
+                              {item.index}
+                            </span>
+                            <span
+                              className={`font-display text-3xl font-medium tracking-[-0.03em] transition-all sm:text-[2.6rem] ${
+                                active
+                                  ? 'text-[#5cc8f5]'
+                                  : 'text-[#f2f4f8] group-hover:translate-x-2 group-hover:text-white'
+                              }`}
+                            >
+                              {item.label}
+                            </span>
                           </span>
-                          <span
-                            className={`font-display text-3xl font-bold tracking-[-0.03em] transition-all sm:text-5xl ${
-                              active
-                                ? 'text-[#5cc8f5]'
-                                : 'text-[#f2f4f8] group-hover:translate-x-2 group-hover:text-white'
-                            }`}
-                          >
-                            {beat.label}
-                          </span>
-                        </span>
-                        <ArrowUpRight className="h-5 w-5 text-slate-500 transition group-hover:text-[#0097d9]" />
-                      </motion.button>
+                          <ArrowUpRight className="h-5 w-5 text-slate-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0097d9]" />
+                        </Link>
+                      </motion.div>
                     );
                   })}
                 </div>
               </div>
 
-              <div className="flex flex-col justify-end gap-8 md:col-span-4">
+              <div className="flex flex-col justify-end gap-8 md:col-span-5 md:pl-6">
                 <div className="space-y-3">
                   <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
-                    Explore
+                    Industries
                   </span>
-                  <div className="flex flex-col items-start gap-2.5 text-lg font-medium text-slate-300">
-                    <button
-                      type="button"
-                      onClick={() => jumpSection('integrations')}
-                      className="cursor-pointer transition hover:text-white"
-                    >
-                      Integrations &amp; Delivery →
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => jumpSection('stack')}
-                      className="cursor-pointer transition hover:text-white"
-                    >
-                      Engineering Stack →
-                    </button>
-                    <Link
-                      href="/careers"
-                      onClick={() => setMenuOpen(false)}
-                      className={`transition hover:text-[#5cc8f5] ${
-                        pathname === '/careers' ? 'text-[#5cc8f5]' : 'text-white'
-                      }`}
-                    >
-                      Careers (4 Open Roles) ↗
-                    </Link>
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-medium">
+                    {INDUSTRY_LINKS.map((ind) => (
+                      <Link
+                        key={ind.href}
+                        href={ind.href}
+                        onClick={() => setMenuOpen(false)}
+                        className={`inline-flex items-center gap-1.5 transition hover:text-[#5cc8f5] ${
+                          pathname === ind.href ? 'text-[#5cc8f5]' : 'text-slate-200'
+                        }`}
+                      >
+                        <span>{ind.label}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-slate-500" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-3 border-t border-white/10 pt-6">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
+                    Company &amp; Legal
+                  </span>
+                  <div className="flex flex-col items-start gap-2 text-sm text-slate-300">
+                    {COMPANY_LINKS.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setMenuOpen(false)}
+                        className={`transition hover:text-[#5cc8f5] ${
+                          pathname === link.href ? 'text-[#5cc8f5]' : 'text-slate-300'
+                        }`}
+                      >
+                        {link.label} ↗
+                      </Link>
+                    ))}
                   </div>
                 </div>
 

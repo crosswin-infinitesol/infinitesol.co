@@ -120,28 +120,36 @@ export function Footer() {
             </h3>
             <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-100 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
               <button type="button" onClick={() => goWorld(0)} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
-                Vision
+                Home
               </button>
-              <button type="button" onClick={() => goWorld(4)} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
-                AI Core
-              </button>
-              <button type="button" onClick={() => goWorld(1)} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
-                Systems
-              </button>
+              <Link href="/services" className="text-left transition hover:text-[#5cc8f5]">
+                Services
+              </Link>
+              <Link href="/industries" className="text-left transition hover:text-[#5cc8f5]">
+                Industries
+              </Link>
+              <Link href="/hire-developers" className="text-left transition hover:text-[#5cc8f5]">
+                Hire Devs
+              </Link>
+              <Link href="/about" className="text-left transition hover:text-[#5cc8f5]">
+                About
+              </Link>
+              <Link href="/careers" className="text-left transition hover:text-[#5cc8f5]">
+                Careers
+              </Link>
+              <Link href="/contact" className="text-left transition hover:text-[#5cc8f5]">
+                Contact
+              </Link>
               <button type="button" onClick={() => goSection('integrations')} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
                 Integrations
               </button>
-              <button type="button" onClick={() => goWorld(2)} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
-                Products
-              </button>
-              <button type="button" onClick={() => goSection('stack')} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
-                Tech Stack
-              </button>
-              <button type="button" onClick={() => goWorld(3)} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
-                Industries
-              </button>
-              <Link href="/careers" className="text-left transition hover:text-[#5cc8f5]">
-                Careers
+            </div>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-slate-300/90">
+              <Link href="/privacy-policy" className="transition hover:text-[#5cc8f5]">
+                Privacy Policy
+              </Link>
+              <Link href="/terms-conditions" className="transition hover:text-[#5cc8f5]">
+                Terms &amp; Conditions
               </Link>
             </div>
           </div>

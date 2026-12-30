@@ -1,0 +1,76 @@
+# InfiniteSol Website — Project Rules & Design Standards
+
+This document captures all agreed design, content, animation, SEO, and engineering rules for `c:\Project\infinitesol.co`. Follow these rules on every future edit and new page.
+
+---
+
+## 1. Brand Identity & Logo
+- **Original logo only:** Always render `public/assets/infinitesol_logo.png` untouched (exact gray `infinite` + cyan symbol/`sol`). Never recolor, invert, re-tint, or apply CSS filters to it.
+- **Instant paint:** Keep the logo preloaded in `src/app/layout.tsx` (`fetchPriority="high"`) and rendered with `loading="eager"` and `decoding="sync"`.
+
+## 2. Typography
+- **Original repo fonts:** Keep `Space Grotesk` (display, 300–700), `Plus Jakarta Sans` (body, 200–800), and `JetBrains Mono Variable` (eyebrows, HUD labels, telemetry, button text).
+- **No italics:** Do not use `italic` or `<em>` styling anywhere on the homepage. Keep headings upright across all subpages for visual consistency.
+- **Compact headline scale:** Keep homepage stage typography crisp and compact (`clamp(1.65rem, 3.1vw, 2.7rem)` hero, `clamp(1.55rem, 2.85vw, 2.45rem)` chapters, `clamp(1.15rem, 1.75vw, 1.6rem)` right tagline).
+
+## 3. Color System & Dark-to-Light Structure
+- **Dark orbital zone:** Charcoal-slate monochrome (`#0a0c10` / `#050608`), crisp silver-white (`#f2f4f8` / `#bfe8fa`), and InfiniteSol cyan accent (`#0097d9` / `#5cc8f5`).
+- **Light sunlit orbital dock (`#light-dock`):** Continuous ice-white canvas (`#f3f6fa → #ffffff → #edf2f7`) with an 84px subtle telemetry grid, concentric rotating SVG orbital rings (`transform-box: view-box; transform-origin: 600px 450px` so rings rotate without wobble), pulsing cyan relay dots, dark `#0a0c10` / `slate-600` ink, and `#007eb5` / `#0097d9` accents.
+  - **Homepage (`/`):** Light theme runs continuously from **Enterprise Integrations** → **From idea to delivery** → **Engineering Capabilities** → **Start with the work** CTA right up until the dark lunar **Footer**.
+  - **Subpages (`/careers`, `/industries`, `/services`, `/hire-developers`, `/about`, `/why-choose-infinitesol`, `/contact`, `/privacy-policy`, `/terms-conditions`):** Only the **top hero section** is dark; everything beneath it up until the dark **Footer** uses `#light-dock`.
+- **Sharp architectural style:** Use crisp `1px` hairline borders, `+` corner registration marks, and sharp-cornered primary/secondary buttons (`rounded-none`) inside `#light-dock`, closing CTAs, and the footer. Avoid bubbly rounded cards or fuzzy white blob glows.
+- **Footer:** Compact Orbita-inspired dark monochrome layout with full-bleed `orbit-06-global.jpg` (`absolute inset-0`), strong vertical dark scrim (`0.92 → 0.78 → 0.48`), sharp dual CTAs, high-contrast links (`text-slate-100` / `text-slate-200`), and zero dead bottom gap.
+
+## 4. Header / Navbar
+- **Always transparent:** `<header>` must always be `bg-transparent` — never apply a background color, blur bar, or bottom border strip on any route or scroll position.
+- **Adaptive pill polarity:** Keep floating controls (`Mail`, `Let's Talk`, `Menu`) legible by flipping polarity automatically (`dark` pills over `#light-dock`, `light` pills over dark orbital plates, heroes, and footer). Sync the switch threshold (`r.top < vh * 0.62`) with the daylight morph veil.
+- **Stacking & close behavior:** Keep `<header>` at `z-[75]` (above menu overlay `z-[70]`, below `DetailDrawer` `z-[80]` and `BriefModal` `z-[85]`). Menu must always close via the `CLOSE` button, `Escape` key, navigation links, and `LET'S TALK`.
+
+## 5. Custom Cursor
+- **`MagneticCursor.tsx`** must adapt dynamically on both `pointermove` and `scroll`:
+  - Over `#light-dock` (with no dark modal/drawer open): dark `#0a0c10` ring, dot, and label with cyan highlight.
+  - Over dark sections, footer, and modals: white ring, dot, and label.
+- Only trigger React state updates when visibility or surface polarity actually changes.
+
+## 6. Imagery, Backgrounds & Ambient WebGL
+- **Keep the 6 orbital plates (`orbit-01..06*.jpg`):** Do not replace them with drawn/wireframe scenes, `tech-*.jpg`, alien 3D geometry, or 3D rockets. Adapt text copy to fit the imagery instead.
+- **Natural lighting only:** Plate 01 uses self-masked real-pixel halation bloom (`mix-blend-mode: screen` on overlaid copies). Do not use artificial cyan CSS cones, polygon light beams, or pasted sticker overlays.
+- **Circular bokeh dust only:** `OrbitDustOverlay.tsx` renders smooth circular GLSL bokeh stardust motes (`discard` outside radius `0.5`). No square particles, floating rocks, or 3D models.
+- **Dark-to-light transition:** Use the seamless **full-viewport Daylight Morph** (`SolarHorizonTransition.tsx`, fixed scroll-scrubbed opacity veil over transparent `#light-dock`). Do not reintroduce flat gradient strip transitions, SVG arcs, cartoon sparkles, or cut-out comet overlays.
+
+## 7. Scroll, Animation & Anti-Flicker Standards
+- **Always load from top on refresh:** Use `ScrollToTopOnLoad.tsx` (`history.scrollRestoration = 'manual'`) plus `Lenis` + `scrollTelemetry` reset when there is no URL hash (preserve explicit hash links like `/#integrations` and `#open-roles`).
+- **No top progress bar:** Keep the fixed top horizontal scroll progress bar removed.
+- **Anti-flicker invariants:**
+  - All 6 orbital plates stay `loading="eager"`, `decoding="sync"`, permanently GPU-resident (`opacity` only, no `visibility: hidden` texture teardown), with monotonic stacking (`zIndex: i + 1`) — never swap `z-index` mid-crossfade.
+  - Match scroll lerp damping (`0.14`) between `LusionStageHUD.tsx` and `OrbitScrollWorldHost.tsx`.
+  - Never combine `preserve-3d` + dynamic `rotateX`/`rotateY` + toggling `filter: blur()` over `backdrop-blur` buttons.
+  - Use flat GPU `translate3d` (no fractional `scale` shimmer on text), `text-shadow` instead of `filter: drop-shadow` on moving HUD text, non-overlapping chapter fade windows (`0.44`), and solid/semi-opaque pills inside animated stage layers.
+  - Use hysteresis (`Math.abs(smoothScaled - lastActive) > 0.58`) for `activeWorld` switching so chapter seams never bounce `CipherText`.
+- **`CipherText` layout stability:** Always lock the final text box using an invisible spacer (`aria-hidden`) with an `absolute inset-0` overlay, width-balanced glyph pool, and explicit stacked `block` headline lines so proportional fonts never re-wrap or bounce vertically during decode.
+
+## 8. Preloader
+- **Spacecraft boot UI (`INFINITESOL // FLIGHT-OS 2.6`):** Keep it snappy at **`1.8s` duration + `0.22s` hold (`~2.0s` total)** with `Skip Boot →`, `prefers-reduced-motion` bypass, and timer cleanup on unmount.
+- **Synced hero reveal:**
+  - `.hero-entry-bloom` delay (`2.05s`) fires right as the split-airlock shutter opens.
+  - Pass `active={activeWorld === idx && preloaderDone}` (via `useSceneStore`) so hero `CipherText` decryption starts when the preloader opens instead of finishing behind the shutter.
+
+## 9. Content Truthfulness & Tooling Cost
+- **Real InfiniteSol facts only:** Pull all copy strictly from `E:\InfiniteSol\infinitesol.co` / `src/data/extracted-pages.json` (founded 2015, Dubai Internet City & Coimbatore, `info@infinitesol.co`, `+91 880 718 6799`, LinkedIn `company/infinitesol`, 4 open roles). Never fabricate client logos, metrics, testimonials, operating hours, or salaries.
+- **Clean extracted strings:** Pass reference content through `cleanCopy()` in `src/lib/pages.ts` to fix merged HTML-extract spacing issues (`Around your project`, `Chapter 01Share`, `devOps`, etc.).
+- **Free (\$0) solutions only:** Do not require paid third-party CLI services (e.g. Monid, Higgsfield) unless explicitly requested.
+
+## 10. SEO, Routing & Multi-Page Architecture
+- **1-to-1 reference URL parity (55 static routes):**
+  - `/` (homepage)
+  - `/industries` + `/industries/[slug]` (6 sectors)
+  - `/services` + `/services/[slug]` (16 core services + 23 `hire-*` specialist pages)
+  - `/hire-developers` (specialist hub)
+  - `/about`, `/why-choose-infinitesol`, `/careers`, `/contact`, `/privacy-policy`, `/terms-conditions`
+- **Every route includes:** Unique `<title>`, meta description, canonical URL, OpenGraph/Twitter tags, breadcrumb navigation, JSON-LD (`WebPage` / `CollectionPage`, `BreadcrumbList`, plus `Service` / `FAQPage` where applicable), and inclusion in `src/app/sitemap.ts`.
+- **Homepage scope:** Keep Careers and long-form service/industry details on their dedicated SEO pages rather than crowding the homepage.
+
+## 11. Local Dev, LAN Access & Verification
+- **Wi-Fi / mobile testing:** Include your real Wi-Fi IPv4 (`192.168.1.8`) in `next.config.ts` `allowedDevOrigins` (not the WSL virtual adapter `172.29.128.1`). Run `npm run dev -- -H 0.0.0.0` when testing from another device on the same Wi-Fi.
+- **Do not kill/restart port `3000`:** Never stop or restart the user's running server on port `3000` without asking.
+- **Safe verification while `dev` is running:** Run `tsc --noEmit` instead of `next build` while `next dev` is live (running `next build` overwrites `.next` and can leave `dev` serving stale chunks / frozen preloader at `000%`). Run `npm run build` after stopping `dev` to verify full static generation.

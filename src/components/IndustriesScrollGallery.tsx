@@ -1,0 +1,185 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import Link from 'next/link';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowUpRight } from 'lucide-react';
+import { INDUSTRIES } from '@/data/homepage';
+import { useSceneStore } from '@/store/useSceneStore';
+
+gsap.registerPlugin(ScrollTrigger);
+
+export function IndustriesScrollGallery() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const countRef = useRef<HTMLSpanElement>(null);
+  const setCursorLabel = useSceneStore((s) => s.setCursorLabel);
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
+      () => {
+        const track = trackRef.current;
+        const section = sectionRef.current;
+        if (!track || !section) return;
+
+        const getScrollAmount = () =>
+          Math.max(0, track.scrollWidth - window.innerWidth + 96);
+
+        gsap.to(track, {
+          x: () => -getScrollAmount(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: () => `+=${getScrollAmount() + 360}`,
+            pin: true,
+            scrub: 0.9,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              if (progressRef.current) {
+                progressRef.current.style.transform = `scaleX(${self.progress.toFixed(4)})`;
+              }
+              if (countRef.current) {
+                const idx = Math.min(
+                  INDUSTRIES.length,
+                  Math.max(1, Math.round(self.progress * (INDUSTRIES.length - 1)) + 1)
+                );
+                countRef.current.textContent = `${String(idx).padStart(2, '0')} / ${String(INDUSTRIES.length).padStart(2, '0')}`;
+              }
+            },
+          },
+        });
+      }
+    );
+
+    return () => {
+      mm.revert();
+      setCursorLabel('');
+    };
+  }, [setCursorLabel]);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="industries-gallery"
+      aria-label="Select your industry"
+      className="relative z-10 flex min-h-screen flex-col justify-center overflow-x-clip py-20 lg:py-0"
+    >
+      {/* Section Header */}
+      <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
+              <span className="h-[1px] w-8 bg-[#0097d9]" />
+              Sector solutions
+            </span>
+            <h2 className="mt-3 font-display text-[clamp(2rem,4.2vw,3.45rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-[#0a0c10]">
+              Select your <span className="not-italic text-[#0082bd]">industry</span>
+            </h2>
+          </div>
+
+          <div className="flex flex-col items-start gap-2.5 lg:items-end">
+            <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <span className="hidden lg:inline">Keep scrolling to glide →</span>
+              <span className="lg:hidden">Swipe to explore sectors →</span>
+            </p>
+            {/* Inline section progress track (desktop pinned glide only) */}
+            <div className="hidden items-center gap-3 lg:flex">
+              <span
+                ref={countRef}
+                className="font-mono text-[10px] font-semibold tabular-nums tracking-[0.18em] text-[#007eb5]"
+              >
+                01 / 06
+              </span>
+              <div className="h-[2px] w-36 bg-slate-900/12">
+                <div
+                  ref={progressRef}
+                  className="h-full origin-left bg-[#0097d9]"
+                  style={{ transform: 'scaleX(0)' }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Pinned horizontal gallery on desktop; smooth snap-scroll strip on mobile/tablet */}
+      <div className="mt-10 w-full overflow-x-auto pb-6 lg:mt-12 lg:overflow-visible lg:pb-0 snap-x snap-mandatory">
+        <div
+          ref={trackRef}
+          className="flex w-max gap-6 px-6 sm:px-8 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:pr-24 will-change-transform"
+        >
+          {INDUSTRIES.map((ind) => (
+            <Link
+              key={ind.id}
+              href={`/industries/${ind.id}`}
+              onPointerEnter={() => setCursorLabel('EXPLORE')}
+              onPointerLeave={() => setCursorLabel('')}
+              className="group relative flex h-[430px] w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-none border border-slate-900/14 bg-white/95 text-left shadow-[0_18px_48px_-28px_rgba(10,12,16,0.24)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0097d9]/60 sm:h-[465px] sm:w-[365px]"
+            >
+              {/* Top crisp cyan hairline hover accent */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] origin-left scale-x-0 bg-[#0097d9] transition-transform duration-300 group-hover:scale-x-100"
+              />
+
+              {/* Real sector photograph */}
+              <div className="relative h-52 w-full shrink-0 overflow-hidden bg-slate-900">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={ind.image}
+                  alt={ind.title}
+                  loading="eager"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, rgba(10,12,16,0.18) 0%, rgba(10,12,16,0.08) 55%, rgba(10,12,16,0.55) 100%)',
+                  }}
+                />
+                <span className="absolute left-4 top-4 border border-white/25 bg-[#0a0c10]/72 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.2em] text-white backdrop-blur-sm">
+                  {ind.index} / 06
+                </span>
+              </div>
+
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="font-display text-2xl font-semibold leading-snug tracking-[-0.025em] text-[#0a0c10]">
+                  {ind.title}
+                </h3>
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
+                  {ind.description}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {ind.highlights.map((h) => (
+                    <span
+                      key={h}
+                      className="border border-slate-900/12 bg-slate-900/[0.03] px-2.5 py-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.06em] text-slate-700"
+                    >
+                      {h}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex items-center justify-between border-t border-slate-900/10 pt-4 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#0a0c10] transition-colors group-hover:text-[#007eb5]">
+                  <span>Explore sector</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#0097d9] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
