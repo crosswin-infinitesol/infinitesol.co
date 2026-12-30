@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-// Width-balanced uppercase glyph pool so proportional fonts stay visually steady while decoding
-const GLYPHS = 'ABCDEFGHJKLNPRSTUVXYZ0123456789/+';
+// Clean, width-balanced uppercase glyphs (no slash/symbol strobe glitches in proportional fonts)
+const GLYPHS = 'ABCDEFGHJKLNPRSTUVXYZ0123456789';
+const PUNCTUATION = new Set([' ', '·', '—', '↔', '&', ',', '.']);
+const TICK_MS = 52; // ~19fps filmic terminal cadence — eliminates 60–120Hz strobe flicker
 
 interface CipherTextProps {
   text: string;
@@ -17,7 +19,9 @@ interface CipherTextProps {
  * Encryption / Cipher-Decode text reveal:
  * - Renders real semantic text in SSR HTML for 100% SEO & accessibility.
  * - Uses an invisible layout-locked spacer holding the exact final `text` box so
- *   proportional fonts (Space Grotesk) never jump widths or re-wrap lines while decoding.
+ *   proportional fonts never jump widths or re-wrap lines while decoding.
+ * - Throttles scramble updates (~19fps) and animates only a tight 3-character
+ *   leading frontier so headlines read crisply without strobe flicker.
  * - Respects `prefers-reduced-motion`.
  */
 export function CipherText({
@@ -48,64 +52,57 @@ export function CipherText({
       return;
     }
 
+    const chars = Array.from(text);
+
     const startDecode = () => {
-      const start = performance.now();
-      const chars = Array.from(text);
+      let start: number | null = null;
+      let lastTick = -TICK_MS;
+      let tickStep = 0;
 
       const frame = (now: number) => {
-        const elapsed = now - start;
+        if (start === null) start = now;
+        const elapsed = Math.max(0, now - start);
         const progress = Math.min(1, elapsed / durationMs);
-        const resolvedCount = Math.floor(Math.pow(progress, 0.85) * chars.length);
 
-        let out = '';
-        for (let i = 0; i < chars.length; i++) {
-          const ch = chars[i];
-          if (
-            ch === ' ' ||
-            ch === '·' ||
-            ch === '—' ||
-            ch === '↔' ||
-            ch === '&' ||
-            ch === ',' ||
-            ch === '.'
-          ) {
-            out += ch;
-          } else if (i < resolvedCount) {
-            out += ch;
-          } else if (i < resolvedCount + 6) {
-            out += GLYPHS[Math.floor((elapsed * 0.04 + i * 7) % GLYPHS.length)];
-          } else {
-            out += GLYPHS[(Math.floor(elapsed * 0.025) + i * 13) % GLYPHS.length];
-          }
-        }
-
-        setDisplay(out);
-
-        if (progress < 1) {
-          rafRef.current = requestAnimationFrame(frame);
-        } else {
+        if (progress >= 1) {
           setDisplay(text);
+          return;
         }
+
+        if (elapsed - lastTick >= TICK_MS) {
+          lastTick = elapsed;
+          tickStep += 1;
+          const resolvedCount = Math.floor(Math.pow(progress, 0.88) * chars.length);
+
+          let out = '';
+          for (let i = 0; i < chars.length; i++) {
+            const ch = chars[i];
+            if (PUNCTUATION.has(ch) || i < resolvedCount) {
+              out += ch;
+            } else if (i < resolvedCount + 3) {
+              // Only the 3-character decoding frontier cycles softly
+              out += GLYPHS[(tickStep * 5 + i * 7) % GLYPHS.length];
+            } else {
+              // Ahead of frontier stays calm & steady (no full-line strobe flashing)
+              out += GLYPHS[(i * 7 + 3) % GLYPHS.length];
+            }
+          }
+
+          setDisplay(out);
+        }
+
+        rafRef.current = requestAnimationFrame(frame);
       };
 
       rafRef.current = requestAnimationFrame(frame);
     };
 
+    const initialEncrypted = chars
+      .map((ch, i) => (PUNCTUATION.has(ch) ? ch : GLYPHS[(i * 7 + 3) % GLYPHS.length]))
+      .join('');
+    setDisplay(initialEncrypted);
+
     if (delayMs > 0) {
-      const initialEncrypted = Array.from(text)
-        .map((ch, i) =>
-          ch === ' ' ||
-          ch === '·' ||
-          ch === '—' ||
-          ch === '↔' ||
-          ch === '&' ||
-          ch === ',' ||
-          ch === '.'
-            ? ch
-            : GLYPHS[(i * 7 + 3) % GLYPHS.length]
-        )
-        .join('');
-      setDisplay(initialEncrypted);
       timerRef.current = setTimeout(startDecode, delayMs);
     } else {
       startDecode();

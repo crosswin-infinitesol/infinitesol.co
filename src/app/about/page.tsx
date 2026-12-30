@@ -27,7 +27,7 @@ export default function AboutPage() {
         { name: 'Home', href: '/' },
         { name: 'About', href: '/about' },
       ]}
-      heroImage="/images/orbit-01-hero.jpg"
+      heroImage="/images/page-about.jpg"
       emailSubject="Introduction to InfiniteSol"
       primaryCtaLabel="Talk to our team"
       relatedEyebrow="Company"

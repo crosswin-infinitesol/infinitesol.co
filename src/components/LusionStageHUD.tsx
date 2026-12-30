@@ -129,16 +129,20 @@ export function LusionStageHUD() {
             return;
           }
 
-          // Pure integer-rounded 2D GPU glide (no fractional scale shimmer, no blur thrash)
+          // Snap idle hero/chapter layers to crisp integer pixels (zero subpixel shimmer)
           const arcY = d * -24 + Math.sin(t * 0.72 + i * 1.4) * 3;
+          const lx = Math.round(mx * -6);
+          const ly = Math.round(arcY + my * 4);
 
           if (left) {
-            left.style.transform = `translate3d(${(mx * -6).toFixed(1)}px, ${(arcY + my * 4).toFixed(1)}px, 0)`;
+            left.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
           }
 
           if (right) {
             const rArcY = -d * 20 + Math.cos(t * 0.68 + i * 1.1) * 3.5;
-            right.style.transform = `translate3d(${(mx * 8).toFixed(1)}px, ${(rArcY + my * -3.5).toFixed(1)}px, 0)`;
+            const rx = Math.round(mx * 8);
+            const ry = Math.round(rArcY + my * -3.5);
+            right.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
           }
         });
       }
@@ -260,61 +264,60 @@ export function LusionStageHUD() {
                       <CipherText
                         text={beat.eyebrow.toUpperCase()}
                         active={isActive}
-                        durationMs={560}
+                        delayMs={isHero ? 260 : 0}
+                        durationMs={680}
                         className="text-[#5cc8f5]"
                       />
                     </div>
 
                     {isHero ? (
                       <h1 className="font-display text-[clamp(1.65rem,3.1vw,2.7rem)] font-medium uppercase leading-[1.08] tracking-[-0.025em] text-white [text-shadow:0_4px_22px_rgba(0,0,0,0.9)]">
-                        <span className="block">
+                        <span className="block whitespace-nowrap">
                           <CipherText
                             text="INFINITE"
                             active={isActive}
-                            delayMs={80}
-                            durationMs={520}
+                            delayMs={260}
+                            durationMs={495}
                           />
                           <CipherText
                             text="SOL"
                             active={isActive}
-                            delayMs={180}
-                            durationMs={420}
+                            delayMs={755}
+                            durationMs={185}
                             className="text-[#0097d9]"
                           />
                         </span>
                         <CipherText
                           text="SOFTWARE ENGINEERING"
                           active={isActive}
-                          delayMs={220}
-                          durationMs={760}
-                          className="block font-normal text-white/92"
+                          delayMs={260}
+                          durationMs={680}
+                          className="block text-white/92"
                         />
-                        <span className="block not-italic text-[#bfe8fa]">
-                          <CipherText
-                            text="BEYOND THE POSSIBLE"
-                            active={isActive}
-                            delayMs={380}
-                            durationMs={860}
-                          />
-                        </span>
+                        <CipherText
+                          text="BEYOND THE POSSIBLE"
+                          active={isActive}
+                          delayMs={260}
+                          durationMs={680}
+                          className="block text-[#bfe8fa]"
+                        />
                       </h1>
                     ) : (
                       <h2 className="font-display text-[clamp(1.55rem,2.85vw,2.45rem)] font-medium uppercase leading-[1.08] tracking-[-0.025em] text-white [text-shadow:0_4px_22px_rgba(0,0,0,0.9)]">
                         <CipherText
                           text={lead.toUpperCase()}
                           active={isActive}
-                          delayMs={40}
-                          durationMs={580}
+                          delayMs={0}
+                          durationMs={640}
                           className="block"
                         />
-                        <span className="block not-italic text-[#bfe8fa]">
-                          <CipherText
-                            text={tail.toUpperCase()}
-                            active={isActive}
-                            delayMs={200}
-                            durationMs={720}
-                          />
-                        </span>
+                        <CipherText
+                          text={tail.toUpperCase()}
+                          active={isActive}
+                          delayMs={0}
+                          durationMs={640}
+                          className="block text-[#bfe8fa]"
+                        />
                       </h2>
                     )}
 
@@ -383,14 +386,14 @@ export function LusionStageHUD() {
                         <CipherText
                           text={pair.top}
                           active={isActive}
-                          delayMs={260}
-                          durationMs={580}
+                          delayMs={isHero ? 260 : 0}
+                          durationMs={680}
                           className="block"
                         />
                         <CipherText
                           text={pair.bottom}
                           active={isActive}
-                          delayMs={380}
+                          delayMs={isHero ? 260 : 0}
                           durationMs={680}
                           className="block"
                         />
