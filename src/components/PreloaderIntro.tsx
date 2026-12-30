@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { BrandLogo } from './BrandLogo';
+import { useSceneStore } from '@/store/useSceneStore';
 
 const BOOT_STEPS = [
   { at: 0, code: 'SYS', label: 'INITIALIZING DISPLAY KERNEL' },
@@ -16,16 +17,26 @@ const SEGMENT_COUNT = 24;
 export function PreloaderIntro() {
   const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
+  const setPreloaderDone = useSceneStore((s) => s.setPreloaderDone);
+
+  const finishBoot = () => {
+    setPreloaderDone(true);
+    setVisible(false);
+  };
 
   useEffect(() => {
+    setPreloaderDone(false);
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPreloaderDone(true);
       setVisible(false);
       return;
     }
 
     const start = performance.now();
-    const duration = 4200; // Deliberate, readable spacecraft boot sequence
+    const duration = 1800; // Snappy, readable spacecraft boot sequence
     let raf = 0;
+    let holdTimer: ReturnType<typeof setTimeout> | null = null;
 
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
@@ -35,14 +46,20 @@ export function PreloaderIntro() {
       if (t < 1) {
         raf = requestAnimationFrame(tick);
       } else {
-        // Hold briefly at 100% so user sees final [ OK ] nominal confirmation
-        setTimeout(() => setVisible(false), 500);
+        // Trigger hero CipherText decode right as the airlock shutter starts opening
+        holdTimer = setTimeout(() => {
+          setPreloaderDone(true);
+          setVisible(false);
+        }, 220);
       }
     };
     raf = requestAnimationFrame(tick);
 
-    return () => cancelAnimationFrame(raf);
-  }, []);
+    return () => {
+      cancelAnimationFrame(raf);
+      if (holdTimer) clearTimeout(holdTimer);
+    };
+  }, [setPreloaderDone]);
 
   const filledSegments = Math.round((progress / 100) * SEGMENT_COUNT);
   const ringRadius = 112;
@@ -272,7 +289,7 @@ export function PreloaderIntro() {
             <span>STATUS · {progress >= 100 ? 'CLEARED' : 'BOOTING'}</span>
             <button
               type="button"
-              onClick={() => setVisible(false)}
+              onClick={finishBoot}
               className="pointer-events-auto cursor-pointer rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-slate-300 transition hover:border-white/40 hover:text-white"
             >
               Skip Boot →

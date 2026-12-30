@@ -19,6 +19,7 @@ interface SceneState {
   briefOpen: boolean;
   webglSupported: boolean;
   cursorLabel: string;
+  preloaderDone: boolean;
   setActiveChapter: (index: number) => void;
   setHoveredCapability: (index: number | null) => void;
   setHoveredIndustry: (index: number | null) => void;
@@ -27,6 +28,7 @@ interface SceneState {
   setBriefOpen: (open: boolean) => void;
   setWebglSupported: (supported: boolean) => void;
   setCursorLabel: (label: string) => void;
+  setPreloaderDone: (done: boolean) => void;
 }
 
 export const useSceneStore = create<SceneState>((set) => ({
@@ -37,6 +39,7 @@ export const useSceneStore = create<SceneState>((set) => ({
   briefOpen: false,
   webglSupported: true,
   cursorLabel: '',
+  preloaderDone: false,
   setActiveChapter: (activeChapter) => set({ activeChapter }),
   setHoveredCapability: (hoveredCapability) => set({ hoveredCapability }),
   setHoveredIndustry: (hoveredIndustry) => set({ hoveredIndustry }),
@@ -45,6 +48,7 @@ export const useSceneStore = create<SceneState>((set) => ({
   setBriefOpen: (briefOpen) => set({ briefOpen }),
   setWebglSupported: (webglSupported) => set({ webglSupported }),
   setCursorLabel: (cursorLabel) => set({ cursorLabel }),
+  setPreloaderDone: (preloaderDone) => set({ preloaderDone }),
 }));
 
 /**

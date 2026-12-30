@@ -6,6 +6,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { BriefModal } from '@/components/BriefModal';
 import { CipherText } from '@/components/CipherText';
+import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
 import { OPEN_ROLES, OFFICES } from '@/data/homepage';
 import { CONTACT_EMAIL, SITE_URL } from '@/lib/utils';
 
@@ -53,6 +54,15 @@ const CAREERS_FAQS = [
     q: 'What should my introduction cover?',
     a: 'Briefly describe your relevant experience, the role you are applying for and the kind of work you are interested in.',
   },
+];
+
+const AMBIENT_NODES = [
+  { left: '8%', top: '12%', size: 4, delay: '0s', cyan: true },
+  { left: '86%', top: '18%', size: 3, delay: '1.1s', cyan: false },
+  { left: '14%', top: '44%', size: 4, delay: '0.6s', cyan: true },
+  { left: '91%', top: '52%', size: 3, delay: '1.8s', cyan: false },
+  { left: '72%', top: '76%', size: 4, delay: '0.9s', cyan: true },
+  { left: '18%', top: '86%', size: 3, delay: '2.2s', cyan: false },
 ];
 
 const careersSchema: Graph = {
@@ -111,20 +121,20 @@ export default function CareersPage() {
       <BriefModal />
 
       <main className="relative min-h-screen bg-[#0a0c10] text-ink">
-        {/* Subtle full-bleed atmospheric backdrop header */}
-        <section className="relative overflow-hidden border-b border-white/[0.08] pb-20 pt-32 sm:pb-28 sm:pt-40">
+        {/* Dark atmospheric orbital hero header */}
+        <section className="relative z-0 overflow-hidden pb-24 pt-32 sm:pb-32 sm:pt-40">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/orbit-06-global.jpg"
               alt=""
-              className="h-full w-full object-cover object-center opacity-35"
+              className="h-full w-full object-cover object-center opacity-38"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(10,12,16,0.62) 0%, rgba(10,12,16,0.72) 55%, #0a0c10 100%)',
+                  'linear-gradient(180deg, rgba(10,12,16,0.58) 0%, rgba(10,12,16,0.72) 60%, #0a0c10 100%)',
               }}
             />
           </div>
@@ -153,10 +163,21 @@ export default function CareersPage() {
               </div>
 
               <h1 className="font-display text-[clamp(2.15rem,4.6vw,3.95rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-white">
-                <CipherText text="BUILD USEFUL TECHNOLOGY." active delayMs={80} durationMs={660} className="block" />
-                <em className="block [font-style:italic] text-[#bfe8fa]">
-                  <CipherText text="GROW WITH INFINITESOL" active delayMs={240} durationMs={760} />
-                </em>
+                <CipherText
+                  text="BUILD USEFUL TECHNOLOGY."
+                  active
+                  delayMs={80}
+                  durationMs={660}
+                  className="block"
+                />
+                <span className="block not-italic text-[#bfe8fa]">
+                  <CipherText
+                    text="GROW WITH INFINITESOL"
+                    active
+                    delayMs={240}
+                    durationMs={760}
+                  />
+                </span>
               </h1>
 
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300">
@@ -182,176 +203,277 @@ export default function CareersPage() {
           </div>
         </section>
 
-        {/* Open Roles Section */}
-        <section id="open-roles" className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
-          <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-8 sm:flex-row sm:items-end">
-            <div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#5cc8f5]">
-                Career opportunities
-              </span>
-              <h2 className="mt-3 font-display text-[clamp(1.85rem,3.6vw,3rem)] font-medium uppercase leading-[1.05] tracking-[-0.03em] text-white">
-                Find a role that <em className="[font-style:italic] text-[#bfe8fa]">fits your craft</em>
-              </h2>
-            </div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
-              {OPEN_ROLES.length} Open Positions
-            </span>
-          </div>
+        {/* Full-viewport seamless dark -> white daylight morph veil */}
+        <SolarHorizonTransition zIndex={5} />
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {OPEN_ROLES.map((role, idx) => (
-              <article
-                key={role.title}
-                className="glass-panel group flex flex-col justify-between rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1 hover:border-white/25 sm:p-8"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#5cc8f5]">
-                      {role.area}
-                    </span>
-                    <span className="font-mono text-[11px] tracking-[0.18em] text-slate-500">
-                      0{idx + 1}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 font-display text-2xl font-semibold leading-snug tracking-[-0.02em] text-white">
-                    {role.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                    {role.summary}
-                  </p>
-                </div>
+        {/* Sunlit white orbital-space theme running continuously from Open Roles up to Footer */}
+        <div
+          id="light-dock"
+          className="relative z-10 overflow-hidden bg-transparent text-[#0a0c10]"
+        >
+          {/* Fine architectural telemetry grid */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.38]"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(15,23,42,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.045) 1px, transparent 1px)',
+              backgroundSize: '84px 84px',
+              WebkitMaskImage:
+                'linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,1) 140px)',
+              maskImage:
+                'linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,1) 140px)',
+            }}
+          />
 
-                <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">
-                    Dubai · Coimbatore
-                  </span>
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                      `Application - ${role.title}`
-                    )}`}
-                    className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition group-hover:text-[#5cc8f5]"
-                  >
-                    Apply for this role
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </article>
+          {/* Subtle animated orbital rings & satellite relay pips */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            <svg
+              viewBox="0 0 1200 900"
+              className="absolute left-1/2 top-[28%] h-[78%] w-[108%] min-w-[920px] -translate-x-1/2 -translate-y-1/2 opacity-85"
+              fill="none"
+            >
+              <g className="orbit-ring-slow">
+                <circle
+                  cx="600"
+                  cy="450"
+                  r="410"
+                  stroke="rgba(15,23,42,0.08)"
+                  strokeWidth="1"
+                  strokeDasharray="6 10"
+                />
+                <circle cx="1010" cy="450" r="8" fill="rgba(0,151,217,0.22)" className="sat-ping" />
+                <circle cx="1010" cy="450" r="4" fill="#0097d9" />
+              </g>
+              <g className="orbit-ring-mid">
+                <circle
+                  cx="600"
+                  cy="450"
+                  r="290"
+                  stroke="rgba(0,151,217,0.16)"
+                  strokeWidth="1"
+                />
+                <circle cx="600" cy="160" r="3.5" fill="#0a0c10" />
+              </g>
+            </svg>
+
+            {AMBIENT_NODES.map((node, idx) => (
+              <span
+                key={idx}
+                className={`orbit-drift absolute rounded-full ${
+                  node.cyan ? 'bg-[#0097d9]/50' : 'bg-slate-400/50'
+                }`}
+                style={{
+                  left: node.left,
+                  top: node.top,
+                  width: node.size,
+                  height: node.size,
+                  animationDelay: node.delay,
+                }}
+              />
             ))}
           </div>
-        </section>
 
-        {/* How to Apply */}
-        <section className="border-y border-white/[0.08] bg-[#0d1016]/70">
-          <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 sm:px-8 sm:py-24 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#5cc8f5]">
-                How to apply
+          {/* Open Roles Section */}
+          <section id="open-roles" className="relative z-10 mx-auto max-w-6xl px-6 pb-20 pt-24 sm:px-8 sm:pb-24 sm:pt-32">
+            <div className="flex flex-col justify-between gap-4 border-b border-slate-900/12 pb-8 sm:flex-row sm:items-end">
+              <div>
+                <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
+                  <span className="h-[1px] w-8 bg-[#0097d9]" />
+                  Career opportunities
+                </span>
+                <h2 className="mt-3 font-display text-[clamp(1.85rem,3.6vw,3rem)] font-medium uppercase leading-[1.05] tracking-[-0.03em] text-[#0a0c10]">
+                  Find a role that <span className="not-italic text-[#0082bd]">fits your craft</span>
+                </h2>
+              </div>
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+                {OPEN_ROLES.length} Open Positions
               </span>
-              <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.65rem)] font-medium uppercase leading-[1.06] tracking-[-0.03em] text-white">
-                Introduce yourself and the role{' '}
-                <em className="[font-style:italic] text-[#bfe8fa]">you have in mind</em>
-              </h2>
             </div>
 
-            <div className="space-y-6 lg:col-span-7">
-              <p className="text-base leading-relaxed text-slate-300">
-                Email{' '}
-                <a
-                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Career application')}`}
-                  className="text-[#5cc8f5] underline-offset-4 hover:underline"
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              {OPEN_ROLES.map((role, idx) => (
+                <article
+                  key={role.title}
+                  className="group flex flex-col justify-between rounded-none border border-slate-900/12 bg-white/90 p-7 shadow-[0_14px_38px_-26px_rgba(10,12,16,0.2)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50 sm:p-8"
                 >
-                  {CONTACT_EMAIL}
-                </a>{' '}
-                with the position in your subject line. Include a short introduction and attach your CV, with a portfolio or GitHub link where relevant.
-              </p>
-
-              <ul className="space-y-3">
-                {APPLY_CHECKLIST.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] px-5 py-3.5 text-sm text-slate-200"
-                  >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0097d9]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="grid gap-4 pt-4 sm:grid-cols-2">
-                {OFFICES.map((office) => (
-                  <div
-                    key={office.tag}
-                    className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5"
-                  >
-                    <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#5cc8f5]">
-                      <MapPin className="h-3.5 w-3.5" />
-                      <span>{office.tag}</span>
+                  <div>
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
+                        {role.area}
+                      </span>
+                      <span className="font-mono text-[11px] tracking-[0.18em] text-slate-400">
+                        0{idx + 1}
+                      </span>
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                      {office.address}
+                    <h3 className="mt-4 font-display text-2xl font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10]">
+                      {role.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                      {role.summary}
                     </p>
                   </div>
-                ))}
+
+                  <div className="mt-8 flex items-center justify-between border-t border-slate-900/10 pt-5">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
+                      Dubai · Coimbatore
+                    </span>
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                        `Application - ${role.title}`
+                      )}`}
+                      className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a0c10] transition group-hover:text-[#007eb5]"
+                    >
+                      Apply for this role
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          {/* How to Apply */}
+          <section className="relative z-10 border-y border-slate-900/10 bg-white/55 backdrop-blur-sm">
+            <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 sm:px-8 sm:py-24 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
+                  <span className="h-[1px] w-8 bg-[#0097d9]" />
+                  How to apply
+                </span>
+                <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.65rem)] font-medium uppercase leading-[1.06] tracking-[-0.03em] text-[#0a0c10]">
+                  Introduce yourself and the role{' '}
+                  <span className="not-italic text-[#0082bd]">you have in mind</span>
+                </h2>
+              </div>
+
+              <div className="space-y-6 lg:col-span-7">
+                <p className="text-base leading-relaxed text-slate-600">
+                  Email{' '}
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Career application')}`}
+                    className="font-medium text-[#007eb5] underline-offset-4 hover:underline"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>{' '}
+                  with the position in your subject line. Include a short introduction and attach your CV, with a portfolio or GitHub link where relevant.
+                </p>
+
+                <ul className="space-y-3">
+                  {APPLY_CHECKLIST.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-3 rounded-none border border-slate-900/10 bg-white/90 px-5 py-3.5 text-sm text-[#0a0c10] shadow-[0_6px_18px_-16px_rgba(10,12,16,0.18)]"
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0097d9]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="grid gap-4 pt-4 sm:grid-cols-2">
+                  {OFFICES.map((office) => (
+                    <div
+                      key={office.tag}
+                      className="rounded-none border border-slate-900/10 bg-white/85 p-5"
+                    >
+                      <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
+                        <MapPin className="h-3.5 w-3.5" />
+                        <span>{office.tag}</span>
+                      </div>
+                      <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                        {office.address}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Common Questions (Semantic Accessible Accordions + FAQPage Schema) */}
-        <section className="mx-auto grid max-w-6xl gap-12 px-6 py-20 sm:px-8 sm:py-24 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#5cc8f5]">
-              Common questions
-            </span>
-            <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.65rem)] font-medium uppercase leading-[1.06] tracking-[-0.03em] text-white">
-              A few things <em className="[font-style:italic] text-[#bfe8fa]">to clarify</em>
-            </h2>
-          </div>
-
-          <div className="divide-y divide-white/10 border-y border-white/10 lg:col-span-7">
-            {CAREERS_FAQS.map((faq) => (
-              <details key={faq.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-medium text-white">
-                  <span>{faq.q}</span>
-                  <Plus className="h-5 w-5 shrink-0 text-[#5cc8f5] transition-transform duration-300 group-open:rotate-45" />
-                </summary>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400">
-                  {faq.a}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        {/* Closing Career Enquiry CTA */}
-        <section className="mx-auto max-w-6xl px-6 pb-24 sm:px-8 sm:pb-32">
-          <div className="glass-panel relative overflow-hidden rounded-[2rem] px-7 py-14 text-center sm:px-14 sm:py-20">
-            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#5cc8f5]">
-              Career enquiries
-            </span>
-            <h2 className="mx-auto mt-4 max-w-2xl font-display text-[clamp(2rem,4.4vw,3.6rem)] font-medium uppercase leading-[1.01] tracking-[-0.03em] text-white">
-              Thinking about your <em className="[font-style:italic] text-[#bfe8fa]">next role?</em>
-            </h2>
-            <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-slate-400">
-              Share your CV, portfolio or GitHub link and tell us which engineering challenge excites you most.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-              <a
-                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Career enquiry')}`}
-                className="inline-flex items-center gap-2 rounded-full bg-[#f2f4f8] px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0a0c10] transition hover:bg-[#5cc8f5]"
-              >
-                <Mail className="h-3.5 w-3.5" />
-                {CONTACT_EMAIL}
-              </a>
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white transition hover:border-white/45"
-              >
-                ← Back to home
-              </Link>
+          {/* Common Questions (Semantic Accessible Accordions + FAQPage Schema) */}
+          <section className="relative z-10 mx-auto grid max-w-6xl gap-12 px-6 py-20 sm:px-8 sm:py-24 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
+                <span className="h-[1px] w-8 bg-[#0097d9]" />
+                Common questions
+              </span>
+              <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.65rem)] font-medium uppercase leading-[1.06] tracking-[-0.03em] text-[#0a0c10]">
+                A few things <span className="not-italic text-[#0082bd]">to clarify</span>
+              </h2>
             </div>
+
+            <div className="divide-y divide-slate-900/12 border-y border-slate-900/12 lg:col-span-7">
+              {CAREERS_FAQS.map((faq) => (
+                <details key={faq.q} className="group py-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-medium text-[#0a0c10]">
+                    <span>{faq.q}</span>
+                    <Plus className="h-5 w-5 shrink-0 text-[#007eb5] transition-transform duration-300 group-open:rotate-45" />
+                  </summary>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          {/* Closing Career Enquiry CTA */}
+          <section className="relative z-10 mx-auto max-w-6xl px-6 pb-20 sm:px-8 sm:pb-24">
+            <div className="relative overflow-hidden border border-slate-900/14 bg-white/90 px-7 py-14 text-center shadow-[0_26px_64px_-34px_rgba(10,12,16,0.22)] backdrop-blur-md sm:px-14 sm:py-20">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#0097d9]/75 to-transparent"
+              />
+              <span aria-hidden="true" className="pointer-events-none absolute left-3 top-2.5 font-mono text-[11px] font-light text-slate-400">+</span>
+              <span aria-hidden="true" className="pointer-events-none absolute right-3 top-2.5 font-mono text-[11px] font-light text-slate-400">+</span>
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-3 font-mono text-[11px] font-light text-slate-400">+</span>
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-3 font-mono text-[11px] font-light text-slate-400">+</span>
+
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#007eb5]">
+                Career enquiries
+              </span>
+              <h2 className="mx-auto mt-4 max-w-2xl font-display text-[clamp(2rem,4.4vw,3.6rem)] font-medium uppercase leading-[1.01] tracking-[-0.03em] text-[#0a0c10]">
+                Thinking about your <span className="not-italic text-[#0082bd]">next role?</span>
+              </h2>
+              <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-slate-600">
+                Share your CV, portfolio or GitHub link and tell us which engineering challenge excites you most.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Career enquiry')}`}
+                  className="inline-flex items-center gap-2 rounded-none border border-[#0a0c10] bg-[#0a0c10] px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white transition hover:border-[#0097d9] hover:bg-[#0097d9]"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  {CONTACT_EMAIL}
+                </a>
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-2 rounded-none border border-slate-900/18 bg-slate-900/[0.02] px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a0c10] transition hover:border-[#0097d9] hover:bg-[#0097d9]/[0.08]"
+                >
+                  ← Back to home
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* Bottom crisp curved eclipse transition back into dark lunar Footer */}
+          <div aria-hidden="true" className="pointer-events-none relative z-10 -mb-px h-16 w-full overflow-hidden sm:h-20">
+            <svg
+              viewBox="0 0 1440 72"
+              preserveAspectRatio="none"
+              className="h-full w-full"
+            >
+              <path d="M0,0 Q720,72 1440,0 L1440,72 L0,72 Z" fill="#050608" />
+              <path
+                d="M0,0 Q720,72 1440,0"
+                fill="none"
+                stroke="rgba(0,151,217,0.42)"
+                strokeWidth="1.25"
+              />
+            </svg>
           </div>
-        </section>
+        </div>
       </main>
 
       <Footer />

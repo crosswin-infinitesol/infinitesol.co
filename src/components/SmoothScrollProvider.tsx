@@ -35,6 +35,14 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     lenisRef.current = lenis;
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
+    if (!window.location.hash) {
+      scrollTelemetry.flightProgress = 0;
+      scrollTelemetry.targetFlightProgress = 0;
+      scrollTelemetry.progress = 0;
+      scrollTelemetry.targetProgress = 0;
+      lenis.scrollTo(0, { immediate: true, force: true });
+    }
+
     lenis.on('scroll', (e: { progress: number; velocity: number }) => {
       ScrollTrigger.update();
       scrollTelemetry.targetProgress = e.progress;

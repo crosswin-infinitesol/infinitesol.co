@@ -17,27 +17,26 @@ export function Navbar() {
   const isHome = pathname === '/';
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [inDock, setInDock] = useState(false);
+  const [overLight, setOverLight] = useState(false);
   const setBriefOpen = useSceneStore((s) => s.setBriefOpen);
   const activeChapter = useSceneStore((s) => s.activeChapter);
 
   useEffect(() => {
     const onScroll = () => {
-      if (!isHome) {
-        setInDock(window.scrollY > 36);
-        return;
-      }
-      const stage = document.getElementById('flight-stage');
-      if (stage) {
-        setInDock(stage.getBoundingClientRect().bottom < 96);
+      const lightDock = document.getElementById('light-dock');
+      if (lightDock) {
+        const r = lightDock.getBoundingClientRect();
+        const vh = window.innerHeight || 1;
+        // Flip polarity right as the full-viewport white veil crosses ~55% opacity
+        setOverLight(r.top < vh * 0.62 && r.bottom > 48);
       } else {
-        setInDock(window.scrollY > 40);
+        setOverLight(false);
       }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [isHome]);
+  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -68,15 +67,7 @@ export function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-[75] transition-all duration-500 ${
-          menuOpen
-            ? 'bg-transparent'
-            : inDock
-              ? 'bg-[#0a0c10]/45 backdrop-blur-xl'
-              : 'bg-transparent'
-        }`}
-      >
+      <header className="fixed inset-x-0 top-0 z-[75] bg-transparent">
         <nav
           aria-label="Primary navigation"
           className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-5 py-4 sm:px-9 sm:py-5"
@@ -84,7 +75,9 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => jumpWorld(0)}
-            className="group cursor-pointer rounded-full px-1 py-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] focus-visible:outline-none"
+            className={`group cursor-pointer rounded-full px-1 py-1 focus-visible:outline-none ${
+              overLight && !menuOpen ? '' : 'drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]'
+            }`}
             aria-label="InfiniteSol Home"
           >
             <BrandLogo />
@@ -94,7 +87,11 @@ export function Navbar() {
             <a
               href={`mailto:${CONTACT_EMAIL}?subject=Project%20enquiry`}
               aria-label="Email InfiniteSol"
-              className="hidden h-10 w-10 items-center justify-center rounded-full bg-white text-[#0a0c10] shadow-md transition-transform duration-300 hover:scale-105 sm:flex"
+              className={`hidden h-10 w-10 items-center justify-center rounded-full shadow-md transition-all duration-300 hover:scale-105 sm:flex ${
+                overLight && !menuOpen
+                  ? 'bg-[#0a0c10] text-white'
+                  : 'bg-white text-[#0a0c10]'
+              }`}
             >
               <Mail className="h-4 w-4" />
             </a>
@@ -105,7 +102,11 @@ export function Navbar() {
                 setMenuOpen(false);
                 setBriefOpen(true);
               }}
-              className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md transition hover:border-white/40 hover:bg-white/[0.16]"
+              className={`inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur-md transition ${
+                overLight && !menuOpen
+                  ? 'border-slate-900/18 bg-slate-900/[0.04] text-[#0a0c10] hover:border-[#0097d9] hover:bg-[#0097d9]/10'
+                  : 'border-white/20 bg-white/[0.08] text-white hover:border-white/40 hover:bg-white/[0.16]'
+              }`}
             >
               <span>Let&apos;s Talk</span>
               <span className="h-1.5 w-1.5 rounded-full bg-[#0097d9]" />
@@ -116,12 +117,24 @@ export function Navbar() {
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
               aria-label="Toggle navigation menu"
-              className="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#f2f4f8] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0a0c10] transition hover:bg-white"
+              className={`inline-flex cursor-pointer items-center gap-2.5 rounded-full px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition ${
+                overLight && !menuOpen
+                  ? 'bg-[#0a0c10] text-white hover:bg-slate-800'
+                  : 'bg-[#f2f4f8] text-[#0a0c10] hover:bg-white'
+              }`}
             >
               <span>{menuOpen ? 'Close' : 'Menu'}</span>
               <span className="flex items-center gap-1" aria-hidden="true">
-                <span className={`h-1.5 w-1.5 rounded-full bg-[#0a0c10] transition-transform ${menuOpen ? 'translate-x-1' : ''}`} />
-                <span className={`h-1.5 w-1.5 rounded-full bg-[#0a0c10] transition-transform ${menuOpen ? '-translate-x-1' : ''}`} />
+                <span
+                  className={`h-1.5 w-1.5 rounded-full transition-transform ${
+                    overLight && !menuOpen ? 'bg-white' : 'bg-[#0a0c10]'
+                  } ${menuOpen ? 'translate-x-1' : ''}`}
+                />
+                <span
+                  className={`h-1.5 w-1.5 rounded-full transition-transform ${
+                    overLight && !menuOpen ? 'bg-white' : 'bg-[#0a0c10]'
+                  } ${menuOpen ? '-translate-x-1' : ''}`}
+                />
               </span>
             </button>
           </div>

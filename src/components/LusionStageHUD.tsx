@@ -29,7 +29,6 @@ export function LusionStageHUD() {
   const beatRefs = useRef<(HTMLElement | null)[]>([]);
   const leftRefs = useRef<(HTMLDivElement | null)[]>([]);
   const rightRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const barRef = useRef<HTMLDivElement>(null);
   const crossRef = useRef<HTMLDivElement>(null);
   const tickRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const railRef = useRef<HTMLDivElement>(null);
@@ -39,6 +38,7 @@ export function LusionStageHUD() {
   const openDrawer = useSceneStore((s) => s.openDrawer);
   const setBriefOpen = useSceneStore((s) => s.setBriefOpen);
   const setActiveChapter = useSceneStore((s) => s.setActiveChapter);
+  const preloaderDone = useSceneStore((s) => s.preloaderDone);
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -63,10 +63,6 @@ export function LusionStageHUD() {
         const n = WORLD_BEATS.length;
         const targetScaled = raw * (n - 1);
         smoothScaled += (targetScaled - smoothScaled) * (reduce ? 1 : 0.14);
-
-        if (barRef.current) {
-          barRef.current.style.transform = `scaleX(${raw})`;
-        }
 
         if (pctRef.current) {
           pctRef.current.textContent = `${String(Math.round(raw * 100)).padStart(3, '0')}%`;
@@ -93,11 +89,14 @@ export function LusionStageHUD() {
           railRef.current.style.pointerEvents = vis > 0.2 ? 'auto' : 'none';
         }
 
-        const nearest = clamp(Math.round(targetScaled), 0, n - 1);
-        if (nearest !== lastActive) {
-          lastActive = nearest;
-          setActiveWorld(nearest);
-          setActiveChapter(nearest);
+        // Hysteresis prevents chapter seam jitter from bouncing activeWorld & CipherText
+        if (Math.abs(smoothScaled - lastActive) > 0.58) {
+          const nearest = clamp(Math.round(smoothScaled), 0, n - 1);
+          if (nearest !== lastActive) {
+            lastActive = nearest;
+            setActiveWorld(nearest);
+            setActiveChapter(nearest);
+          }
         }
 
         const mx = scrollTelemetry.mouseX;
@@ -108,37 +107,38 @@ export function LusionStageHUD() {
           const d = smoothScaled - i;
           const absD = Math.abs(d);
 
+          // Non-overlapping fade windows eliminate dual-plane flicker between chapters
           let op = 0;
-          if (i === 0) op = smooth(1 - smoothScaled / 0.56);
-          else if (i === n - 1) op = smooth(1 - Math.max(0, n - 1 - smoothScaled) / 0.52);
-          else op = smooth(1 - absD / 0.54);
+          if (i === 0) op = smooth(1 - smoothScaled / 0.44);
+          else if (i === n - 1) op = smooth(1 - Math.max(0, n - 1 - smoothScaled) / 0.44);
+          else op = smooth(1 - absD / 0.44);
 
-          el.style.opacity = String(op);
+          const visible = op > 0.002;
+          el.style.opacity = visible ? op.toFixed(3) : '0';
+          el.style.visibility = visible ? 'visible' : 'hidden';
           el.style.pointerEvents = op > 0.45 ? 'auto' : 'none';
 
-          if (reduce || op <= 0.004) return;
+          if (!visible) return;
 
           const left = leftRefs.current[i];
           const right = rightRefs.current[i];
 
-          // Subtle zero-gravity Z-depth glide + gentle hover float (keeps encrypted glyphs crisp)
-          const z = d < 0 ? d * 180 : d * 130;
-          const arcY = d * -32 + Math.sin(t * 0.72 + i * 1.4) * 4;
-          const rotX = clamp(-d * 9, -8, 8);
-          const rotY = clamp(d * 4 + mx * 2, -6, 6);
-          const scale = clamp(1 + d * 0.07, 0.92, 1.08);
-          const blur = absD > 0.22 ? Math.min(6, (absD - 0.22) * 14) : 0;
+          if (reduce) {
+            if (left) left.style.transform = 'none';
+            if (right) right.style.transform = 'none';
+            return;
+          }
+
+          // Pure integer-rounded 2D GPU glide (no fractional scale shimmer, no blur thrash)
+          const arcY = d * -24 + Math.sin(t * 0.72 + i * 1.4) * 3;
 
           if (left) {
-            left.style.transform = `translate3d(${(mx * -7).toFixed(1)}px, ${(arcY + my * 5).toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-            left.style.filter = blur > 0.25 ? `blur(${blur.toFixed(1)}px)` : 'none';
+            left.style.transform = `translate3d(${(mx * -6).toFixed(1)}px, ${(arcY + my * 4).toFixed(1)}px, 0)`;
           }
 
           if (right) {
-            const rz = d < 0 ? d * 140 : d * 100;
-            const rArcY = -d * 26 + Math.cos(t * 0.68 + i * 1.1) * 4.5;
-            right.style.transform = `translate3d(${(mx * 10).toFixed(1)}px, ${(rArcY + my * -4).toFixed(1)}px, ${rz.toFixed(1)}px) rotateX(${(rotX * 0.7).toFixed(2)}deg) rotateY(${clamp(-d * 6 + mx * 2.5, -7, 7).toFixed(2)}deg)`;
-            right.style.filter = blur > 0.25 ? `blur(${(blur * 0.8).toFixed(1)}px)` : 'none';
+            const rArcY = -d * 20 + Math.cos(t * 0.68 + i * 1.1) * 3.5;
+            right.style.transform = `translate3d(${(mx * 8).toFixed(1)}px, ${(rArcY + my * -3.5).toFixed(1)}px, 0)`;
           }
         });
       }
@@ -152,15 +152,6 @@ export function LusionStageHUD() {
 
   return (
     <>
-      {/* Razor-thin scroll progress bar */}
-      <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-white/10">
-        <div
-          ref={barRef}
-          className="h-full origin-left bg-gradient-to-r from-white via-[#5cc8f5] to-[#0097d9]"
-          style={{ transform: 'scaleX(0)' }}
-        />
-      </div>
-
       {/* Right vertical orbital chapter ticks + live depth telemetry */}
       <div
         ref={railRef}
@@ -212,15 +203,12 @@ export function LusionStageHUD() {
         className="relative z-10 w-full"
         style={{ height: `${WORLD_BEATS.length * 125}vh` }}
       >
-        <div
-          className="sticky top-0 h-[100dvh] w-full overflow-hidden"
-          style={{ perspective: '1100px', perspectiveOrigin: '50% 50%' }}
-        >
+        <div className="sticky top-0 h-[100dvh] w-full overflow-hidden">
           {/* Rotating Precision Horizon Crosshairs (+ -> × -> +) */}
           <div
             ref={crossRef}
             aria-hidden="true"
-            className="pointer-events-none fixed inset-x-0 top-1/2 z-20 mx-auto hidden w-full max-w-[1600px] -translate-y-1/2 items-center justify-between px-6 font-mono text-sm font-light text-white/45 sm:flex sm:px-10"
+            className="pointer-events-none absolute inset-x-0 top-1/2 z-20 mx-auto hidden w-full max-w-[1600px] -translate-y-1/2 items-center justify-between px-6 font-mono text-sm font-light text-white/45 sm:flex sm:px-10"
           >
             {[0, 1, 2, 3, 4].map((idx) => (
               <span
@@ -238,7 +226,7 @@ export function LusionStageHUD() {
           {/* Compact Encryption / Cipher-Decode Editorial Typography */}
           {WORLD_BEATS.map((beat, idx) => {
             const isHero = idx === 0;
-            const isActive = activeWorld === idx;
+            const isActive = activeWorld === idx && preloaderDone;
             const pair = COMPLEMENT_LINES[idx];
             const words = beat.title.split(' ');
             const lead = words.slice(0, -2).join(' ');
@@ -252,22 +240,19 @@ export function LusionStageHUD() {
                 }}
                 style={{
                   opacity: isHero ? 1 : 0,
+                  visibility: isHero ? 'visible' : 'hidden',
                   pointerEvents: isHero ? 'auto' : 'none',
-                  transformStyle: 'preserve-3d',
+                  zIndex: 10 + idx,
                 }}
                 className="absolute inset-x-0 bottom-0 flex w-full items-end px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:px-10 sm:pb-11"
               >
-                <div
-                  className="mx-auto flex w-full max-w-[1600px] flex-col justify-between gap-6 md:flex-row md:items-end"
-                  style={{ transformStyle: 'preserve-3d' }}
-                >
+                <div className="mx-auto flex w-full max-w-[1600px] flex-col justify-between gap-6 md:flex-row md:items-end">
                   {/* Bottom-Left Compact Encrypted Headline Plane */}
                   <div
                     ref={(el) => {
                       leftRefs.current[idx] = el;
                     }}
-                    className="max-w-lg will-change-[transform,filter]"
-                    style={{ transformStyle: 'preserve-3d' }}
+                    className="max-w-xl will-change-transform"
                   >
                     <div className="mb-2.5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-300/90">
                       <span>{beat.index} / 06</span>
@@ -281,7 +266,7 @@ export function LusionStageHUD() {
                     </div>
 
                     {isHero ? (
-                      <h1 className="font-display text-[clamp(1.65rem,3.1vw,2.7rem)] font-medium uppercase leading-[1.08] tracking-[-0.025em] text-white drop-shadow-[0_4px_22px_rgba(0,0,0,0.9)]">
+                      <h1 className="font-display text-[clamp(1.65rem,3.1vw,2.7rem)] font-medium uppercase leading-[1.08] tracking-[-0.025em] text-white [text-shadow:0_4px_22px_rgba(0,0,0,0.9)]">
                         <CipherText
                           text="INFINITESOL"
                           active={isActive}
@@ -306,14 +291,15 @@ export function LusionStageHUD() {
                         </span>
                       </h1>
                     ) : (
-                      <h2 className="font-display text-[clamp(1.55rem,2.85vw,2.45rem)] font-medium uppercase leading-[1.08] tracking-[-0.025em] text-white drop-shadow-[0_4px_22px_rgba(0,0,0,0.9)]">
+                      <h2 className="font-display text-[clamp(1.55rem,2.85vw,2.45rem)] font-medium uppercase leading-[1.08] tracking-[-0.025em] text-white [text-shadow:0_4px_22px_rgba(0,0,0,0.9)]">
                         <CipherText
                           text={lead.toUpperCase()}
                           active={isActive}
                           delayMs={40}
                           durationMs={580}
-                        />{' '}
-                        <span className="not-italic text-[#bfe8fa]">
+                          className="block"
+                        />
+                        <span className="block not-italic text-[#bfe8fa]">
                           <CipherText
                             text={tail.toUpperCase()}
                             active={isActive}
@@ -324,7 +310,7 @@ export function LusionStageHUD() {
                       </h2>
                     )}
 
-                    <p className="mt-3 max-w-[44ch] text-xs leading-relaxed text-slate-300/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] sm:text-[13.5px]">
+                    <p className="mt-3 max-w-[44ch] text-xs leading-relaxed text-slate-300/90 [text-shadow:0_2px_12px_rgba(0,0,0,0.95)] sm:text-[13.5px]">
                       {beat.body}
                     </p>
 
@@ -335,7 +321,7 @@ export function LusionStageHUD() {
                             key={act.label}
                             type="button"
                             onClick={() => openDrawer(act.drawer)}
-                            className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-[#0d1016]/65 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white backdrop-blur-md transition hover:border-[#0097d9] hover:bg-[#0097d9]/20"
+                            className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/22 bg-[#0d1016]/82 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white transition hover:border-[#0097d9] hover:bg-[#0097d9]/25"
                           >
                             <span>{act.label}</span>
                             <ArrowUpRight className="h-3 w-3 text-[#5cc8f5]" />
@@ -361,7 +347,7 @@ export function LusionStageHUD() {
                               .getElementById('integrations')
                               ?.scrollIntoView({ behavior: 'smooth' });
                           }}
-                          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-[#0a0c10]/55 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur-md transition hover:border-white"
+                          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-[#0a0c10]/82 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white transition hover:border-white"
                         >
                           Ecosystem &amp; Stack ↓
                         </button>
@@ -374,7 +360,7 @@ export function LusionStageHUD() {
                     ref={(el) => {
                       rightRefs.current[idx] = el;
                     }}
-                    className="hidden text-right will-change-[transform,filter] md:block"
+                    className="hidden text-right will-change-transform md:block"
                   >
                     <button
                       type="button"
@@ -385,7 +371,7 @@ export function LusionStageHUD() {
                       }
                       className="group cursor-pointer text-right focus-visible:outline-none"
                     >
-                      <span className="block font-display text-[clamp(1.15rem,1.75vw,1.6rem)] font-medium uppercase leading-[1.1] tracking-[-0.015em] not-italic text-white/92 drop-shadow-[0_4px_18px_rgba(0,0,0,0.88)] transition group-hover:text-[#5cc8f5]">
+                      <span className="block font-display text-[clamp(1.15rem,1.75vw,1.6rem)] font-medium uppercase leading-[1.1] tracking-[-0.015em] not-italic text-white/92 [text-shadow:0_4px_18px_rgba(0,0,0,0.88)] transition group-hover:text-[#5cc8f5]">
                         <CipherText
                           text={pair.top}
                           active={isActive}

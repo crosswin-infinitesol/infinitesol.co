@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const GLYPHS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/#*+<>[]';
+// Width-balanced uppercase glyph pool so proportional fonts stay visually steady while decoding
+const GLYPHS = 'ABCDEFGHJKLNPRSTUVXYZ0123456789/+';
 
 interface CipherTextProps {
   text: string;
@@ -15,8 +16,8 @@ interface CipherTextProps {
 /**
  * Encryption / Cipher-Decode text reveal:
  * - Renders real semantic text in SSR HTML for 100% SEO & accessibility.
- * - Whenever `active` becomes true, rapidly cycles encrypted glyphs left-to-right
- *   until locking cleanly onto the final readable string.
+ * - Uses an invisible layout-locked spacer holding the exact final `text` box so
+ *   proportional fonts (Space Grotesk) never jump widths or re-wrap lines while decoding.
  * - Respects `prefers-reduced-motion`.
  */
 export function CipherText({
@@ -54,18 +55,24 @@ export function CipherText({
       const frame = (now: number) => {
         const elapsed = now - start;
         const progress = Math.min(1, elapsed / durationMs);
-        // Slightly faster lock-in toward the end
         const resolvedCount = Math.floor(Math.pow(progress, 0.85) * chars.length);
 
         let out = '';
         for (let i = 0; i < chars.length; i++) {
           const ch = chars[i];
-          if (ch === ' ' || ch === '·' || ch === '—' || ch === '↔' || ch === '&' || ch === ',' || ch === '.') {
+          if (
+            ch === ' ' ||
+            ch === '·' ||
+            ch === '—' ||
+            ch === '↔' ||
+            ch === '&' ||
+            ch === ',' ||
+            ch === '.'
+          ) {
             out += ch;
           } else if (i < resolvedCount) {
             out += ch;
           } else if (i < resolvedCount + 6) {
-            // Active decrypting frontier glows through shifting cipher glyphs
             out += GLYPHS[Math.floor((elapsed * 0.04 + i * 7) % GLYPHS.length)];
           } else {
             out += GLYPHS[(Math.floor(elapsed * 0.025) + i * 13) % GLYPHS.length];
@@ -85,10 +92,15 @@ export function CipherText({
     };
 
     if (delayMs > 0) {
-      // Show initial encrypted state cleanly during the brief stagger delay
       const initialEncrypted = Array.from(text)
         .map((ch, i) =>
-          ch === ' ' || ch === '·' || ch === '—' || ch === '&' || ch === ',' || ch === '.'
+          ch === ' ' ||
+          ch === '·' ||
+          ch === '—' ||
+          ch === '↔' ||
+          ch === '&' ||
+          ch === ',' ||
+          ch === '.'
             ? ch
             : GLYPHS[(i * 7 + 3) % GLYPHS.length]
         )
@@ -106,8 +118,20 @@ export function CipherText({
   }, [active, delayMs, durationMs, text]);
 
   return (
-    <span className={className} aria-label={text}>
-      <span aria-hidden="true">{display}</span>
+    <span
+      className={`relative ${className?.includes('block') ? '' : 'inline-block'} ${className ?? ''}`}
+      aria-label={text}
+    >
+      {/* Invisible spacer locks exact final width & line height — zero reflow/flicker */}
+      <span aria-hidden="true" className="invisible select-none">
+        {text}
+      </span>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-visible whitespace-pre-wrap sm:whitespace-nowrap"
+      >
+        {display}
+      </span>
     </span>
   );
 }

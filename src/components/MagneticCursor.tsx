@@ -7,7 +7,9 @@ export function MagneticCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const cursorLabel = useSceneStore((s) => s.cursorLabel);
+  const overlayOpen = useSceneStore((s) => Boolean(s.drawer) || s.briefOpen);
   const [visible, setVisible] = useState(false);
+  const [overLight, setOverLight] = useState(false);
 
   useEffect(() => {
     if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
@@ -18,16 +20,40 @@ export function MagneticCursor() {
     let ringX = mouseX;
     let ringY = mouseY;
     let raf = 0;
+    let isVisible = false;
+    let lastLight = false;
+
+    const checkSurface = (y: number) => {
+      const dock = document.getElementById('light-dock');
+      const nextLight = dock
+        ? (() => {
+            const r = dock.getBoundingClientRect();
+            return y >= r.top && y <= r.bottom;
+          })()
+        : false;
+      if (nextLight !== lastLight) {
+        lastLight = nextLight;
+        setOverLight(nextLight);
+      }
+    };
 
     const onMove = (e: PointerEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      setVisible(true);
+      if (!isVisible) {
+        isVisible = true;
+        setVisible(true);
+      }
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
       }
+      checkSurface(mouseY);
     };
-    const onLeave = () => setVisible(false);
+    const onScroll = () => checkSurface(mouseY);
+    const onLeave = () => {
+      isVisible = false;
+      setVisible(false);
+    };
 
     const loop = () => {
       ringX += (mouseX - ringX) * 0.14;
@@ -39,17 +65,20 @@ export function MagneticCursor() {
     };
 
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('mouseleave', onLeave);
     raf = requestAnimationFrame(loop);
 
     return () => {
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('mouseleave', onLeave);
       cancelAnimationFrame(raf);
     };
   }, []);
 
   const expanded = Boolean(cursorLabel);
+  const darkCursor = overLight && !overlayOpen;
 
   return (
     <div className="custom-cursor-layer pointer-events-none fixed inset-0 z-[90]" aria-hidden="true">
@@ -60,23 +89,43 @@ export function MagneticCursor() {
           width: expanded ? 76 : 32,
           height: expanded ? 76 : 32,
           opacity: visible ? 1 : 0,
-          borderColor: expanded ? 'rgba(242, 244, 248, 0.85)' : 'rgba(242, 244, 248, 0.35)',
-          backgroundColor: expanded ? 'rgba(242, 244, 248, 0.12)' : 'transparent',
+          borderColor: darkCursor
+            ? expanded
+              ? 'rgba(0, 151, 217, 0.9)'
+              : 'rgba(10, 12, 16, 0.42)'
+            : expanded
+              ? 'rgba(242, 244, 248, 0.85)'
+              : 'rgba(242, 244, 248, 0.35)',
+          backgroundColor: darkCursor
+            ? expanded
+              ? 'rgba(10, 12, 16, 0.08)'
+              : 'rgba(10, 12, 16, 0.02)'
+            : expanded
+              ? 'rgba(242, 244, 248, 0.12)'
+              : 'transparent',
           backdropFilter: expanded ? 'blur(8px)' : 'none',
         }}
       >
         {expanded && (
-          <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-white">
+          <span
+            className={`font-mono text-[9px] font-semibold uppercase tracking-[0.18em] ${
+              darkCursor ? 'text-[#0a0c10]' : 'text-white'
+            }`}
+          >
             {cursorLabel}
           </span>
         )}
       </div>
       <div
         ref={dotRef}
-        className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-white transition-opacity duration-200"
+        className={`fixed left-0 top-0 h-1.5 w-1.5 rounded-full transition-[opacity,background-color] duration-200 ${
+          darkCursor ? 'bg-[#0a0c10]' : 'bg-white'
+        }`}
         style={{
           opacity: visible && !expanded ? 1 : 0,
-          boxShadow: '0 0 10px rgba(255,255,255,0.8)',
+          boxShadow: darkCursor
+            ? '0 0 8px rgba(0, 151, 217, 0.5)'
+            : '0 0 10px rgba(255, 255, 255, 0.8)',
         }}
       />
     </div>

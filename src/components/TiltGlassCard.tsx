@@ -8,6 +8,7 @@ interface TiltGlassCardProps {
   children: React.ReactNode;
   className?: string;
   accent?: string;
+  tone?: 'dark' | 'light';
   cursorHint?: string;
   onClick?: () => void;
   onHoverChange?: (hovering: boolean) => void;
@@ -17,6 +18,7 @@ export function TiltGlassCard({
   children,
   className,
   accent = '#0097d9',
+  tone = 'dark',
   cursorHint = 'OPEN',
   onClick,
   onHoverChange,
@@ -70,12 +72,18 @@ export function TiltGlassCard({
       onPointerEnter={handleEnter}
       onPointerLeave={handleLeave}
       className={cn(
-        'glass-panel group relative overflow-hidden rounded-3xl transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform',
+        tone === 'light'
+          ? 'group relative overflow-hidden rounded-none border border-slate-900/12 bg-white/88 shadow-[0_14px_38px_-24px_rgba(10,12,16,0.2)] backdrop-blur-md transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform'
+          : 'glass-panel group relative overflow-hidden rounded-3xl transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform',
         onClick && 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0097d9]/60',
         className
       )}
       style={{
-        borderColor: spot.active ? 'rgba(255,255,255,0.22)' : undefined,
+        borderColor: spot.active
+          ? tone === 'light'
+            ? 'rgba(0,151,217,0.45)'
+            : 'rgba(255,255,255,0.22)'
+          : undefined,
       }}
     >
       <div
@@ -83,7 +91,7 @@ export function TiltGlassCard({
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: spot.active ? 1 : 0,
-          background: `radial-gradient(320px circle at ${spot.x}% ${spot.y}%, ${accent}22, transparent 62%)`,
+          background: `radial-gradient(320px circle at ${spot.x}% ${spot.y}%, ${accent}${tone === 'light' ? '18' : '22'}, transparent 62%)`,
         }}
       />
       <div className="relative z-10 h-full">{children}</div>

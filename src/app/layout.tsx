@@ -3,6 +3,7 @@ import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import { SITE_URL } from '@/lib/utils';
 import { JsonLd } from '@/components/JsonLd';
+import { ScrollToTopOnLoad } from '@/components/ScrollToTopOnLoad';
 
 export const viewport: Viewport = {
   themeColor: '#0a0c10',
@@ -70,6 +71,7 @@ export default function RootLayout({
       </head>
       <body className="bg-obsidian text-ink antialiased selection:bg-brand/35">
         <JsonLd />
+        <ScrollToTopOnLoad />
         <div className="film-grain" aria-hidden="true" />
         {children}
       </body>

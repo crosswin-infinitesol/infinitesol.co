@@ -149,6 +149,48 @@ body {
   animation-play-state: paused;
 }
 
+/* Sunlit orbital-space activity animations for light Integrations dock */
+@keyframes orbitSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes orbitSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes satPing {
+  0%, 100% { transform: scale(1); opacity: 0.65; }
+  50% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes orbitDrift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.35; }
+  50% { transform: translate3d(0, -14px, 0); opacity: 0.85; }
+}
+
+.orbit-ring-slow {
+  transform-box: view-box;
+  transform-origin: 600px 450px;
+  animation: orbitSpinCW 68s linear infinite;
+}
+.orbit-ring-mid {
+  transform-box: view-box;
+  transform-origin: 600px 450px;
+  animation: orbitSpinCCW 46s linear infinite;
+}
+.orbit-ring-fast {
+  transform-box: view-box;
+  transform-origin: 600px 450px;
+  animation: orbitSpinCW 30s linear infinite;
+}
+.sat-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: satPing 3.2s ease-out infinite;
+}
+.orbit-drift {
+  animation: orbitDrift 7s ease-in-out infinite;
+}
+
 @media (hover: none), (pointer: coarse) {
   .custom-cursor-layer {
     display: none !important;
@@ -201,7 +243,7 @@ html.lenis body {
 }
 
 .hero-entry-bloom {
-  animation: realEntryBloom 2.4s ease-out 4.75s 1 both;
+  animation: realEntryBloom 2.4s ease-out 2.05s 1 both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -210,7 +252,12 @@ html.lenis body {
   .marquee-track-left,
   .marquee-track-right,
   .beam-halation-pulse,
-  .hero-entry-bloom {
+  .hero-entry-bloom,
+  .orbit-ring-slow,
+  .orbit-ring-mid,
+  .orbit-ring-fast,
+  .sat-ping,
+  .orbit-drift {
     animation: none !important;
   }
 }

@@ -70,7 +70,8 @@ export function OrbitScrollWorldHost() {
     let smoothMY = 0;
 
     const tick = () => {
-      smoothP += (scrollTelemetry.targetFlightProgress - smoothP) * (mq.matches ? 1 : 0.1);
+      // Match HUD lerp factor (0.14) so plate transitions & chapter copy stay tightly locked
+      smoothP += (scrollTelemetry.targetFlightProgress - smoothP) * (mq.matches ? 1 : 0.14);
       smoothMX += (scrollTelemetry.targetMouseX - smoothMX) * 0.055;
       smoothMY += (scrollTelemetry.targetMouseY - smoothMY) * 0.055;
       scrollTelemetry.flightProgress = smoothP;
@@ -84,27 +85,34 @@ export function OrbitScrollWorldHost() {
         const img = imgRefs.current[i];
         if (!layer || !img) return;
 
-        const d = scaled - i;
-        const absD = Math.abs(d);
-        const op = smooth(1 - absD / 0.68);
+        // Monotonic stacking (zIndex = i + 1): upper plate fades 0->1 over opaque lower plate.
+        // Keep all plates GPU-resident (opacity only, no visibility:hidden teardown/re-upload).
+        const coveredByNext = i < n - 1 && scaled >= i + 0.8;
+        const op =
+          i === 0
+            ? coveredByNext
+              ? 0
+              : 1
+            : coveredByNext
+              ? 0
+              : smooth((scaled - (i - 0.78)) / 0.56);
 
-        layer.style.opacity = String(op);
-        layer.style.zIndex = String(absD < 0.5 ? 12 : 8);
+        layer.style.opacity = op > 0.002 ? op.toFixed(3) : '0';
+
+        if (op <= 0.002) return;
 
         if (mq.matches) {
           img.style.transform = 'scale(1.02)';
-          img.style.filter = 'none';
           return;
         }
 
-        const scale = clamp(1.03 + d * 0.065 + Math.abs(d) * 0.03, 1.0, 1.15);
-        const tx = -smoothMX * 14 - d * 16;
-        const ty = smoothMY * 10 + d * 6;
-        const blur = absD > 0.42 ? Math.min(4.5, (absD - 0.42) * 12) : 0;
+        const d = clamp(scaled - i, -1, 1);
+        const scale = clamp(1.04 + d * 0.035 + Math.abs(d) * 0.015, 1.02, 1.1);
+        const tx = -smoothMX * 12 - d * 12;
+        const ty = smoothMY * 8 + d * 5;
         const transformStr = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
 
         img.style.transform = transformStr;
-        img.style.filter = blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : 'none';
 
         // Keep real-pixel halation layers locked pixel-for-pixel onto Plate 01!
         if (i === 0) {
@@ -138,7 +146,10 @@ export function OrbitScrollWorldHost() {
             layerRefs.current[i] = el;
           }}
           className="absolute inset-0 will-change-[opacity]"
-          style={{ opacity: i === 0 ? 1 : 0 }}
+          style={{
+            opacity: i === 0 ? 1 : 0,
+            zIndex: i + 1,
+          }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -147,12 +158,12 @@ export function OrbitScrollWorldHost() {
             }}
             src={plate.src}
             alt=""
-            decoding={i === 0 ? 'sync' : 'async'}
-            loading={i <= 1 ? 'eager' : 'lazy'}
+            decoding="sync"
+            loading="eager"
             className="h-full w-full object-cover will-change-transform"
             style={{
               transformOrigin: plate.origin,
-              transform: 'scale(1.03)',
+              transform: 'scale(1.04)',
             }}
           />
 
@@ -169,7 +180,7 @@ export function OrbitScrollWorldHost() {
                 className="beam-halation-pulse pointer-events-none absolute inset-0 h-full w-full select-none object-cover will-change-[transform,opacity]"
                 style={{
                   transformOrigin: plate.origin,
-                  transform: 'scale(1.03)',
+                  transform: 'scale(1.04)',
                   filter: 'contrast(2.1) brightness(0.96) blur(10px)',
                   mixBlendMode: 'screen',
                 }}
@@ -185,7 +196,7 @@ export function OrbitScrollWorldHost() {
                 className="hero-entry-bloom pointer-events-none absolute inset-0 h-full w-full select-none object-cover will-change-[transform,opacity]"
                 style={{
                   transformOrigin: plate.origin,
-                  transform: 'scale(1.03)',
+                  transform: 'scale(1.04)',
                   filter: 'contrast(2.4) brightness(1.12) blur(14px)',
                   mixBlendMode: 'screen',
                 }}

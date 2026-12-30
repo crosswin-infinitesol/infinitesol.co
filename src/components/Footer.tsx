@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ArrowUpRight } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { scrollToSection, scrollToWorld } from './SmoothScrollProvider';
+import { useSceneStore } from '@/store/useSceneStore';
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -16,6 +17,7 @@ import {
 export function Footer() {
   const pathname = usePathname();
   const router = useRouter();
+  const setBriefOpen = useSceneStore((s) => s.setBriefOpen);
   const isHome = pathname === '/';
 
   const goWorld = (idx: number) => {
@@ -35,103 +37,155 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative z-20 border-t border-white/[0.08] bg-[#0a0c10]">
-      <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-5">
+    <footer className="relative z-20 overflow-hidden bg-[#050608] text-white">
+      {/* Full-bleed atmospheric lunar horizon background — zero dead bottom gap */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/orbit-06-global.jpg"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-[50%_72%] opacity-65 brightness-75 contrast-110"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(5,6,8,0.92) 0%, rgba(5,6,8,0.78) 46%, rgba(5,6,8,0.48) 100%)',
+          }}
+        />
+      </div>
+
+      {/* Compact, high-contrast footer content */}
+      <div className="relative z-10 mx-auto max-w-[1440px] px-6 py-14 sm:px-10 sm:py-16">
+        {/* Top Partnership Band */}
+        <div className="flex flex-col justify-between gap-8 border-b border-white/15 pb-10 lg:flex-row lg:items-end lg:pb-12">
+          <div className="max-w-2xl">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.26em] text-[#5cc8f5]">
+              Partnership
+            </span>
+            <h2 className="mt-3 font-display text-[clamp(1.95rem,3.8vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+              Build The Next Era Of
+              <br />
+              Digital Systems
+            </h2>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
+              Partner with InfiniteSol to engineer custom software, cloud platforms, and practical AI built around your real workflows.
+            </p>
+          </div>
+
+          <div className="flex w-full max-w-[270px] flex-col gap-2.5">
+            <button
+              type="button"
+              onClick={() => setBriefOpen(true)}
+              className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 border border-white bg-[#f2f4f8] px-5 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#050608] transition hover:border-[#5cc8f5] hover:bg-[#5cc8f5]"
+            >
+              <span>Start a Project</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+            <a
+              href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Project enquiry')}`}
+              className="group inline-flex w-full items-center justify-center gap-2 border border-white/40 bg-[#050608]/65 px-5 py-3 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-sm transition hover:border-[#0097d9] hover:bg-[#0097d9]/18"
+            >
+              <span>Contact Team</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#5cc8f5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+        </div>
+
+        {/* Links Row — tight balanced padding & razor-sharp contrast */}
+        <div className="grid gap-10 pt-10 sm:grid-cols-12">
+          <div className="space-y-4 sm:col-span-5">
             <button
               type="button"
               onClick={() => goWorld(0)}
-              className="group cursor-pointer focus-visible:outline-none"
+              className="group cursor-pointer drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] focus-visible:outline-none"
+              aria-label="InfiniteSol Home"
             >
               <BrandLogo />
             </button>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-              Custom software engineering, scalable AI models, cloud architecture, and platform integrations. Founded 2015 in Dubai &amp; Coimbatore.
+            <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+              © 2026 InfiniteSol Software House. All rights reserved.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="rounded-full border border-white/14 bg-white/[0.03] px-4 py-2 text-xs text-white transition hover:border-white/40"
-              >
-                {CONTACT_EMAIL}
-              </a>
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-white/14 bg-white/[0.03] px-4 py-2 text-xs text-white transition hover:border-[#0097d9]"
-              >
-                LinkedIn
-                <ArrowUpRight className="h-3 w-3" />
-              </a>
+            <div className="space-y-1 text-xs leading-relaxed text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+              <p>Dubai — Al Shafar Tower 1, TECOM, Dubai Internet City</p>
+              <p>India — 30/1, SRP Nagar, Saibabacolony, Coimbatore 641011</p>
             </div>
           </div>
 
-          <div className="md:col-span-3">
-            <h4 className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
-              Explore
-            </h4>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
-              {[
-                { label: 'Vision', action: () => goWorld(0) },
-                { label: 'Systems & ERP', action: () => goWorld(1) },
-                { label: 'Web & Mobile Lab', action: () => goWorld(2) },
-                { label: 'Industries', action: () => goWorld(3) },
-                { label: 'AI Automation Core', action: () => goWorld(4) },
-                { label: 'Integrations & Delivery', action: () => goSection('integrations') },
-                { label: 'Engineering Stack', action: () => goSection('stack') },
-              ].map((item) => (
-                <li key={item.label}>
-                  <button
-                    type="button"
-                    onClick={item.action}
-                    className="cursor-pointer transition hover:text-[#5cc8f5]"
-                  >
-                    {item.label}
-                  </button>
-                </li>
-              ))}
-              <li>
-                <Link href="/careers" className="transition hover:text-[#5cc8f5]">
-                  Careers
-                </Link>
-              </li>
-            </ul>
+          <div className="sm:col-span-4">
+            <h3 className="font-display text-base font-medium text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+              Quick Links
+            </h3>
+            <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-100 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+              <button type="button" onClick={() => goWorld(0)} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
+                Vision
+              </button>
+              <button type="button" onClick={() => goWorld(4)} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
+                AI Core
+              </button>
+              <button type="button" onClick={() => goWorld(1)} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
+                Systems
+              </button>
+              <button type="button" onClick={() => goSection('integrations')} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
+                Integrations
+              </button>
+              <button type="button" onClick={() => goWorld(2)} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
+                Products
+              </button>
+              <button type="button" onClick={() => goSection('stack')} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
+                Tech Stack
+              </button>
+              <button type="button" onClick={() => goWorld(3)} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
+                Industries
+              </button>
+              <Link href="/careers" className="text-left transition hover:text-[#5cc8f5]">
+                Careers
+              </Link>
+            </div>
           </div>
 
-          <div className="md:col-span-4">
-            <h4 className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
-              Talk to us
-            </h4>
-            <div className="mt-4 space-y-3 text-sm text-slate-400">
-              <p>
-                <a href={CONTACT_PHONE_HREF} className="text-white hover:text-[#5cc8f5]">
-                  {CONTACT_PHONE}
-                </a>{' '}
-                · Direct Line /{' '}
+          <div className="sm:col-span-3">
+            <h3 className="font-display text-base font-medium text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+              Connect
+            </h3>
+            <ul className="mt-4 space-y-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-100 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+              <li>
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-[#5cc8f5]"
+                >
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="transition hover:text-[#5cc8f5]"
+                >
+                  Email
+                </a>
+              </li>
+              <li>
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#5cc8f5] hover:underline"
+                  className="transition hover:text-[#5cc8f5]"
                 >
                   WhatsApp
                 </a>
-              </p>
-              <p className="text-xs leading-relaxed">
-                Dubai Internet City — Al Shafar Tower 1, TECOM, Dubai, UAE
-              </p>
-              <p className="text-xs leading-relaxed">
-                Coimbatore — 30/1, SRP Nagar, Saibabacolony, Tamil Nadu 641011
-              </p>
-            </div>
+              </li>
+              <li>
+                <a href={CONTACT_PHONE_HREF} className="transition hover:text-[#5cc8f5]">
+                  {CONTACT_PHONE}
+                </a>
+              </li>
+            </ul>
           </div>
-        </div>
-
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 font-mono text-[11px] text-slate-500 sm:flex-row sm:items-center">
-          <span>© 2026 InfiniteSol Software House. All rights reserved.</span>
-          <span>Enterprise Digital Solutions · Dubai &amp; India</span>
         </div>
       </div>
     </footer>
