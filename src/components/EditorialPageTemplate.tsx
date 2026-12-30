@@ -158,8 +158,13 @@ export function EditorialPageTemplate({
       url: canonicalUrl,
       name: page.title,
       description: page.description,
+      inLanguage: 'en',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['main h1', 'main section:first-of-type p'],
+      },
     },
     {
       '@type': 'BreadcrumbList',
@@ -178,7 +183,13 @@ export function EditorialPageTemplate({
       name: serviceSchema.name,
       serviceType: serviceSchema.serviceType,
       provider: { '@id': `${SITE_URL}/#organization` },
-      areaServed: ['United Arab Emirates', 'India', 'Worldwide'],
+      areaServed: [
+        { '@type': 'City', name: 'Dubai' },
+        { '@type': 'Country', name: 'United Arab Emirates' },
+        { '@type': 'City', name: 'Coimbatore' },
+        { '@type': 'Country', name: 'India' },
+        { '@type': 'Place', name: 'Worldwide' },
+      ],
       description: page.description,
       url: canonicalUrl,
     });
@@ -271,7 +282,7 @@ export function EditorialPageTemplate({
 
               {heroIntro && (
                 <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300">
-                  <BrandText text={heroIntro} />
+                  {heroIntro}
                 </p>
               )}
 
@@ -281,7 +292,7 @@ export function EditorialPageTemplate({
                   className="inline-flex items-center gap-2 rounded-full bg-[#f2f4f8] px-6 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0a0c10] transition hover:bg-[#5cc8f5]"
                 >
                   <Mail className="h-3.5 w-3.5" />
-                  <BrandText text={primaryCtaLabel} />
+                  {primaryCtaLabel}
                 </a>
                 <Link
                   href="/contact"
@@ -446,7 +457,7 @@ export function EditorialPageTemplate({
                           if (u.kind === 'p') {
                             return (
                               <p key={uIdx} className="max-w-3xl text-base leading-relaxed text-slate-600">
-                                <BrandText text={u.text} />
+                                {u.text}
                               </p>
                             );
                           }
@@ -469,7 +480,7 @@ export function EditorialPageTemplate({
                                     </h3>
                                     {card.body && (
                                       <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                                        <BrandText text={card.body} />
+                                        {card.body}
                                       </p>
                                     )}
                                   </article>
@@ -538,7 +549,7 @@ export function EditorialPageTemplate({
                                     : 'text-base leading-relaxed text-slate-600'
                                 }
                               >
-                                <BrandText text={u.text} />
+                                {u.text}
                               </p>
                             );
                           }
@@ -595,7 +606,7 @@ export function EditorialPageTemplate({
                         </span>
                       )}
                       <span className="mt-0.5 block truncate font-display text-base font-semibold text-[#0a0c10]">
-                        <BrandText text={link.label} />
+                        {link.label}
                       </span>
                     </div>
                     <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0097d9]" />

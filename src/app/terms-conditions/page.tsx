@@ -16,6 +16,11 @@ export const metadata: Metadata = {
     title: page.title,
     description: page.description,
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: page.title,
+    description: page.description,
+  },
 };
 
 export default function TermsConditionsPage() {
@@ -27,7 +32,7 @@ export default function TermsConditionsPage() {
         { name: 'Home', href: '/' },
         { name: 'Terms & Conditions', href: '/terms-conditions' },
       ]}
-      heroImage="/images/orbit-03-products.jpg"
+      heroImage="/images/page-terms.jpg"
       emailSubject="Terms enquiry"
       primaryCtaLabel="Contact InfiniteSol"
       relatedEyebrow="Legal & company"

@@ -15,7 +15,13 @@ export const metadata: Metadata = {
     siteName: 'InfiniteSol',
     title: 'Software, Web, Mobile & AI Services | InfiniteSol',
     description:
-      '16 core digital engineering, product design, cloud, and AI automation services from Dubai & Coimbatore.',
+      'AI-native delivery and 16 core digital engineering, product design, cloud, and AI automation services from Dubai & Coimbatore.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Software, Web, Mobile & AI Services | InfiniteSol',
+    description:
+      'AI-native delivery and 16 core software, design, cloud, and AI automation services from Dubai & Coimbatore.',
   },
 };
 

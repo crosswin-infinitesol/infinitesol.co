@@ -3,9 +3,9 @@ import { Fragment } from 'react';
 const BRAND_REGEX = /(infinite)(sol)/gi;
 
 /**
- * Renders any plain text string with the "Sol" / "SOL" portion of every
- * "InfiniteSol" / "INFINITESOL" occurrence colored in the exact original
- * logo cyan (`#0097d9`).
+ * Renders heading/title text only (never body paragraphs, buttons, FAQs, nav
+ * links, or copyright) with the "Sol" / "SOL" portion of "InfiniteSol" colored
+ * in the exact original logo cyan (`#0097d9`).
  */
 export function BrandText({ text }: { text: string }) {
   if (!/infinitesol/i.test(text)) return <>{text}</>;

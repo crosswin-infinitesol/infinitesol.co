@@ -6,7 +6,6 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Mail, MessageSquare } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { BrandText } from './BrandText';
 import { scrollToWorld } from './SmoothScrollProvider';
 import { useSceneStore } from '@/store/useSceneStore';
 import { CONTACT_EMAIL, CONTACT_PHONE, WHATSAPP_URL } from '@/lib/utils';
@@ -256,7 +255,7 @@ export function Navbar() {
                       >
                         {link.label.includes('InfiniteSol') ? (
                           <>
-                            <BrandText text={link.label} /> ↗
+                            {link.label} ↗
                           </>
                         ) : (
                           `${link.label} ↗`

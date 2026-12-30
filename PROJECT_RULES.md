@@ -21,7 +21,7 @@ This document captures all agreed design, content, animation, SEO, and engineeri
 - **Consistent eyebrow & heading accent tokens (strict rule):**
   - **Light dock (`#light-dock`):** Every section eyebrow must use `text-[#007eb5]` with a `h-[1px] w-8 bg-[#0097d9]` hairline rule. Every two-tone section heading must use lead text `text-[#0a0c10]` and accent tail phrase `not-italic text-[#0082bd]` — **never** muted gray (`text-slate-500` / `bg-slate-400`) or arbitrary blue shades (`#0b66e4`, `text-prism`). Single-tone catalog group headings (`HubPageTemplate`) stay solid `text-[#0a0c10]`.
   - **Dark zones (orbital hero, subpage heroes, modals, footer):** Eyebrows and cyan highlights use `text-[#5cc8f5]`; secondary hero headline lines use `text-[#bfe8fa]`.
-  - **Brand text tint:** Wherever `InfiniteSol` / `INFINITESOL` appears in visible text, tint `Sol` / `SOL` in `#0097d9` (via `BrandText` or `CipherText`).
+  - **Brand text tint (titles only):** Tint `Sol` / `SOL` inside `InfiniteSol` / `INFINITESOL` in `#0097d9` **only** in the logo, hero wordmark, and page/section heading titles (`h1`, `h2`, `CipherText` titles, and `BrandText` inside headings) — **never** in body paragraphs, FAQs, buttons, card descriptions, nav links, or copyright text.
 - **Sharp architectural style:** Use crisp `1px` hairline borders, `+` corner registration marks, and sharp-cornered primary/secondary buttons (`rounded-none`) inside `#light-dock`, closing CTAs, and the footer. Avoid bubbly rounded cards or fuzzy white blob glows.
 - **Footer:** Compact Orbita-inspired dark monochrome layout with full-bleed `orbit-06-global.jpg` (`absolute inset-0`), strong vertical dark scrim (`0.92 → 0.78 → 0.48`), sharp dual CTAs, high-contrast links (`text-slate-100` / `text-slate-200`), and zero dead bottom gap.
 
@@ -64,14 +64,28 @@ This document captures all agreed design, content, animation, SEO, and engineeri
 - **Clean extracted strings:** Pass reference content through `cleanCopy()` in `src/lib/pages.ts` to fix merged HTML-extract spacing issues (`Around your project`, `Chapter 01Share`, `devOps`, etc.).
 - **Free (\$0) solutions only:** Do not require paid third-party CLI services (e.g. Monid, Higgsfield) unless explicitly requested.
 
-## 10. SEO, Routing & Multi-Page Architecture
-- **1-to-1 reference URL parity (55 static routes):**
+## 10. SEO, GEO, AEO & Multi-Page Architecture
+- **59 static routes:**
   - `/` (homepage)
   - `/industries` + `/industries/[slug]` (6 sectors)
-  - `/services` + `/services/[slug]` (16 core services + 23 `hire-*` specialist pages)
+  - `/services` + `/services/[slug]` (16 core services + 23 `hire-*` specialist pages + 5 Modern AI Engineering pages)
   - `/hire-developers` (specialist hub)
   - `/about`, `/why-choose-infinitesol`, `/careers`, `/contact`, `/privacy-policy`, `/terms-conditions`
-- **Every route includes:** Unique `<title>`, meta description, canonical URL, OpenGraph/Twitter tags, breadcrumb navigation, JSON-LD (`WebPage` / `CollectionPage`, `BreadcrumbList`, plus `Service` / `FAQPage` where applicable), and inclusion in `src/app/sitemap.ts`.
+- **SEO & social parity:** Every route must define unique `<title>`, meta description, canonical URL, OpenGraph, Twitter card, inclusion in `src/app/sitemap.ts`, and `WebPage` / `CollectionPage` + `BreadcrumbList` JSON-LD (plus `ItemList` on hubs and `Service` on service/industry pages). Keep visible breadcrumbs hidden on subpages while retaining `BreadcrumbList` JSON-LD.
+- **GEO (Generative Engine + Geographic Signals):**
+  - Keep `src/app/llms.txt/route.ts` and `src/app/llms-full.txt/route.ts` (`force-static`) auto-generated from real data and linked via `<link rel="alternate" type="text/plain">` in `layout.tsx`.
+  - Explicitly permit AI search/retrieval crawlers (`GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`, `Amazonbot`, `Meta-ExternalAgent`) in `src/app/robots.ts` when `NEXT_PUBLIC_ALLOW_INDEXING !== 'false'`.
+  - Maintain entity-linked `@id` schema in `JsonLd.tsx`: `Organization` (`knowsAbout`, `areaServed`, `contactPoint`, `hasOfferCatalog`), `#office-dubai` & `#office-coimbatore` `ProfessionalService` records (exact addresses, no fabricated coordinates/hours/ratings), and `WebSite`.
+  - Keep truthful `geo.region` (`AE-DU; IN-TN`) and `geo.placename` meta tags plus `src/app/manifest.ts`.
+- **AEO (Answer Engine Optimization):**
+  - **Single source of truth for FAQs:** Never emit duplicate/boilerplate `FAQPage` schema sitewide or schema-only hidden answers. Homepage `FAQPage` JSON-LD in `src/app/page.tsx` and the visible `#faq` accordion in `StackCTASection.tsx` both read from `HOME_FAQS`. Subpages emit `FAQPage` only from their own visible Q&A sections.
+  - Include `inLanguage: 'en'` and `SpeakableSpecification` (`speakable`) pointing to real hero/summary/question selectors on `WebPage` / `CollectionPage` schemas.
+- **Mandatory checklist whenever a new page is created:**
+  1. **SEO metadata:** Define unique `title`, concise `description`, `alternates.canonical`, `openGraph`, and `twitter` (`summary_large_image`) in the route's `page.tsx`.
+  2. **Structured data (JSON-LD):** Emit `WebPage` (or `CollectionPage` with `ItemList`), `inLanguage: 'en'`, `speakable`, `BreadcrumbList`, and `Service` (when service/industry-related) via `EditorialPageTemplate` / `HubPageTemplate` or directly in the route. Keep visible breadcrumbs hidden.
+  3. **GEO content & discovery:** Register the route in `src/app/sitemap.ts`, include it in `src/app/llms.txt/route.ts` and `src/app/llms-full.txt/route.ts` (automatically included if placed in `AI_SERVICE_PAGES` / `extracted-pages.json`, otherwise add explicitly), and keep `JsonLd.tsx` (`hasOfferCatalog` / `knowsAbout`) updated for new flagship capabilities.
+  4. **AEO content:** Write concise, direct-answer opening copy (`h1` + hero lead paragraph) and visible Q&A entries whenever adding a new page so `FAQPage` JSON-LD strictly matches visible text — zero hidden or fabricated claims.
+  5. **Media & brand rules:** Use a matching bespoke/assigned space hero plate with descriptive `alt` text on non-decorative images, follow light-dock cyan tokens (`#007eb5` / `#0097d9` / `#0082bd`), tint `Sol`/`SOL` cyan via `BrandText` **only in heading titles** (not body copy, FAQs, buttons, or nav links), and link the page from relevant hubs/menu/footer.
 - **Homepage scope:** Keep Careers and long-form service/industry details on their dedicated SEO pages rather than crowding the homepage.
 
 ## 11. Local Dev, LAN Access & Verification

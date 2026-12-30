@@ -49,6 +49,7 @@ export function HubPageTemplate({
   ctaLink,
 }: HubPageTemplateProps) {
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
+  const allItems = groups.flatMap((g) => g.items);
   const schema: Graph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -58,8 +59,23 @@ export function HubPageTemplate({
         url: canonicalUrl,
         name: title,
         description,
+        inLanguage: 'en',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#organization` },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['main h1', 'main section:first-of-type p'],
+        },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: allItems.length,
+          itemListElement: allItems.map((item, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: item.title,
+            url: `${SITE_URL}${item.href}`,
+          })),
+        },
       },
       {
         '@type': 'BreadcrumbList',
@@ -68,7 +84,7 @@ export function HubPageTemplate({
           { '@type': 'ListItem', position: 2, name: eyebrow, item: canonicalUrl },
         ],
       },
-    ],
+    ] as unknown as Graph['@graph'],
   };
 
   return (

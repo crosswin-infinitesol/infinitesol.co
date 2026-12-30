@@ -9,9 +9,11 @@ import { MagneticCursor } from '@/components/MagneticCursor';
 import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
 import { IndustriesScrollGallery } from '@/components/IndustriesScrollGallery';
+import { getAllIndustries } from '@/lib/pages';
 import { CONTACT_EMAIL, SITE_URL } from '@/lib/utils';
 
 const INDUSTRIES_URL = `${SITE_URL}/industries`;
+const INDUSTRIES_LIST = getAllIndustries();
 
 export const metadata: Metadata = {
   title: 'Industries We Serve | InfiniteSol Software House',
@@ -25,6 +27,12 @@ export const metadata: Metadata = {
     title: 'Industries We Serve | InfiniteSol Software House',
     description:
       'Explore software engineering solutions across six global sectors: FinTech, HealthTech, EdTech, E-Commerce, Logistics, and Telecom.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Industries We Serve | InfiniteSol Software House',
+    description:
+      'Custom software and AI automation tailored for FinTech, HealthTech, EdTech, E-Commerce, Logistics, and Telecom.',
   },
 };
 
@@ -45,8 +53,23 @@ const industriesSchema: Graph = {
       name: 'Industries We Serve | InfiniteSol Software House',
       description:
         'Custom software, web platforms, ERP systems, and AI automation shaped around real industry constraints and workflows.',
+      inLanguage: 'en',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['main h1', 'main section:first-of-type p'],
+      },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: INDUSTRIES_LIST.length,
+        itemListElement: INDUSTRIES_LIST.map((ind, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: ind.label,
+          url: `${SITE_URL}${ind.href}`,
+        })),
+      },
     },
     {
       '@type': 'BreadcrumbList',
@@ -55,7 +78,7 @@ const industriesSchema: Graph = {
         { '@type': 'ListItem', position: 2, name: 'Industries', item: INDUSTRIES_URL },
       ],
     },
-  ],
+  ] as unknown as Graph['@graph'],
 };
 
 export default function IndustriesPage() {

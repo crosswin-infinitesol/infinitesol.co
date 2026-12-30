@@ -25,12 +25,35 @@ export const metadata: Metadata = {
     'InfiniteSol',
     'custom software development',
     'AI engineering',
+    'AI-driven development lifecycle',
+    'AI-DLC',
+    'spec-driven development',
+    'multi-agent AI development',
+    'Claude & Codex engineering',
+    'Amazon Kiro',
     'web application development',
     'mobile app development',
     'ERP solutions',
+    'hire dedicated developers',
     'software company Dubai',
     'software company Coimbatore',
   ],
+  robots: {
+    index: process.env.NEXT_PUBLIC_ALLOW_INDEXING !== 'false',
+    follow: process.env.NEXT_PUBLIC_ALLOW_INDEXING !== 'false',
+    googleBot: {
+      index: process.env.NEXT_PUBLIC_ALLOW_INDEXING !== 'false',
+      follow: process.env.NEXT_PUBLIC_ALLOW_INDEXING !== 'false',
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  other: {
+    'geo.region': 'AE-DU; IN-TN',
+    'geo.placename': 'Dubai Internet City, UAE; Coimbatore, Tamil Nadu, India',
+    'DC.language': 'en',
+  },
   alternates: {
     canonical: SITE_URL,
   },
@@ -68,6 +91,8 @@ export default function RootLayout({
     <html lang="en" className="dark">
       <head>
         <link rel="preload" as="image" href="/assets/infinitesol_logo.png" fetchPriority="high" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="InfiniteSol AI & LLM Directory" />
+        <link rel="alternate" type="text/plain" href="/llms-full.txt" title="InfiniteSol Full Reference for AI" />
       </head>
       <body className="bg-obsidian text-ink antialiased selection:bg-brand/35">
         <JsonLd />

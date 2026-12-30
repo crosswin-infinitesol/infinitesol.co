@@ -727,3 +727,30 @@ export const OPEN_ROLES = [
     summary: 'Build end-to-end features across web interfaces, APIs and data integrations.',
   },
 ];
+
+export const HOME_FAQS = [
+  {
+    q: 'What does InfiniteSol build?',
+    a: 'InfiniteSol designs and engineers custom enterprise software, ERP systems, web and mobile applications, UX/UI design, AI & intelligent automation, data science, cloud infrastructure, DevOps, and digital marketing solutions.',
+  },
+  {
+    q: 'Where is InfiniteSol located?',
+    a: 'InfiniteSol operates from Dubai Internet City (Al Shafar Tower 1, TECOM, Dubai, UAE) and Saibabacolony, Coimbatore, Tamil Nadu, India, partnering with businesses across the UAE, India, and international markets since 2015.',
+  },
+  {
+    q: 'What is InfiniteSol’s AI-driven development approach?',
+    a: 'We combine spec-driven development, an AI-Driven Development Lifecycle (AI-DLC), and controlled multi-agent workflows — using structured specifications, typed contracts, automated verification, and explicit human engineering reviews across every release.',
+  },
+  {
+    q: 'Which AI coding agents and IDEs does InfiniteSol work with?',
+    a: 'Our engineering teams work with Cursor, Google Antigravity, Amazon Kiro, Claude Code, OpenAI Codex, and GitHub Copilot inside scoped repositories with automated type, unit, and integration checks.',
+  },
+  {
+    q: 'Which industries does InfiniteSol serve?',
+    a: 'InfiniteSol builds tailored software platforms for FinTech & Banking, HealthTech, EdTech, E-Commerce, Logistics & Supply Chain, and Telecom.',
+  },
+  {
+    q: 'How do we start a software project with InfiniteSol?',
+    a: 'Share a rough outline of your users, workflows, existing systems, and what needs to change via email at info@infinitesol.co, WhatsApp at +91 880 718 6799, or the project brief builder on the website.',
+  },
+];

@@ -75,8 +75,13 @@ const careersSchema: Graph = {
       name: 'Careers at InfiniteSol | Software & Digital Engineering',
       description:
         'Explore engineering career opportunities at InfiniteSol in Python and AI, AI solution architecture, React Native and full-stack development.',
+      inLanguage: 'en',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['main h1', 'main section:first-of-type p'],
+      },
     },
     {
       '@type': 'BreadcrumbList',

@@ -16,6 +16,12 @@ export const metadata: Metadata = {
     description:
       '23 specialist engineering profiles across AI & Data, Web, Mobile, and Cloud & APIs.',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Hire Dedicated Software & AI Developers | InfiniteSol',
+    description:
+      '23 specialist engineering profiles across AI & Data, Web, Mobile, and Cloud & APIs.',
+  },
 };
 
 export default function HireDevelopersPage() {

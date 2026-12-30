@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Mail, MessageSquare } from 'lucide-react';
-import { INTEGRATIONS, OFFICES, TECH_CATEGORIES } from '@/data/homepage';
+import { ArrowUpRight, Mail, MessageSquare, Plus } from 'lucide-react';
+import { HOME_FAQS, INTEGRATIONS, OFFICES, TECH_CATEGORIES } from '@/data/homepage';
 import { useSceneStore } from '@/store/useSceneStore';
 import { MagneticButton } from '@/components/MagneticButton';
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, WHATSAPP_URL } from '@/lib/utils';
@@ -299,6 +299,40 @@ export function StackCTASection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-8">
+        {/* Common Questions (Visible AEO accordion synced 1:1 with homepage FAQPage JSON-LD) */}
+        <div
+          id="faq"
+          className="mt-24 grid gap-10 border-t border-slate-900/10 pt-20 sm:mt-28 sm:pt-24 lg:grid-cols-12"
+        >
+          <div className="lg:col-span-5">
+            <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#007eb5]">
+              <span className="h-[1px] w-8 bg-[#0097d9]" />
+              Common questions
+            </span>
+            <h2 className="mt-4 font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-medium uppercase leading-[1.05] tracking-[-0.03em] text-[#0a0c10]">
+              Quick answers{' '}
+              <span className="not-italic text-[#0082bd]">before you reach out</span>
+            </h2>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">
+              Clear facts on what we build, how our AI-driven engineering workflow runs, and where our teams operate.
+            </p>
+          </div>
+
+          <div className="divide-y divide-slate-900/12 border-y border-slate-900/12 lg:col-span-7">
+            {HOME_FAQS.map((faq) => (
+              <details key={faq.q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-medium text-[#0a0c10]">
+                  <span>{faq.q}</span>
+                  <Plus className="h-5 w-5 shrink-0 text-[#007eb5] transition-transform duration-300 group-open:rotate-45" />
+                </summary>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+
         {/* Closing CTA — sharp light architectural orbital station block right above the dark Footer */}
         <div className="mt-20 sm:mt-24">
           <div className="relative w-full overflow-hidden border border-slate-900/14 bg-white/90 shadow-[0_26px_64px_-34px_rgba(10,12,16,0.22)] backdrop-blur-md">
