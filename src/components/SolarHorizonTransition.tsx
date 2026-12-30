@@ -38,8 +38,8 @@ export function SolarHorizonTransition({ zIndex = 15 }: SolarHorizonTransitionPr
       if (dock && veil) {
         const r = dock.getBoundingClientRect();
         const vh = window.innerHeight || 1;
-        // 0 when #light-dock is below the viewport; 1 once top crosses upper-middle viewport
-        const raw = smoothstep(clamp((vh - r.top) / (vh * 0.68), 0, 1));
+        // 0 until #light-dock genuinely scrolls into view below the fold; 1 once crossing upper third
+        const raw = smoothstep(clamp((vh * 0.92 - r.top) / (vh * 0.62), 0, 1));
 
         if (!initialized || reduce) {
           smoothP = raw;

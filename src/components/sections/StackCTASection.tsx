@@ -90,13 +90,7 @@ export function StackCTASection() {
 
       {/* Subtle hairline divider separating Delivery from Stack inside the continuous light dock */}
       <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-8">
-        <div className="mb-16 flex items-center gap-4">
-          <span className="h-px flex-1 bg-slate-900/10" />
-          <span className="font-mono text-[9.5px] uppercase tracking-[0.24em] text-slate-400">
-            + MODULE 02 // STACK &amp; BRIEF
-          </span>
-          <span className="h-px flex-1 bg-slate-900/10" />
-        </div>
+        <div className="mb-16 h-px w-full bg-slate-900/10" />
 
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">

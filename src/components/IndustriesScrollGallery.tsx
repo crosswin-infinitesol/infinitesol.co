@@ -12,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function IndustriesScrollGallery() {
   const sectionRef = useRef<HTMLElement>(null);
+  const trackViewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
@@ -24,11 +25,13 @@ export function IndustriesScrollGallery() {
       '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
       () => {
         const track = trackRef.current;
+        const viewport = trackViewportRef.current;
         const section = sectionRef.current;
-        if (!track || !section) return;
+        if (!track || !viewport || !section) return;
 
+        // Exact travel distance so card 06 stops cleanly aligned inside the right margin
         const getScrollAmount = () =>
-          Math.max(0, track.scrollWidth - window.innerWidth + 96);
+          Math.max(0, track.scrollWidth - viewport.clientWidth);
 
         gsap.to(track, {
           x: () => -getScrollAmount(),
@@ -36,9 +39,10 @@ export function IndustriesScrollGallery() {
           scrollTrigger: {
             trigger: section,
             start: 'top top',
-            end: () => `+=${getScrollAmount() + 360}`,
+            end: () => `+=${getScrollAmount() + 260}`,
             pin: true,
-            scrub: 0.9,
+            pinSpacing: true,
+            scrub: 0.85,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
@@ -55,6 +59,10 @@ export function IndustriesScrollGallery() {
             },
           },
         });
+
+        // Recalculate pin bounds after route paint & fonts settle
+        const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+        return () => cancelAnimationFrame(raf);
       }
     );
 
@@ -69,23 +77,23 @@ export function IndustriesScrollGallery() {
       ref={sectionRef}
       id="industries-gallery"
       aria-label="Select your industry"
-      className="relative z-10 flex min-h-screen flex-col justify-center overflow-x-clip py-20 lg:py-0"
+      className="relative z-10 flex w-full flex-col justify-center pb-14 pt-20 lg:h-[100dvh] lg:min-h-[540px] lg:pb-8 lg:pt-24"
     >
-      {/* Section Header */}
-      <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      {/* Section Header — always clears the fixed floating navbar */}
+      <div className="mx-auto w-full max-w-6xl shrink-0 px-6 sm:px-8">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
               <span className="h-[1px] w-8 bg-[#0097d9]" />
               Sector solutions
             </span>
-            <h2 className="mt-3 font-display text-[clamp(2rem,4.2vw,3.45rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-[#0a0c10]">
+            <h2 className="mt-2 font-display text-[clamp(1.85rem,3.6vw,3.15rem)] font-medium uppercase leading-[1.04] tracking-[-0.03em] text-[#0a0c10]">
               Select your <span className="not-italic text-[#0082bd]">industry</span>
             </h2>
           </div>
 
-          <div className="flex flex-col items-start gap-2.5 lg:items-end">
-            <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+          <div className="flex flex-col items-start gap-2 lg:items-end">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
               <span className="hidden lg:inline">Keep scrolling to glide →</span>
               <span className="lg:hidden">Swipe to explore sectors →</span>
             </p>
@@ -110,10 +118,13 @@ export function IndustriesScrollGallery() {
       </div>
 
       {/* Pinned horizontal gallery on desktop; smooth snap-scroll strip on mobile/tablet */}
-      <div className="mt-10 w-full overflow-x-auto pb-6 lg:mt-12 lg:overflow-visible lg:pb-0 snap-x snap-mandatory">
+      <div
+        ref={trackViewportRef}
+        className="mt-5 w-full overflow-x-auto pb-6 pt-3 snap-x snap-mandatory lg:mt-6 lg:overflow-x-clip lg:pb-8 lg:pt-4"
+      >
         <div
           ref={trackRef}
-          className="flex w-max gap-6 px-6 sm:px-8 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:pr-24 will-change-transform"
+          className="flex w-max items-stretch gap-5 px-6 sm:gap-6 sm:px-8 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:pr-12 will-change-transform"
         >
           {INDUSTRIES.map((ind) => (
             <Link
@@ -121,7 +132,7 @@ export function IndustriesScrollGallery() {
               href={`/industries/${ind.id}`}
               onPointerEnter={() => setCursorLabel('EXPLORE')}
               onPointerLeave={() => setCursorLabel('')}
-              className="group relative flex h-[430px] w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-none border border-slate-900/14 bg-white/95 text-left shadow-[0_18px_48px_-28px_rgba(10,12,16,0.24)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0097d9]/60 sm:h-[465px] sm:w-[365px]"
+              className="group relative flex w-[290px] shrink-0 snap-start flex-col overflow-hidden rounded-none border border-slate-900/14 bg-white/95 text-left shadow-[0_16px_40px_-24px_rgba(10,12,16,0.22)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-[#0097d9]/65 sm:w-[345px] lg:w-[355px]"
             >
               {/* Top crisp cyan hairline hover accent */}
               <span
@@ -129,8 +140,8 @@ export function IndustriesScrollGallery() {
                 className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] origin-left scale-x-0 bg-[#0097d9] transition-transform duration-300 group-hover:scale-x-100"
               />
 
-              {/* Real sector photograph */}
-              <div className="relative h-52 w-full shrink-0 overflow-hidden bg-slate-900">
+              {/* Viewport-safe aspect-ratio sector photograph (never cuts off on short laptops) */}
+              <div className="relative h-[clamp(125px,21vh,188px)] w-full shrink-0 overflow-hidden bg-slate-900">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={ind.image}
@@ -144,34 +155,34 @@ export function IndustriesScrollGallery() {
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      'linear-gradient(180deg, rgba(10,12,16,0.18) 0%, rgba(10,12,16,0.08) 55%, rgba(10,12,16,0.55) 100%)',
+                      'linear-gradient(180deg, rgba(10,12,16,0.16) 0%, rgba(10,12,16,0.06) 55%, rgba(10,12,16,0.5) 100%)',
                   }}
                 />
-                <span className="absolute left-4 top-4 border border-white/25 bg-[#0a0c10]/72 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.2em] text-white backdrop-blur-sm">
+                <span className="absolute left-3.5 top-3.5 border border-white/25 bg-[#0a0c10]/75 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.2em] text-white backdrop-blur-sm">
                   {ind.index} / 06
                 </span>
               </div>
 
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="font-display text-2xl font-semibold leading-snug tracking-[-0.025em] text-[#0a0c10]">
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 className="font-display text-xl font-semibold leading-snug tracking-[-0.025em] text-[#0a0c10] sm:text-[1.35rem]">
                   {ind.title}
                 </h3>
-                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2 line-clamp-3 flex-1 text-xs leading-relaxed text-slate-600 sm:text-[13.5px]">
                   {ind.description}
                 </p>
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className="mt-3.5 flex flex-wrap gap-1.5">
                   {ind.highlights.map((h) => (
                     <span
                       key={h}
-                      className="border border-slate-900/12 bg-slate-900/[0.03] px-2.5 py-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.06em] text-slate-700"
+                      className="border border-slate-900/12 bg-slate-900/[0.03] px-2 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.05em] text-slate-700"
                     >
                       {h}
                     </span>
                   ))}
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-slate-900/10 pt-4 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#0a0c10] transition-colors group-hover:text-[#007eb5]">
+                <div className="mt-4 flex items-center justify-between border-t border-slate-900/10 pt-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0a0c10] transition-colors group-hover:text-[#007eb5]">
                   <span>Explore sector</span>
                   <ArrowUpRight className="h-4 w-4 text-[#0097d9] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>

@@ -54,8 +54,8 @@ export function Navbar() {
       if (lightDock) {
         const r = lightDock.getBoundingClientRect();
         const vh = window.innerHeight || 1;
-        // Flip polarity right as the full-viewport white veil crosses ~55% opacity
-        setOverLight(r.top < vh * 0.62 && r.bottom > 48);
+        // Flip polarity right as the full-viewport white veil crosses ~50% opacity
+        setOverLight(r.top < vh * 0.58 && r.bottom > 48);
       } else {
         setOverLight(false);
       }
@@ -88,12 +88,12 @@ export function Navbar() {
       <header className="fixed inset-x-0 top-0 z-[75] bg-transparent">
         <nav
           aria-label="Primary navigation"
-          className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-5 py-4 sm:px-9 sm:py-5"
+          className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-2 px-3.5 py-3.5 sm:px-9 sm:py-5"
         >
           <button
             type="button"
             onClick={goHomeTop}
-            className={`group cursor-pointer rounded-full px-1 py-1 focus-visible:outline-none ${
+            className={`group shrink-0 cursor-pointer rounded-full px-0.5 py-1 focus-visible:outline-none sm:px-1 ${
               overLight && !menuOpen ? '' : 'drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]'
             }`}
             aria-label="InfiniteSol Home"
@@ -101,7 +101,7 @@ export function Navbar() {
             <BrandLogo />
           </button>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <a
               href={`mailto:${CONTACT_EMAIL}?subject=Project%20enquiry`}
               aria-label="Email InfiniteSol"
@@ -120,7 +120,7 @@ export function Navbar() {
                 setMenuOpen(false);
                 setBriefOpen(true);
               }}
-              className={`inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur-md transition ${
+              className={`hidden cursor-pointer items-center gap-2 rounded-full border px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] backdrop-blur-md transition min-[375px]:inline-flex sm:gap-2.5 sm:px-4 sm:py-2.5 sm:text-[11px] sm:tracking-[0.14em] ${
                 overLight && !menuOpen
                   ? 'border-slate-900/18 bg-slate-900/[0.04] text-[#0a0c10] hover:border-[#0097d9] hover:bg-[#0097d9]/10'
                   : 'border-white/20 bg-white/[0.08] text-white hover:border-white/40 hover:bg-white/[0.16]'
@@ -135,7 +135,7 @@ export function Navbar() {
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
               aria-label="Toggle navigation menu"
-              className={`inline-flex cursor-pointer items-center gap-2.5 rounded-full px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition ${
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] transition sm:gap-2.5 sm:px-4 sm:py-2.5 sm:text-[11px] sm:tracking-[0.14em] ${
                 overLight && !menuOpen
                   ? 'bg-[#0a0c10] text-white hover:bg-slate-800'
                   : 'bg-[#f2f4f8] text-[#0a0c10] hover:bg-white'

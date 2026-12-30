@@ -18,7 +18,7 @@ export const CHAPTERS: ChapterMeta[] = [
 ];
 
 export const HERO_CONTENT = {
-  eyebrow: 'Dubai · Coimbatore · Founded 2015',
+  eyebrow: 'Software · Cloud · AI Engineering',
   headlineLine1: 'Software for the way',
   headlineLine2: 'your business works',
   subcopy:

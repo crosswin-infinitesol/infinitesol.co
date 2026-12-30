@@ -2,20 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, Copy, Mail, MessageSquare, X } from 'lucide-react';
+import { Mail, MessageSquare, X } from 'lucide-react';
 import { useSceneStore } from '@/store/useSceneStore';
 import { CONTACT_EMAIL, WHATSAPP_URL } from '@/lib/utils';
-
-const SCOPE_OPTIONS = [
-  'Custom Software / ERP',
-  'Web Application',
-  'Mobile App (iOS / Android)',
-  'AI & Automation',
-  'UX/UI & Branding',
-  'Cloud / DevOps',
-  'Data & Analytics',
-  'Digital Marketing & SEO',
-];
 
 export function BriefModal() {
   const open = useSceneStore((s) => s.briefOpen);
@@ -23,9 +12,7 @@ export function BriefModal() {
 
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
-  const [selected, setSelected] = useState<string[]>(['Web Application']);
   const [outline, setOutline] = useState('');
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -35,18 +22,11 @@ export function BriefModal() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, setOpen]);
 
-  const toggleScope = (item: string) => {
-    setSelected((prev) =>
-      prev.includes(item) ? prev.filter((x) => x !== item) : [...prev, item]
-    );
-  };
-
   const composedBody = [
     `Hello InfiniteSol team,`,
     '',
     name ? `Name: ${name}` : null,
     company ? `Organization: ${company}` : null,
-    selected.length ? `Focus areas: ${selected.join(', ')}` : null,
     '',
     `What needs to work better:`,
     outline.trim() || '(Rough outline here)',
@@ -59,16 +39,6 @@ export function BriefModal() {
   )}&body=${encodeURIComponent(composedBody)}`;
 
   const waHref = `${WHATSAPP_URL}?text=${encodeURIComponent(composedBody)}`;
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(composedBody);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // clipboard blocked
-    }
-  };
 
   return (
     <AnimatePresence>
@@ -92,7 +62,7 @@ export function BriefModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-            className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/12 bg-[#0f1219]/98 p-7 shadow-2xl sm:p-9"
+            className="relative z-10 max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/12 bg-[#0f1219]/98 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:p-9"
           >
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
               <div>
@@ -106,7 +76,7 @@ export function BriefModal() {
                   Tell us what needs to work better
                 </h3>
                 <p className="mt-1 text-xs text-slate-400">
-                  Nothing is stored on this website. Composes directly into your email, WhatsApp, or clipboard.
+                  Nothing is stored on this website. Composes directly into your email or WhatsApp.
                 </p>
               </div>
               <button
@@ -128,8 +98,8 @@ export function BriefModal() {
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g., Arjun Mehta"
-                    className="w-full rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#0097d9] focus:outline-none"
+                    placeholder="e.g., Jerome"
+                    className="w-full rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#0097d9] focus:outline-none sm:text-sm"
                   />
                 </label>
                 <label className="block space-y-1.5">
@@ -140,34 +110,9 @@ export function BriefModal() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Company or team"
-                    className="w-full rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#0097d9] focus:outline-none"
+                    className="w-full rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#0097d9] focus:outline-none sm:text-sm"
                   />
                 </label>
-              </div>
-
-              <div className="space-y-2">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400">
-                  Areas involved
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {SCOPE_OPTIONS.map((item) => {
-                    const active = selected.includes(item);
-                    return (
-                      <button
-                        key={item}
-                        type="button"
-                        onClick={() => toggleScope(item)}
-                        className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-                          active
-                            ? 'border-[#0097d9] bg-[#0097d9]/18 text-[#5cc8f5]'
-                            : 'border-white/12 bg-white/[0.03] text-slate-300 hover:border-white/30 hover:text-white'
-                        }`}
-                      >
-                        {item}
-                      </button>
-                    );
-                  })}
-                </div>
               </div>
 
               <label className="block space-y-1.5">
@@ -179,7 +124,7 @@ export function BriefModal() {
                   value={outline}
                   onChange={(e) => setOutline(e.target.value)}
                   placeholder="Who uses the process today, where does work slow down, and what change would make the biggest difference?"
-                  className="w-full resize-none rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-[#0097d9] focus:outline-none"
+                  className="w-full resize-none rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-[#0097d9] focus:outline-none sm:text-sm"
                 />
               </label>
 
@@ -200,14 +145,6 @@ export function BriefModal() {
                   <MessageSquare className="h-4 w-4" />
                   WhatsApp Brief
                 </a>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3.5 text-sm font-medium text-white transition hover:border-white/40"
-                >
-                  {copied ? <Check className="h-4 w-4 text-[#5cc8f5]" /> : <Copy className="h-4 w-4" />}
-                  {copied ? 'Copied' : 'Copy'}
-                </button>
               </div>
             </div>
           </motion.div>

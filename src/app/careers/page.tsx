@@ -121,36 +121,27 @@ export default function CareersPage() {
       <BriefModal />
 
       <main className="relative min-h-screen bg-[#0a0c10] text-ink">
-        {/* Dark atmospheric orbital hero header */}
-        <section className="relative z-0 overflow-hidden pb-24 pt-32 sm:pb-32 sm:pt-40">
+        {/* Dark atmospheric orbital hero header — fills first screen cleanly on mobile & desktop */}
+        <section className="relative z-0 flex min-h-[100svh] flex-col justify-end overflow-hidden pb-16 pt-28 sm:justify-center sm:pb-24 sm:pt-36">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/orbit-06-global.jpg"
               alt=""
-              className="h-full w-full object-cover object-center opacity-38"
+              loading="eager"
+              decoding="sync"
+              className="h-full w-full object-cover object-center opacity-58"
             />
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(10,12,16,0.58) 0%, rgba(10,12,16,0.72) 60%, #0a0c10 100%)',
+                  'linear-gradient(180deg, rgba(10,12,16,0.34) 0%, rgba(10,12,16,0.52) 52%, #0a0c10 100%)',
               }}
             />
           </div>
 
-          <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-8">
-            <nav
-              aria-label="Breadcrumb"
-              className="mb-8 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400"
-            >
-              <Link href="/" className="transition hover:text-white">
-                Home
-              </Link>
-              <span aria-hidden="true">/</span>
-              <span className="text-[#5cc8f5]">Careers</span>
-            </nav>
-
+          <div className="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-8">
             <div className="max-w-3xl">
               <div className="mb-4 inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-300">
                 <span className="h-[1px] w-6 bg-[#0097d9]" />

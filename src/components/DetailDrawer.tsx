@@ -42,7 +42,7 @@ export function DetailDrawer() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-            className="relative z-10 flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-white/12 bg-[#0d1016]/96 p-8 shadow-2xl backdrop-blur-2xl sm:p-10"
+            className="relative z-10 flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-white/12 bg-[#0d1016]/96 p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl backdrop-blur-2xl sm:p-10"
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-5">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5cc8f5]">

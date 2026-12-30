@@ -127,7 +127,7 @@ export function PreloaderIntro() {
           <motion.div
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.28 }}
-            className="relative z-10 flex w-full items-center justify-between px-8 pt-8 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400 sm:px-12 sm:pt-11"
+            className="relative z-10 flex w-full items-center justify-between px-5 pt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400 sm:px-12 sm:pt-11 sm:tracking-[0.22em]"
           >
             <span className="inline-flex items-center gap-2.5">
               <span className="relative flex h-2 w-2">
@@ -138,7 +138,7 @@ export function PreloaderIntro() {
               <span className="hidden text-slate-500 sm:inline">// FLIGHT-OS 2.6</span>
             </span>
             <span className="hidden sm:inline">DXB 25.20°N · CBE 11.01°N</span>
-            <span className="sm:hidden">EST. 2015</span>
+            <span className="sm:hidden">FLIGHT-OS 2.6</span>
           </motion.div>
 
           {/* Center Orbital Reticle & Instant-Paint Logo */}
@@ -148,7 +148,7 @@ export function PreloaderIntro() {
             transition={{ duration: 0.32 }}
             className="relative z-10 flex flex-col items-center justify-center px-6"
           >
-            <div className="relative flex h-[260px] w-[260px] items-center justify-center sm:h-[296px] sm:w-[296px]">
+            <div className="relative flex h-[232px] w-[232px] items-center justify-center sm:h-[296px] sm:w-[296px]">
               {/* Crosshair axis lines */}
               <span className="pointer-events-none absolute inset-x-0 top-1/2 h-[1px] -translate-y-1/2 bg-white/[0.07]" />
               <span className="pointer-events-none absolute inset-y-0 left-1/2 w-[1px] -translate-x-1/2 bg-white/[0.07]" />
@@ -247,7 +247,7 @@ export function PreloaderIntro() {
             </div>
 
             {/* Full readable 4-line flight-computer boot log */}
-            <div className="mt-6 w-full max-w-sm space-y-1.5 rounded-xl border border-white/[0.08] bg-white/[0.025] px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em]">
+            <div className="mt-6 w-full max-w-sm space-y-1.5 rounded-xl border border-white/[0.08] bg-white/[0.025] px-3.5 py-3 font-mono text-[9.5px] uppercase tracking-[0.1em] sm:px-4 sm:text-[10px] sm:tracking-[0.16em]">
               {BOOT_STEPS.map((step, idx) => {
                 const nextAt = BOOT_STEPS[idx + 1]?.at ?? 100;
                 const started = progress >= step.at;
@@ -284,7 +284,7 @@ export function PreloaderIntro() {
           <motion.div
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.28 }}
-            className="relative z-10 flex w-full items-center justify-between px-8 pb-8 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400 sm:px-12 sm:pb-11"
+            className="relative z-10 flex w-full items-center justify-between px-5 pb-6 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400 sm:px-12 sm:pb-11 sm:tracking-[0.22em]"
           >
             <span>STATUS · {progress >= 100 ? 'CLEARED' : 'BOOTING'}</span>
             <button

@@ -49,7 +49,7 @@ export const WORLD_BEATS: ScrollWorldBeat[] = [
     id: 'world-origin',
     index: '01',
     label: 'Vision',
-    eyebrow: 'Dubai · Coimbatore · Est. 2015',
+    eyebrow: 'Software · Cloud · AI Engineering',
     title: 'Engineering beyond the possible',
     body: 'One focused partner for custom software, web & mobile platforms, ERP systems, and AI automation — turning bold business ideas into reliable production systems.',
     accent: '#0097d9',

@@ -1,5 +1,5 @@
 import type { Graph } from 'schema-dts';
-import { CONTACT_EMAIL, CONTACT_PHONE, LINKEDIN_URL, SITE_URL } from '@/lib/utils';
+import { CONTACT_EMAIL, CONTACT_PHONE, FACEBOOK_URL, LINKEDIN_URL, SITE_URL } from '@/lib/utils';
 
 const schema: Graph = {
   '@context': 'https://schema.org',
@@ -13,7 +13,7 @@ const schema: Graph = {
       email: CONTACT_EMAIL,
       telephone: CONTACT_PHONE,
       foundingDate: '2015',
-      sameAs: [LINKEDIN_URL],
+      sameAs: [LINKEDIN_URL, FACEBOOK_URL],
       address: [
         {
           '@type': 'PostalAddress',

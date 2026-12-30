@@ -4,12 +4,13 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { ArrowUpRight } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { scrollToSection, scrollToWorld } from './SmoothScrollProvider';
+import { scrollToWorld } from './SmoothScrollProvider';
 import { useSceneStore } from '@/store/useSceneStore';
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_HREF,
+  FACEBOOK_URL,
   LINKEDIN_URL,
   WHATSAPP_URL,
 } from '@/lib/utils';
@@ -26,14 +27,6 @@ export function Footer() {
       return;
     }
     scrollToWorld(idx);
-  };
-
-  const goSection = (id: string) => {
-    if (!isHome) {
-      router.push(`/#${id}`);
-      return;
-    }
-    scrollToSection(id);
   };
 
   return (
@@ -119,9 +112,18 @@ export function Footer() {
               Quick Links
             </h3>
             <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-100 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
-              <button type="button" onClick={() => goWorld(0)} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
+              <Link
+                href="/"
+                onClick={(e) => {
+                  if (isHome) {
+                    e.preventDefault();
+                    goWorld(0);
+                  }
+                }}
+                className="text-left transition hover:text-[#5cc8f5]"
+              >
                 Home
-              </button>
+              </Link>
               <Link href="/services" className="text-left transition hover:text-[#5cc8f5]">
                 Services
               </Link>
@@ -129,10 +131,13 @@ export function Footer() {
                 Industries
               </Link>
               <Link href="/hire-developers" className="text-left transition hover:text-[#5cc8f5]">
-                Hire Devs
+                Hire Developers
               </Link>
               <Link href="/about" className="text-left transition hover:text-[#5cc8f5]">
                 About
+              </Link>
+              <Link href="/why-choose-infinitesol" className="text-left transition hover:text-[#5cc8f5]">
+                Why Choose Us
               </Link>
               <Link href="/careers" className="text-left transition hover:text-[#5cc8f5]">
                 Careers
@@ -140,9 +145,6 @@ export function Footer() {
               <Link href="/contact" className="text-left transition hover:text-[#5cc8f5]">
                 Contact
               </Link>
-              <button type="button" onClick={() => goSection('integrations')} className="cursor-pointer text-left transition hover:text-[#5cc8f5]">
-                Integrations
-              </button>
             </div>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-slate-300/90">
               <Link href="/privacy-policy" className="transition hover:text-[#5cc8f5]">
@@ -167,6 +169,16 @@ export function Footer() {
                   className="transition hover:text-[#5cc8f5]"
                 >
                   LinkedIn
+                </a>
+              </li>
+              <li>
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-[#5cc8f5]"
+                >
+                  Facebook
                 </a>
               </li>
               <li>

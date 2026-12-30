@@ -119,16 +119,16 @@ export function CipherText({
 
   return (
     <span
-      className={`relative ${className?.includes('block') ? '' : 'inline-block'} ${className ?? ''}`}
+      className={`relative align-top ${className?.includes('block') ? '' : 'inline-block'} ${className ?? ''}`}
       aria-label={text}
     >
       {/* Invisible spacer locks exact final width & line height — zero reflow/flicker */}
-      <span aria-hidden="true" className="invisible select-none">
+      <span aria-hidden="true" className="invisible block select-none whitespace-pre-wrap">
         {text}
       </span>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-visible whitespace-pre-wrap sm:whitespace-nowrap"
+        className="pointer-events-none absolute inset-0 block overflow-hidden whitespace-pre-wrap"
       >
         {display}
       </span>

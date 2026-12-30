@@ -25,7 +25,7 @@ export function BrandLogo({ className, compact = false }: BrandLogoProps) {
         fetchPriority="high"
         className={cn(
           'w-auto object-contain transition-transform duration-300 ease-out group-hover:scale-[1.03]',
-          compact ? 'h-7' : 'h-7 sm:h-[30px]'
+          compact ? 'h-7' : 'h-6 sm:h-[30px]'
         )}
       />
     </span>
