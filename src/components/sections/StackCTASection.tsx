@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Briefcase, Mail, MessageSquare } from 'lucide-react';
-import { OFFICES, OPEN_ROLES, TECH_CATEGORIES } from '@/data/homepage';
+import { ArrowUpRight, Mail, MessageSquare } from 'lucide-react';
+import { OFFICES, TECH_CATEGORIES } from '@/data/homepage';
 import { useSceneStore } from '@/store/useSceneStore';
 import { MagneticButton } from '@/components/MagneticButton';
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, WHATSAPP_URL } from '@/lib/utils';
@@ -29,7 +29,7 @@ export function StackCTASection() {
             </span>
             <h2 className="mt-4 font-display text-[clamp(2.2rem,4.6vw,3.95rem)] font-medium uppercase leading-[1.02] tracking-[-0.03em] text-white">
               Technology with{' '}
-              <em className="text-prism [font-style:italic]">a purpose</em>
+              <span className="text-prism not-italic">a purpose</span>
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-400">
               Choose a skill to explore how it fits your project. The right stack starts with your users, existing systems and the way the software needs to operate.
@@ -123,53 +123,8 @@ export function StackCTASection() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Open Engineering Roles */}
-        <div className="mt-24">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
-                <Briefcase className="h-3.5 w-3.5 text-[#5cc8f5]" />
-                Careers at InfiniteSol
-              </span>
-              <h3 className="mt-2 font-display text-2xl font-semibold uppercase tracking-[-0.025em] text-white sm:text-3xl">
-                Build useful technology. <em className="[font-style:italic] text-slate-300">Grow with us.</em>
-              </h3>
-            </div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500">
-              4 Open Positions
-            </span>
-          </div>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {OPEN_ROLES.map((role) => (
-              <a
-                key={role.title}
-                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                  `Application - ${role.title}`
-                )}`}
-                className="glass-panel group flex flex-col justify-between rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/25"
-              >
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#5cc8f5]">
-                    {role.area}
-                  </span>
-                  <h4 className="mt-2 font-display text-base font-semibold leading-snug text-white">
-                    {role.title}
-                  </h4>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                    {role.summary}
-                  </p>
-                </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-white/80 transition group-hover:text-[#5cc8f5]">
-                  Apply via email
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-
         {/* Closing CTA */}
-        <div className="mt-24 flex flex-col items-center text-center sm:mt-32">
+        <div className="mt-24 flex flex-col items-center text-center sm:mt-28">
           <div className="glass-panel relative w-full overflow-hidden rounded-[2.25rem] px-6 py-16 sm:px-14 sm:py-24">
             <div
               aria-hidden="true"
@@ -180,7 +135,7 @@ export function StackCTASection() {
             </span>
             <h2 className="relative mx-auto mt-5 max-w-3xl font-display text-[clamp(2.35rem,5.4vw,4.5rem)] font-medium uppercase leading-[0.99] tracking-[-0.03em] text-white">
               Tell us what needs{' '}
-              <em className="text-prism [font-style:italic]">to work better</em>
+              <span className="text-prism not-italic">to work better</span>
             </h2>
             <p className="relative mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-400">
               Tell us what happens today, who is involved and what you want to change. A rough outline is enough to start a useful conversation.

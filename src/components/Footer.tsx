@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { ArrowUpRight } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { scrollToSection, scrollToWorld } from './SmoothScrollProvider';
@@ -12,6 +14,26 @@ import {
 } from '@/lib/utils';
 
 export function Footer() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === '/';
+
+  const goWorld = (idx: number) => {
+    if (!isHome) {
+      router.push('/');
+      return;
+    }
+    scrollToWorld(idx);
+  };
+
+  const goSection = (id: string) => {
+    if (!isHome) {
+      router.push(`/#${id}`);
+      return;
+    }
+    scrollToSection(id);
+  };
+
   return (
     <footer className="relative z-20 border-t border-white/[0.08] bg-[#0a0c10]">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8">
@@ -19,7 +41,7 @@ export function Footer() {
           <div className="md:col-span-5">
             <button
               type="button"
-              onClick={() => scrollToWorld(0)}
+              onClick={() => goWorld(0)}
               className="group cursor-pointer focus-visible:outline-none"
             >
               <BrandLogo />
@@ -52,13 +74,13 @@ export function Footer() {
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
               {[
-                { label: 'Vision', action: () => scrollToWorld(0) },
-                { label: 'Systems & ERP', action: () => scrollToWorld(1) },
-                { label: 'Web & Mobile Lab', action: () => scrollToWorld(2) },
-                { label: 'Industries', action: () => scrollToWorld(3) },
-                { label: 'AI Automation Core', action: () => scrollToWorld(4) },
-                { label: 'Integrations & Delivery', action: () => scrollToSection('integrations') },
-                { label: 'Engineering Stack', action: () => scrollToSection('stack') },
+                { label: 'Vision', action: () => goWorld(0) },
+                { label: 'Systems & ERP', action: () => goWorld(1) },
+                { label: 'Web & Mobile Lab', action: () => goWorld(2) },
+                { label: 'Industries', action: () => goWorld(3) },
+                { label: 'AI Automation Core', action: () => goWorld(4) },
+                { label: 'Integrations & Delivery', action: () => goSection('integrations') },
+                { label: 'Engineering Stack', action: () => goSection('stack') },
               ].map((item) => (
                 <li key={item.label}>
                   <button
@@ -70,6 +92,11 @@ export function Footer() {
                   </button>
                 </li>
               ))}
+              <li>
+                <Link href="/careers" className="transition hover:text-[#5cc8f5]">
+                  Careers
+                </Link>
+              </li>
             </ul>
           </div>
 

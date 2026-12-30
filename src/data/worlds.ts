@@ -18,6 +18,32 @@ export interface ScrollWorldBeat {
   quickActions?: { label: string; accent: string; drawer: DrawerContent }[];
 }
 
+/**
+ * Exact normalized anchor coordinates measured directly on the 1344×756 orbit plates.
+ * Used by both the CSS match-cut engine and the traveling 3D optical beacon.
+ */
+export interface SceneAnchor {
+  x: number; // 0..1 left→right
+  y: number; // 0..1 top→bottom
+  label: string;
+}
+
+export const ORBIT_ANCHORS: SceneAnchor[] = [
+  { x: 0.5, y: 0.76, label: 'Explorer beam-up' },
+  { x: 0.525, y: 0.472, label: 'Ring beacon seam' },
+  { x: 0.5, y: 0.401, label: 'Obsidian sphere core' },
+  { x: 0.34, y: 0.535, label: 'Orbital satellite' },
+  { x: 0.5, y: 0.465, label: 'Singularity eye' },
+  { x: 0.5, y: 0.64, label: 'Returning explorer' },
+];
+
+/** Exact cutout crop rectangles normalized on 1344×756 source images */
+export const CUTOUT_BOXES = {
+  astro1: { left: '46.95%', top: '69.97%', width: '6.03%', height: '17.99%' },
+  sphere3: { left: '38.02%', top: '18.65%', width: '24.03%', height: '42.73%' },
+  astro6: { left: '47.47%', top: '58.99%', width: '4.99%', height: '10.98%' },
+} as const;
+
 export const WORLD_BEATS: ScrollWorldBeat[] = [
   {
     id: 'world-origin',

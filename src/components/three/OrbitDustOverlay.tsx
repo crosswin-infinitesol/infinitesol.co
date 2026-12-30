@@ -5,9 +5,10 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { scrollTelemetry } from '@/store/useSceneStore';
 
-const dustVertexShader = /* glsl */ `
+const bokehVertexShader = /* glsl */ `
   attribute float aSize;
   attribute float aPhase;
+  attribute float aOpacity;
   attribute vec3 aColor;
   uniform float uTime;
   uniform float uPixelRatio;
@@ -19,16 +20,16 @@ const dustVertexShader = /* glsl */ `
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
     float dist = max(1.0, -mvPosition.z);
 
-    float twinkle = 0.58 + 0.42 * sin(uTime * 1.5 + aPhase);
+    float twinkle = 0.62 + 0.38 * sin(uTime * 1.6 + aPhase);
     float depthFade = smoothstep(1.2, 3.2, dist) * smoothstep(18.0, 9.0, dist);
-    vAlpha = twinkle * depthFade;
+    vAlpha = twinkle * depthFade * aOpacity;
 
     gl_PointSize = clamp(aSize * uPixelRatio * (185.0 / dist), 1.5, 36.0);
     gl_Position = projectionMatrix * mvPosition;
   }
 `;
 
-const dustFragmentShader = /* glsl */ `
+const bokehFragmentShader = /* glsl */ `
   varying vec3 vColor;
   varying float vAlpha;
 
@@ -37,29 +38,25 @@ const dustFragmentShader = /* glsl */ `
     float r = length(uv);
     if (r > 0.5) discard;
 
-    // Soft out-of-focus 65mm studio bokeh orb + crisp optical pinpoint
     float core = smoothstep(0.16, 0.0, r) * 0.9;
     float halo = exp(-r * r * 18.0) * 0.55;
-    float alpha = (core + halo) * vAlpha;
-
-    gl_FragColor = vec4(vColor, alpha);
+    gl_FragColor = vec4(vColor, (core + halo) * vAlpha);
   }
 `;
 
-function StudioLightDust({ isMobile }: { isMobile: boolean }) {
+function AmbientBokehStars({ isMobile }: { isMobile: boolean }) {
   const dustRef = useRef<THREE.Points>(null);
   const matRef = useRef<THREE.ShaderMaterial>(null);
   const { camera, gl } = useThree();
+  const count = isMobile ? 160 : 340;
 
-  const dustCount = isMobile ? 160 : 340;
-
-  // Delicate floating studio light-beam dust & optical-fiber cyan sparkles (no rocks, no squares)
-  const { positions, speeds, colors, sizes, phases } = useMemo(() => {
-    const pos = new Float32Array(dustCount * 3);
-    const spd = new Float32Array(dustCount);
-    const col = new Float32Array(dustCount * 3);
-    const siz = new Float32Array(dustCount);
-    const pha = new Float32Array(dustCount);
+  const { positions, speeds, colors, sizes, opacities, phases } = useMemo(() => {
+    const pos = new Float32Array(count * 3);
+    const spd = new Float32Array(count);
+    const col = new Float32Array(count * 3);
+    const siz = new Float32Array(count);
+    const opa = new Float32Array(count);
+    const pha = new Float32Array(count);
 
     let seed = 4913;
     const rand = () => {
@@ -67,27 +64,26 @@ function StudioLightDust({ isMobile }: { isMobile: boolean }) {
       return (seed - 1) / 2147483646;
     };
     const silver = new THREE.Color('#eef4fa');
-    const cyan = new THREE.Color('#38bdf8');
+    const cyan = new THREE.Color('#5cc8f5');
     const mist = new THREE.Color('#9fb0c4');
 
-    for (let i = 0; i < dustCount; i++) {
-      const inBeam = rand() < 0.45;
-      pos[i * 3] = inBeam ? (rand() - 0.5) * 5.2 : (rand() - 0.5) * 16.5;
-      pos[i * 3 + 1] = (rand() - 0.5) * 11.0;
-      pos[i * 3 + 2] = (rand() - 0.5) * 10.5 - 0.5;
-
+    for (let i = 0; i < count; i++) {
+      const inBeam = rand() < 0.48;
+      pos[i * 3] = inBeam ? (rand() - 0.5) * 4.8 : (rand() - 0.5) * 16.5;
+      pos[i * 3 + 1] = (rand() - 0.5) * 11;
+      pos[i * 3 + 2] = (rand() - 0.5) * 10 - 0.5;
       spd[i] = 0.05 + rand() * 0.16;
       const roll = rand();
       siz[i] = roll > 0.92 ? 0.34 + rand() * 0.28 : 0.1 + rand() * 0.16;
+      opa[i] = 0.42 + rand() * 0.52;
       pha[i] = rand() * Math.PI * 2;
-
-      const c = rand() < 0.58 ? silver : rand() < 0.8 ? mist : cyan;
+      const c = rand() < 0.6 ? silver : rand() < 0.82 ? mist : cyan;
       col[i * 3] = c.r;
       col[i * 3 + 1] = c.g;
       col[i * 3 + 2] = c.b;
     }
-    return { positions: pos, speeds: spd, colors: col, sizes: siz, phases: pha };
-  }, [dustCount]);
+    return { positions: pos, speeds: spd, colors: col, sizes: siz, opacities: opa, phases: pha };
+  }, [count]);
 
   const uniforms = useMemo(
     () => ({
@@ -97,28 +93,26 @@ function StudioLightDust({ isMobile }: { isMobile: boolean }) {
     [gl]
   );
 
-  const lastScrollRef = useRef(0);
+  const lastScroll = useRef(0);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
     const p = scrollTelemetry.flightProgress;
-    const dScroll = p - lastScrollRef.current;
-    lastScrollRef.current = p;
+    const dS = p - lastScroll.current;
+    lastScroll.current = p;
 
-    if (matRef.current) {
-      matRef.current.uniforms.uTime.value = t;
-    }
+    if (matRef.current) matRef.current.uniforms.uTime.value = t;
 
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, scrollTelemetry.mouseX * 0.45, dt * 3);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, scrollTelemetry.mouseY * 0.28, dt * 3);
+    camera.position.x = THREE.MathUtils.lerp(camera.position.x, scrollTelemetry.mouseX * 0.42, dt * 3);
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, scrollTelemetry.mouseY * 0.26, dt * 3);
     camera.lookAt(0, 0, 0);
 
     if (dustRef.current) {
       const attr = dustRef.current.geometry.attributes.position as THREE.BufferAttribute;
       const arr = attr.array as Float32Array;
-      for (let i = 0; i < dustCount; i++) {
-        let y = arr[i * 3 + 1] + (speeds[i] * dt + dScroll * 10);
+      for (let i = 0; i < count; i++) {
+        let y = arr[i * 3 + 1] + speeds[i] * dt + dS * 10;
         if (y > 5.6) y -= 11.2;
         if (y < -5.6) y += 11.2;
         arr[i * 3 + 1] = y;
@@ -134,12 +128,13 @@ function StudioLightDust({ isMobile }: { isMobile: boolean }) {
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
         <bufferAttribute attach="attributes-aColor" args={[colors, 3]} />
         <bufferAttribute attach="attributes-aSize" args={[sizes, 1]} />
+        <bufferAttribute attach="attributes-aOpacity" args={[opacities, 1]} />
         <bufferAttribute attach="attributes-aPhase" args={[phases, 1]} />
       </bufferGeometry>
       <shaderMaterial
         ref={matRef}
-        vertexShader={dustVertexShader}
-        fragmentShader={dustFragmentShader}
+        vertexShader={bokehVertexShader}
+        fragmentShader={bokehFragmentShader}
         uniforms={uniforms}
         transparent
         depthWrite={false}
@@ -161,7 +156,7 @@ export default function OrbitDustOverlay({ isMobile = false }: { isMobile?: bool
       }}
       style={{ background: 'transparent' }}
     >
-      <StudioLightDust isMobile={isMobile} />
+      <AmbientBokehStars isMobile={isMobile} />
     </Canvas>
   );
 }

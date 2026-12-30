@@ -20,6 +20,9 @@ export function BrandLogo({ className, compact = false }: BrandLogoProps) {
         alt="InfiniteSol"
         width={compact ? 120 : 569}
         height={120}
+        decoding="sync"
+        loading="eager"
+        fetchPriority="high"
         className={cn(
           'w-auto object-contain transition-transform duration-300 ease-out group-hover:scale-[1.03]',
           compact ? 'h-7' : 'h-7 sm:h-[30px]'

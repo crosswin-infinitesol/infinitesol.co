@@ -48,7 +48,7 @@ export function IntegrationsDeliverySection() {
           </span>
           <h2 className="mt-5 font-display text-[clamp(2.2rem,4.6vw,3.85rem)] font-medium uppercase leading-[1.02] tracking-[-0.03em] text-white">
             Work with the tools{' '}
-            <em className="text-prism [font-style:italic]">you already use</em>
+            <span className="text-prism not-italic">you already use</span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-400">
             A new workflow often needs information from an existing system. We review vendor APIs, permissions and data requirements before agreeing what a connection should do.
@@ -116,7 +116,7 @@ export function IntegrationsDeliverySection() {
             </span>
             <h2 className="mt-4 font-display text-[clamp(2.1rem,4.2vw,3.45rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-white">
               A clear path.{' '}
-              <em className="[font-style:italic] text-[#cbd5e1]">Every stage.</em>
+              <span className="not-italic text-[#cbd5e1]">Every stage.</span>
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-slate-400">

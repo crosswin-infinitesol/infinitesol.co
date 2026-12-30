@@ -171,11 +171,46 @@ html.lenis body {
   to { opacity: 1; }
 }
 
+/* Natural photographic halation bloom — pulses Plate 01's own real light pixels */
+@keyframes realBeamHalation {
+  0%, 100% {
+    opacity: 0.06;
+  }
+  42% {
+    opacity: 0.58;
+  }
+  58% {
+    opacity: 0.28;
+  }
+  76% {
+    opacity: 0.64;
+  }
+}
+
+@keyframes realEntryBloom {
+  0% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.beam-halation-pulse {
+  animation: realBeamHalation 5.4s ease-in-out infinite;
+}
+
+.hero-entry-bloom {
+  animation: realEntryBloom 2.4s ease-out 4.75s 1 both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .film-grain,
   .text-prism,
   .marquee-track-left,
-  .marquee-track-right {
+  .marquee-track-right,
+  .beam-halation-pulse,
+  .hero-entry-bloom {
     animation: none !important;
   }
 }

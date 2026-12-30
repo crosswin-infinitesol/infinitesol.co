@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { WORLD_BEATS } from '@/data/worlds';
 import { scrollTelemetry, useSceneStore } from '@/store/useSceneStore';
 import { scrollToWorld } from './SmoothScrollProvider';
+import { CipherText } from './CipherText';
 
 function clamp(x: number, a = 0, b = 1) {
   return Math.min(b, Math.max(a, x));
@@ -29,9 +29,6 @@ export function LusionStageHUD() {
   const beatRefs = useRef<(HTMLElement | null)[]>([]);
   const leftRefs = useRef<(HTMLDivElement | null)[]>([]);
   const rightRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const eyeRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const headingRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const bodyRefs = useRef<(HTMLParagraphElement | null)[]>([]);
   const barRef = useRef<HTMLDivElement>(null);
   const crossRef = useRef<HTMLDivElement>(null);
   const tickRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -75,10 +72,10 @@ export function LusionStageHUD() {
           pctRef.current.textContent = `${String(Math.round(raw * 100)).padStart(3, '0')}%`;
         }
 
-        // Precision horizon crosshairs drift & rotate (+ -> × -> +) through orbital seams
+        // Precision horizon crosshairs drift & rotate (+ -> × -> +) through seams
         if (crossRef.current && !reduce) {
-          const shift = Math.sin(raw * Math.PI * 2) * 18 - scrollTelemetry.mouseX * 14;
-          const opacity = 0.28 + Math.abs(Math.sin(smoothScaled * Math.PI)) * 0.28;
+          const shift = Math.sin(raw * Math.PI * 2) * 16 - scrollTelemetry.mouseX * 12;
+          const opacity = 0.28 + Math.abs(Math.sin(smoothScaled * Math.PI)) * 0.26;
           crossRef.current.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
           crossRef.current.style.opacity = opacity.toFixed(3);
 
@@ -108,7 +105,6 @@ export function LusionStageHUD() {
 
         beatRefs.current.forEach((el, i) => {
           if (!el) return;
-          // Signed distance: <0 approaching from deep space, 0 locked, >0 rushing past lens
           const d = smoothScaled - i;
           const absD = Math.abs(d);
 
@@ -120,62 +116,29 @@ export function LusionStageHUD() {
           el.style.opacity = String(op);
           el.style.pointerEvents = op > 0.45 ? 'auto' : 'none';
 
-          if (reduce) {
-            el.style.transform = 'none';
-            el.style.filter = 'none';
-            return;
-          }
+          if (reduce || op <= 0.004) return;
 
-          // Skip heavy style writes on fully faded scenes
-          if (op <= 0.004) return;
-
-          // Zero-gravity curved orbital drift + lens-focus pull
           const left = leftRefs.current[i];
           const right = rightRefs.current[i];
-          const eye = eyeRefs.current[i];
-          const heading = headingRefs.current[i];
-          const body = bodyRefs.current[i];
 
-          // Whole beat gently flies along curved Z-space axis
-          const z = d < 0 ? d * 240 : d * 170; // far behind -> past camera
-          const arcY = d * -44 + Math.sin(t * 0.72 + i * 1.4) * 5.5;
-          const arcX = Math.sin(d * 1.2) * -22 + Math.cos(t * 0.55 + i) * 3.5;
-          const rotX = clamp(-d * 14, -12, 12);
-          const rotY = clamp(d * 6 + mx * 2.5, -8, 8);
-          const scale = clamp(1 + d * 0.1, 0.88, 1.12);
-          const blur = absD > 0.14 ? Math.min(8.5, (absD - 0.14) * 17) : 0;
+          // Subtle zero-gravity Z-depth glide + gentle hover float (keeps encrypted glyphs crisp)
+          const z = d < 0 ? d * 180 : d * 130;
+          const arcY = d * -32 + Math.sin(t * 0.72 + i * 1.4) * 4;
+          const rotX = clamp(-d * 9, -8, 8);
+          const rotY = clamp(d * 4 + mx * 2, -6, 6);
+          const scale = clamp(1 + d * 0.07, 0.92, 1.08);
+          const blur = absD > 0.22 ? Math.min(6, (absD - 0.22) * 14) : 0;
 
           if (left) {
-            left.style.transform = `translate3d(${(arcX + mx * -8).toFixed(1)}px, ${(arcY + my * 6).toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+            left.style.transform = `translate3d(${(mx * -7).toFixed(1)}px, ${(arcY + my * 5).toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
             left.style.filter = blur > 0.25 ? `blur(${blur.toFixed(1)}px)` : 'none';
           }
 
-          // Opposing subtle depth parallax for eyebrow, headline & body
-          if (eye) {
-            const eyeTrack = Math.min(0.42, 0.24 + absD * 0.28);
-            eye.style.letterSpacing = `${eyeTrack.toFixed(3)}em`;
-            eye.style.transform = `translate3d(${(mx * -14).toFixed(1)}px, ${(my * 8 + d * -14).toFixed(1)}px, 24px)`;
-          }
-
-          if (heading) {
-            // Letters subtly pull together as text locks into orbital focus
-            const track = -0.03 + absD * 0.085;
-            heading.style.letterSpacing = `${track.toFixed(4)}em`;
-            heading.style.transform = `translate3d(${(mx * -6).toFixed(1)}px, ${(my * 4).toFixed(1)}px, 0px)`;
-          }
-
-          if (body) {
-            body.style.transform = `translate3d(${(mx * -3).toFixed(1)}px, ${(my * 2 + d * 12).toFixed(1)}px, -16px)`;
-          }
-
-          // Counter-floating right italic mirror tagline
           if (right) {
-            const rz = d < 0 ? d * 190 : d * 130;
-            const rArcY = -d * 34 + Math.cos(t * 0.68 + i * 1.1) * 6;
-            const rArcX = Math.sin(d * 1.1) * 26 + mx * 12;
-            const rRotY = clamp(-d * 8 + mx * 3.2, -10, 10);
-            right.style.transform = `translate3d(${rArcX.toFixed(1)}px, ${(rArcY + my * -5).toFixed(1)}px, ${rz.toFixed(1)}px) rotateX(${(rotX * 0.8).toFixed(2)}deg) rotateY(${rRotY.toFixed(2)}deg)`;
-            right.style.filter = blur > 0.25 ? `blur(${(blur * 0.85).toFixed(1)}px)` : 'none';
+            const rz = d < 0 ? d * 140 : d * 100;
+            const rArcY = -d * 26 + Math.cos(t * 0.68 + i * 1.1) * 4.5;
+            right.style.transform = `translate3d(${(mx * 10).toFixed(1)}px, ${(rArcY + my * -4).toFixed(1)}px, ${rz.toFixed(1)}px) rotateX(${(rotX * 0.7).toFixed(2)}deg) rotateY(${clamp(-d * 6 + mx * 2.5, -7, 7).toFixed(2)}deg)`;
+            right.style.filter = blur > 0.25 ? `blur(${(blur * 0.8).toFixed(1)}px)` : 'none';
           }
         });
       }
@@ -189,7 +152,7 @@ export function LusionStageHUD() {
 
   return (
     <>
-      {/* Razor-thin monochrome-cyan scroll progress bar */}
+      {/* Razor-thin scroll progress bar */}
       <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-white/10">
         <div
           ref={barRef}
@@ -272,9 +235,10 @@ export function LusionStageHUD() {
             ))}
           </div>
 
-          {/* Zero-Gravity 3D Floating Editorial Typography */}
+          {/* Compact Encryption / Cipher-Decode Editorial Typography */}
           {WORLD_BEATS.map((beat, idx) => {
             const isHero = idx === 0;
+            const isActive = activeWorld === idx;
             const pair = COMPLEMENT_LINES[idx];
             const words = beat.title.split(' ');
             const lead = words.slice(0, -2).join(' ');
@@ -291,80 +255,76 @@ export function LusionStageHUD() {
                   pointerEvents: isHero ? 'auto' : 'none',
                   transformStyle: 'preserve-3d',
                 }}
-                className="absolute inset-x-0 bottom-0 flex w-full items-end px-5 pb-[calc(2.2rem+env(safe-area-inset-bottom))] sm:px-10 sm:pb-12"
+                className="absolute inset-x-0 bottom-0 flex w-full items-end px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:px-10 sm:pb-11"
               >
                 <div
                   className="mx-auto flex w-full max-w-[1600px] flex-col justify-between gap-6 md:flex-row md:items-end"
                   style={{ transformStyle: 'preserve-3d' }}
                 >
-                  {/* Bottom-Left Zero-G Headline Plane */}
+                  {/* Bottom-Left Compact Encrypted Headline Plane */}
                   <div
                     ref={(el) => {
                       leftRefs.current[idx] = el;
                     }}
-                    className="max-w-2xl will-change-[transform,filter]"
+                    className="max-w-lg will-change-[transform,filter]"
                     style={{ transformStyle: 'preserve-3d' }}
                   >
-                    <div
-                      ref={(el) => {
-                        eyeRefs.current[idx] = el;
-                      }}
-                      className="mb-3 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-slate-300/90 will-change-transform"
-                    >
+                    <div className="mb-2.5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-300/90">
                       <span>{beat.index} / 06</span>
-                      <span className="h-[1px] w-6 bg-white/35" />
-                      <span className="text-[#5cc8f5]">{beat.eyebrow}</span>
+                      <span className="h-[1px] w-5 bg-white/35" />
+                      <CipherText
+                        text={beat.eyebrow.toUpperCase()}
+                        active={isActive}
+                        durationMs={560}
+                        className="text-[#5cc8f5]"
+                      />
                     </div>
 
-                    <div
-                      ref={(el) => {
-                        headingRefs.current[idx] = el;
-                      }}
-                      className="will-change-[transform,letter-spacing]"
-                    >
-                      {isHero ? (
-                        <h1 className="font-display text-[clamp(2.2rem,5.1vw,4.45rem)] font-medium uppercase leading-[0.98] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)]">
-                          {[
-                            { text: 'WE ARE', italic: false, soft: false },
-                            { text: 'INFINITESOL', italic: false, soft: false },
-                            { text: 'SOFTWARE ENGINEERING', italic: false, soft: true },
-                            { text: 'BEYOND THE POSSIBLE', italic: true, soft: false },
-                          ].map((line, lIdx) => (
-                            <motion.span
-                              key={line.text}
-                              initial={{ opacity: 0, y: 26, filter: 'blur(10px)', letterSpacing: '0.08em' }}
-                              animate={{ opacity: 1, y: 0, filter: 'blur(0px)', letterSpacing: '-0.03em' }}
-                              transition={{
-                                duration: 0.95,
-                                delay: 0.2 + lIdx * 0.12,
-                                ease: [0.16, 1, 0.3, 1],
-                              }}
-                              className={`block ${
-                                line.italic
-                                  ? '[font-style:italic] text-[#eef7fc]'
-                                  : line.soft
-                                    ? 'font-normal text-white/95'
-                                    : ''
-                              }`}
-                            >
-                              {line.text}
-                            </motion.span>
-                          ))}
-                        </h1>
-                      ) : (
-                        <h2 className="font-display text-[clamp(2rem,4.5vw,3.9rem)] font-medium uppercase leading-[0.99] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.88)]">
-                          <span>{lead} </span>
-                          <em className="[font-style:italic] text-[#eef6fc]">{tail}</em>
-                        </h2>
-                      )}
-                    </div>
+                    {isHero ? (
+                      <h1 className="font-display text-[clamp(1.65rem,3.1vw,2.7rem)] font-medium uppercase leading-[1.08] tracking-[-0.025em] text-white drop-shadow-[0_4px_22px_rgba(0,0,0,0.9)]">
+                        <CipherText
+                          text="INFINITESOL"
+                          active={isActive}
+                          delayMs={80}
+                          durationMs={620}
+                          className="block"
+                        />
+                        <CipherText
+                          text="SOFTWARE ENGINEERING"
+                          active={isActive}
+                          delayMs={220}
+                          durationMs={760}
+                          className="block font-normal text-white/92"
+                        />
+                        <span className="block not-italic text-[#bfe8fa]">
+                          <CipherText
+                            text="BEYOND THE POSSIBLE"
+                            active={isActive}
+                            delayMs={380}
+                            durationMs={860}
+                          />
+                        </span>
+                      </h1>
+                    ) : (
+                      <h2 className="font-display text-[clamp(1.55rem,2.85vw,2.45rem)] font-medium uppercase leading-[1.08] tracking-[-0.025em] text-white drop-shadow-[0_4px_22px_rgba(0,0,0,0.9)]">
+                        <CipherText
+                          text={lead.toUpperCase()}
+                          active={isActive}
+                          delayMs={40}
+                          durationMs={580}
+                        />{' '}
+                        <span className="not-italic text-[#bfe8fa]">
+                          <CipherText
+                            text={tail.toUpperCase()}
+                            active={isActive}
+                            delayMs={200}
+                            durationMs={720}
+                          />
+                        </span>
+                      </h2>
+                    )}
 
-                    <p
-                      ref={(el) => {
-                        bodyRefs.current[idx] = el;
-                      }}
-                      className="mt-3.5 max-w-[46ch] text-xs leading-relaxed text-slate-300/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] will-change-transform sm:text-sm"
-                    >
+                    <p className="mt-3 max-w-[44ch] text-xs leading-relaxed text-slate-300/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)] sm:text-[13.5px]">
                       {beat.body}
                     </p>
 
@@ -385,11 +345,11 @@ export function LusionStageHUD() {
                     )}
 
                     {idx === WORLD_BEATS.length - 1 && (
-                      <div className="mt-5 flex flex-wrap gap-3">
+                      <div className="mt-4 flex flex-wrap gap-2.5">
                         <button
                           type="button"
                           onClick={() => setBriefOpen(true)}
-                          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0a0c10] transition hover:bg-[#5cc8f5]"
+                          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#0a0c10] transition hover:bg-[#5cc8f5]"
                         >
                           Start a project
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -401,7 +361,7 @@ export function LusionStageHUD() {
                               .getElementById('integrations')
                               ?.scrollIntoView({ behavior: 'smooth' });
                           }}
-                          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-[#0a0c10]/55 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white backdrop-blur-md transition hover:border-white"
+                          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-[#0a0c10]/55 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur-md transition hover:border-white"
                         >
                           Ecosystem &amp; Stack ↓
                         </button>
@@ -409,7 +369,7 @@ export function LusionStageHUD() {
                     )}
                   </div>
 
-                  {/* Bottom-Right Counter-Floating Zero-G Mirror Tagline */}
+                  {/* Bottom-Right Compact Decrypted Mirror Tagline */}
                   <div
                     ref={(el) => {
                       rightRefs.current[idx] = el;
@@ -425,12 +385,23 @@ export function LusionStageHUD() {
                       }
                       className="group cursor-pointer text-right focus-visible:outline-none"
                     >
-                      <span className="block font-display text-[clamp(1.6rem,2.7vw,2.6rem)] font-medium uppercase leading-[1.02] tracking-[-0.02em] text-white/95 [font-style:italic] drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)] transition group-hover:text-[#5cc8f5]">
-                        {pair.top}
-                        <br />
-                        {pair.bottom}
+                      <span className="block font-display text-[clamp(1.15rem,1.75vw,1.6rem)] font-medium uppercase leading-[1.1] tracking-[-0.015em] not-italic text-white/92 drop-shadow-[0_4px_18px_rgba(0,0,0,0.88)] transition group-hover:text-[#5cc8f5]">
+                        <CipherText
+                          text={pair.top}
+                          active={isActive}
+                          delayMs={260}
+                          durationMs={580}
+                          className="block"
+                        />
+                        <CipherText
+                          text={pair.bottom}
+                          active={isActive}
+                          delayMs={380}
+                          durationMs={680}
+                          className="block"
+                        />
                       </span>
-                      <span className="mt-2 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400 transition group-hover:text-white">
+                      <span className="mt-1.5 inline-flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.22em] text-slate-400 transition group-hover:text-white">
                         {idx < WORLD_BEATS.length - 1 ? 'Next Chapter ↓' : 'Let’s Talk →'}
                       </span>
                     </button>

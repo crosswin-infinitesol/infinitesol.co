@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Mail, MessageSquare } from 'lucide-react';
@@ -10,6 +12,10 @@ import { WORLD_BEATS } from '@/data/worlds';
 import { CONTACT_EMAIL, CONTACT_PHONE, WHATSAPP_URL } from '@/lib/utils';
 
 export function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === '/';
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [inDock, setInDock] = useState(false);
   const setBriefOpen = useSceneStore((s) => s.setBriefOpen);
@@ -17,6 +23,10 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
+      if (!isHome) {
+        setInDock(window.scrollY > 36);
+        return;
+      }
       const stage = document.getElementById('flight-stage');
       if (stage) {
         setInDock(stage.getBoundingClientRect().bottom < 96);
@@ -27,7 +37,7 @@ export function Navbar() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -40,18 +50,30 @@ export function Navbar() {
 
   const jumpWorld = (idx: number) => {
     setMenuOpen(false);
+    if (!isHome) {
+      router.push('/');
+      return;
+    }
     scrollToWorld(idx);
+  };
+
+  const jumpSection = (id: string) => {
+    setMenuOpen(false);
+    if (!isHome) {
+      router.push(`/#${id}`);
+      return;
+    }
+    scrollToSection(id);
   };
 
   return (
     <>
-      {/* Fully transparent header — stays above the menu overlay (z-[70]) and below drawers (z-[80]) */}
       <header
         className={`fixed inset-x-0 top-0 z-[75] transition-all duration-500 ${
           menuOpen
             ? 'bg-transparent'
             : inDock
-              ? 'bg-[#0a0c10]/35 backdrop-blur-xl'
+              ? 'bg-[#0a0c10]/45 backdrop-blur-xl'
               : 'bg-transparent'
         }`}
       >
@@ -59,7 +81,6 @@ export function Navbar() {
           aria-label="Primary navigation"
           className="mx-auto flex w-full max-w-[1600px] items-center justify-between px-5 py-4 sm:px-9 sm:py-5"
         >
-          {/* Authentic original InfiniteSol logo — completely untouched colors */}
           <button
             type="button"
             onClick={() => jumpWorld(0)}
@@ -69,7 +90,6 @@ export function Navbar() {
             <BrandLogo />
           </button>
 
-          {/* Right cluster matching reference: round icon + LET'S TALK • + white MENU •• pill */}
           <div className="flex items-center gap-2.5 sm:gap-3">
             <a
               href={`mailto:${CONTACT_EMAIL}?subject=Project%20enquiry`}
@@ -108,7 +128,6 @@ export function Navbar() {
         </nav>
       </header>
 
-      {/* Full-screen cinema menu overlay */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -116,7 +135,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28 }}
-            className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#0a0c10]/96 px-6 py-24 backdrop-blur-2xl sm:px-14"
+            className="fixed inset-0 z-[70] flex flex-col justify-between overflow-y-auto bg-[#0a0c10]/96 px-6 py-24 backdrop-blur-2xl sm:px-14"
           >
             <div className="mx-auto grid w-full max-w-6xl gap-12 md:grid-cols-12">
               <div className="md:col-span-8">
@@ -125,14 +144,14 @@ export function Navbar() {
                 </span>
                 <div className="mt-6 divide-y divide-white/10">
                   {WORLD_BEATS.map((beat, idx) => {
-                    const active = activeChapter === idx;
+                    const active = isHome && activeChapter === idx;
                     return (
                       <motion.button
                         key={beat.id}
                         type="button"
                         initial={{ opacity: 0, x: -24 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.045 }}
+                        transition={{ delay: idx * 0.04 }}
                         onClick={() => jumpWorld(idx)}
                         className="group flex w-full cursor-pointer items-center justify-between py-4 text-left"
                       >
@@ -143,8 +162,8 @@ export function Navbar() {
                           <span
                             className={`font-display text-3xl font-bold tracking-[-0.03em] transition-all sm:text-5xl ${
                               active
-                                ? 'italic text-[#5cc8f5]'
-                                : 'text-[#f2f4f8] group-hover:translate-x-2 group-hover:italic group-hover:text-white'
+                                ? 'text-[#5cc8f5]'
+                                : 'text-[#f2f4f8] group-hover:translate-x-2 group-hover:text-white'
                             }`}
                           >
                             {beat.label}
@@ -160,29 +179,32 @@ export function Navbar() {
               <div className="flex flex-col justify-end gap-8 md:col-span-4">
                 <div className="space-y-3">
                   <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
-                    More on this page
+                    Explore
                   </span>
                   <div className="flex flex-col items-start gap-2.5 text-lg font-medium text-slate-300">
                     <button
                       type="button"
-                      onClick={() => {
-                        setMenuOpen(false);
-                        scrollToSection('integrations');
-                      }}
+                      onClick={() => jumpSection('integrations')}
                       className="cursor-pointer transition hover:text-white"
                     >
                       Integrations &amp; Delivery →
                     </button>
                     <button
                       type="button"
-                      onClick={() => {
-                        setMenuOpen(false);
-                        scrollToSection('stack');
-                      }}
+                      onClick={() => jumpSection('stack')}
                       className="cursor-pointer transition hover:text-white"
                     >
-                      Tech Stack &amp; Careers →
+                      Engineering Stack →
                     </button>
+                    <Link
+                      href="/careers"
+                      onClick={() => setMenuOpen(false)}
+                      className={`transition hover:text-[#5cc8f5] ${
+                        pathname === '/careers' ? 'text-[#5cc8f5]' : 'text-white'
+                      }`}
+                    >
+                      Careers (4 Open Roles) ↗
+                    </Link>
                   </div>
                 </div>
 

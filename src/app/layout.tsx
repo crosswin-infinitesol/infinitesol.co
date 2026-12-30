@@ -65,6 +65,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
+      <head>
+        <link rel="preload" as="image" href="/assets/infinitesol_logo.png" fetchPriority="high" />
+      </head>
       <body className="bg-obsidian text-ink antialiased selection:bg-brand/35">
         <JsonLd />
         <div className="film-grain" aria-hidden="true" />
