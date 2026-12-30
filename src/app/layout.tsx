@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
-import { IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
+import { assetPath, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 import { JsonLd } from '@/components/JsonLd';
 import { ScrollToTopOnLoad } from '@/components/ScrollToTopOnLoad';
 
@@ -77,11 +77,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/assets/favicon.png', type: 'image/png' },
-      { url: '/assets/favicon.ico' },
+      { url: assetPath('/assets/favicon.png'), type: 'image/png' },
+      { url: assetPath('/assets/favicon.ico') },
     ],
-    shortcut: '/assets/favicon.ico',
-    apple: '/assets/favicon.png',
+    shortcut: assetPath('/assets/favicon.ico'),
+    apple: assetPath('/assets/favicon.png'),
   },
   openGraph: {
     type: 'website',
@@ -108,11 +108,11 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
-        <link rel="preload" as="image" href="/assets/infinitesol_logo.png" fetchPriority="high" />
+        <link rel="preload" as="image" href={assetPath('/assets/infinitesol_logo.png')} fetchPriority="high" />
         {IS_SEO_ENABLED && (
           <>
-            <link rel="alternate" type="text/plain" href="/llms.txt" title="InfiniteSol AI & LLM Directory" />
-            <link rel="alternate" type="text/plain" href="/llms-full.txt" title="InfiniteSol Full Reference for AI" />
+            <link rel="alternate" type="text/plain" href={assetPath('/llms.txt')} title="InfiniteSol AI & LLM Directory" />
+            <link rel="alternate" type="text/plain" href={assetPath('/llms-full.txt')} title="InfiniteSol Full Reference for AI" />
           </>
         )}
       </head>

@@ -48,7 +48,7 @@ function AmbientBokehStars({ isMobile }: { isMobile: boolean }) {
   const dustRef = useRef<THREE.Points>(null);
   const matRef = useRef<THREE.ShaderMaterial>(null);
   const { camera, gl } = useThree();
-  const count = isMobile ? 160 : 340;
+  const count = isMobile ? 72 : 300;
 
   const { positions, speeds, colors, sizes, opacities, phases } = useMemo(() => {
     const pos = new Float32Array(count * 3);
@@ -96,6 +96,9 @@ function AmbientBokehStars({ isMobile }: { isMobile: boolean }) {
   const lastScroll = useRef(0);
 
   useFrame((state, delta) => {
+    // Pause GPU buffer uploads & matrix work when scrolled beneath the solid light dock
+    if (scrollTelemetry.inDock) return;
+
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
     const p = scrollTelemetry.flightProgress;
@@ -104,9 +107,11 @@ function AmbientBokehStars({ isMobile }: { isMobile: boolean }) {
 
     if (matRef.current) matRef.current.uniforms.uTime.value = t;
 
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, scrollTelemetry.mouseX * 0.42, dt * 3);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, scrollTelemetry.mouseY * 0.26, dt * 3);
-    camera.lookAt(0, 0, 0);
+    if (!isMobile) {
+      camera.position.x = THREE.MathUtils.lerp(camera.position.x, scrollTelemetry.mouseX * 0.42, dt * 3);
+      camera.position.y = THREE.MathUtils.lerp(camera.position.y, scrollTelemetry.mouseY * 0.26, dt * 3);
+      camera.lookAt(0, 0, 0);
+    }
 
     if (dustRef.current) {
       const attr = dustRef.current.geometry.attributes.position as THREE.BufferAttribute;
@@ -147,11 +152,11 @@ function AmbientBokehStars({ isMobile }: { isMobile: boolean }) {
 export default function OrbitDustOverlay({ isMobile = false }: { isMobile?: boolean }) {
   return (
     <Canvas
-      dpr={isMobile ? [1, 1.25] : [1, 1.5]}
+      dpr={isMobile ? [1, 1] : [1, 1.5]}
       camera={{ position: [0, 0, 7.2], fov: 44, near: 0.1, far: 40 }}
       gl={{
         alpha: true,
-        antialias: true,
+        antialias: !isMobile,
         powerPreference: 'high-performance',
       }}
       style={{ background: 'transparent' }}

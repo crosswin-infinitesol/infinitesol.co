@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from '@/lib/utils';
+import { assetPath, cn } from '@/lib/utils';
 
 interface BrandLogoProps {
   className?: string;
@@ -16,7 +16,7 @@ export function BrandLogo({ className, compact = false }: BrandLogoProps) {
     <span className={cn('inline-flex items-center select-none', className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={compact ? '/assets/favicon.png' : '/assets/infinitesol_logo.png'}
+        src={assetPath(compact ? '/assets/favicon.png' : '/assets/infinitesol_logo.png')}
         alt="InfiniteSol"
         width={compact ? 120 : 569}
         height={120}

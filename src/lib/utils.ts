@@ -6,6 +6,14 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export const SITE_URL = 'https://infinitesol.co';
+/** Subpath prefix for GitHub Pages project deployments (empty string locally & on custom domains). */
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+/** Prefixes root-relative public asset paths (`/images/...`, `/assets/...`, `/brand-png/...`) with `BASE_PATH`. */
+export function assetPath(path: string): string {
+  if (!path || /^https?:\/\//.test(path) || path.startsWith('data:')) return path;
+  if (!BASE_PATH || path.startsWith(`${BASE_PATH}/`)) return path;
+  return `${BASE_PATH}${path.startsWith('/') ? path : `/${path}`}`;
+}
 /**
  * Single switch for SEO, GEO, and AEO indexing signals.
  * Stays disabled (`false`) until production explicitly sets

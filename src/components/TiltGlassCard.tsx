@@ -73,7 +73,7 @@ export function TiltGlassCard({
       onPointerLeave={handleLeave}
       className={cn(
         tone === 'light'
-          ? 'group relative overflow-hidden rounded-none border border-slate-900/12 bg-white/88 shadow-[0_14px_38px_-24px_rgba(10,12,16,0.2)] backdrop-blur-md transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform'
+          ? 'group relative overflow-hidden rounded-none border border-slate-900/12 bg-white/96 shadow-[0_14px_38px_-24px_rgba(10,12,16,0.2)] transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform md:bg-white/88 md:backdrop-blur-md'
           : 'glass-panel group relative overflow-hidden rounded-3xl transition-[transform,border-color,box-shadow] duration-300 ease-out will-change-transform',
         onClick && 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0097d9]/60',
         className

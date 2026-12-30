@@ -195,6 +195,15 @@ body {
   .custom-cursor-layer {
     display: none !important;
   }
+  .film-grain {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .film-grain {
+    display: none !important;
+  }
 }
 
 html.lenis,

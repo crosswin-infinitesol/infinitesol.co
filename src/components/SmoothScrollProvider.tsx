@@ -15,13 +15,26 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mq.matches) {
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
+    // On touch/mobile devices (and reduced motion), let the browser's native
+    // 120Hz hardware compositor own momentum scroll without JS interception.
+    if (mq.matches || isTouch) {
       const onScrollNative = () => {
         const doc = document.documentElement;
         const max = Math.max(1, doc.scrollHeight - window.innerHeight);
         scrollTelemetry.targetProgress = window.scrollY / max;
         scrollTelemetry.progress = window.scrollY / max;
+        const stage = document.getElementById('flight-stage');
+        if (stage) {
+          const rect = stage.getBoundingClientRect();
+          const maxScroll = Math.max(1, stage.offsetHeight - window.innerHeight);
+          const ratio = Math.min(1, Math.max(0, -rect.top / maxScroll));
+          scrollTelemetry.targetFlightProgress = ratio;
+          scrollTelemetry.flightProgress = ratio;
+        }
       };
+      onScrollNative();
       window.addEventListener('scroll', onScrollNative, { passive: true });
       return () => window.removeEventListener('scroll', onScrollNative);
     }
@@ -84,12 +97,18 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     const lenis = lenisRef.current;
-    if (!lenis) return;
-    if (drawerOpen) {
-      lenis.stop();
-    } else {
-      lenis.start();
+    if (lenis) {
+      if (drawerOpen) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+      return;
     }
+    document.documentElement.style.overflow = drawerOpen ? 'hidden' : '';
+    return () => {
+      document.documentElement.style.overflow = '';
+    };
   }, [drawerOpen]);
 
   return <>{children}</>;

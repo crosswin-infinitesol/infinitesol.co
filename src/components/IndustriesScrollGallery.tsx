@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { INDUSTRIES } from '@/data/homepage';
 import { useSceneStore } from '@/store/useSceneStore';
+import { assetPath } from '@/lib/utils';
 
 function clamp(x: number, a = 0, b = 1) {
   return Math.min(b, Math.max(a, x));
@@ -127,7 +128,7 @@ export function IndustriesScrollGallery() {
                 <div className="relative h-44 w-full overflow-hidden bg-slate-900">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={ind.image}
+                    src={assetPath(ind.image)}
                     alt={ind.title}
                     className="h-full w-full object-cover"
                   />
@@ -221,7 +222,7 @@ export function IndustriesScrollGallery() {
                 <div className="relative h-[clamp(135px,22vh,190px)] w-full shrink-0 overflow-hidden bg-slate-900">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={ind.image}
+                    src={assetPath(ind.image)}
                     alt={ind.title}
                     loading="eager"
                     decoding="async"

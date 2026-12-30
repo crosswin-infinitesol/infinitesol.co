@@ -3,6 +3,8 @@ import { getAllIndustries, getAllServiceSlugs } from '@/lib/pages';
 import { AI_SERVICE_PAGES } from '@/data/ai-pages';
 import { IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!IS_SEO_ENABLED) {
     return [];

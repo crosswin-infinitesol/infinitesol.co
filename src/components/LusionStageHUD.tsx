@@ -42,6 +42,8 @@ export function LusionStageHUD() {
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    const directScroll = reduce || isTouch;
     let raf = 0;
     let lastActive = 0;
     let smoothScaled = 0;
@@ -60,18 +62,20 @@ export function LusionStageHUD() {
 
         scrollTelemetry.targetFlightProgress = raw;
         scrollTelemetry.inDock = rect.bottom < window.innerHeight * 0.85;
-        if (reduce) scrollTelemetry.flightProgress = raw;
+        if (directScroll) scrollTelemetry.flightProgress = raw;
 
         const n = WORLD_BEATS.length;
         const targetScaled = raw * (n - 1);
 
-        if (!initialized || reduce) {
+        if (!initialized || directScroll) {
           smoothScaled = targetScaled;
-          const initialActive = clamp(Math.round(smoothScaled), 0, n - 1);
-          lastActive = initialActive;
-          setActiveWorld(initialActive);
-          setActiveChapter(initialActive);
-          initialized = true;
+          if (!initialized) {
+            const initialActive = clamp(Math.round(smoothScaled), 0, n - 1);
+            lastActive = initialActive;
+            setActiveWorld(initialActive);
+            setActiveChapter(initialActive);
+            initialized = true;
+          }
         } else {
           smoothScaled += (targetScaled - smoothScaled) * 0.14;
         }
@@ -152,7 +156,7 @@ export function LusionStageHUD() {
           const left = leftRefs.current[i];
           const right = rightRefs.current[i];
 
-          if (reduce) {
+          if (reduce || isTouch) {
             if (left) left.style.transform = 'none';
             if (right) right.style.transform = 'none';
             return;
@@ -228,13 +232,12 @@ export function LusionStageHUD() {
         </span>
       </div>
 
-      {/* Continuous 6-Plate Orbital Flight Stage */}
+      {/* Continuous 6-Plate Orbital Flight Stage (snappier on mobile touch, cinematic on desktop) */}
       <section
         ref={stageRef}
         id="flight-stage"
         aria-label="InfiniteSol software engineering capabilities"
-        className="relative z-10 w-full"
-        style={{ height: `${WORLD_BEATS.length * 125}svh` }}
+        className="relative z-10 h-[540svh] w-full md:h-[750svh]"
       >
         <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
           {/* Rotating Precision Horizon Crosshairs (+ -> × -> +) */}

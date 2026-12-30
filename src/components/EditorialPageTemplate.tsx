@@ -15,7 +15,7 @@ import {
   type ExtractedPage,
   type PageBlock,
 } from '@/lib/pages';
-import { CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
+import { assetPath, CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 export interface BreadcrumbItem {
   name: string;
@@ -235,7 +235,7 @@ export function EditorialPageTemplate({
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={heroImage}
+              src={assetPath(heroImage)}
               alt=""
               loading="eager"
               decoding="sync"

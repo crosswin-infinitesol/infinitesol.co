@@ -7,6 +7,7 @@ import { BrandLogo } from './BrandLogo';
 import { scrollToWorld } from './SmoothScrollProvider';
 import { useSceneStore } from '@/store/useSceneStore';
 import {
+  assetPath,
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_HREF,
@@ -35,7 +36,7 @@ export function Footer() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/orbit-06-global.jpg"
+          src={assetPath('/images/orbit-06-global.jpg')}
           alt=""
           loading="lazy"
           decoding="async"

@@ -27,6 +27,8 @@ export function SolarHorizonTransition({ zIndex = 15 }: SolarHorizonTransitionPr
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    const direct = reduce || isTouch;
     let raf = 0;
     let smoothP = 0;
     let initialized = false;
@@ -41,7 +43,7 @@ export function SolarHorizonTransition({ zIndex = 15 }: SolarHorizonTransitionPr
         // 0 until #light-dock genuinely scrolls into view below the fold; 1 once crossing upper third
         const raw = smoothstep(clamp((vh * 0.92 - r.top) / (vh * 0.62), 0, 1));
 
-        if (!initialized || reduce) {
+        if (!initialized || direct) {
           smoothP = raw;
           initialized = true;
         } else {

@@ -8,7 +8,7 @@ import { BriefModal } from '@/components/BriefModal';
 import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
 import { OPEN_ROLES, OFFICES } from '@/data/homepage';
-import { CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
+import { assetPath, CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 const CAREERS_URL = `${SITE_URL}/careers`;
 
@@ -133,7 +133,7 @@ export default function CareersPage() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/page-careers.jpg"
+              src={assetPath('/images/page-careers.jpg')}
               alt=""
               loading="eager"
               decoding="sync"

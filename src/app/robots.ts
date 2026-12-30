@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
+export const dynamic = 'force-static';
+
 const AI_AND_SEARCH_BOTS = [
   'Googlebot',
   'Bingbot',

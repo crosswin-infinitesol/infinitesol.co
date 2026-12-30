@@ -188,7 +188,7 @@ export function IntegrationsDeliverySection() {
               href={`/services/${item.slug}`}
               onPointerEnter={() => setCursorLabel('EXPLORE')}
               onPointerLeave={() => setCursorLabel('')}
-              className={`group relative flex flex-col justify-between overflow-hidden rounded-none border border-slate-900/12 bg-white/92 p-6 text-left shadow-[0_12px_32px_-22px_rgba(10,12,16,0.18)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/55 ${
+              className={`group relative flex flex-col justify-between overflow-hidden rounded-none border border-slate-900/12 bg-white/96 p-6 text-left shadow-[0_12px_32px_-22px_rgba(10,12,16,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/55 md:bg-white/92 md:backdrop-blur-md ${
                 idx === AI_SERVICE_PAGES.length - 1 ? 'sm:col-span-2 lg:col-span-2' : ''
               }`}
             >

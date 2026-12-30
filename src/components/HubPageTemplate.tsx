@@ -7,7 +7,7 @@ import { BriefModal } from '@/components/BriefModal';
 import { MagneticCursor } from '@/components/MagneticCursor';
 import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
-import { CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
+import { assetPath, CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 export interface HubCardItem {
   title: string;
@@ -106,7 +106,7 @@ export function HubPageTemplate({
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={heroImage}
+              src={assetPath(heroImage)}
               alt=""
               loading="eager"
               decoding="sync"
@@ -211,7 +211,7 @@ export function HubPageTemplate({
                         <div className="relative h-44 w-full overflow-hidden bg-slate-900">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={item.image}
+                            src={assetPath(item.image)}
                             alt={item.title}
                             loading="lazy"
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

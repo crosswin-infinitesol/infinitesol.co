@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { scrollTelemetry } from '@/store/useSceneStore';
 import { WORLD_BEATS } from '@/data/worlds';
+import { assetPath } from '@/lib/utils';
 
 const OrbitDustOverlay = dynamic(() => import('./three/OrbitDustOverlay'), {
   ssr: false,
@@ -40,10 +41,12 @@ export function OrbitScrollWorldHost() {
   const [mounted, setMounted] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [entryBloomDone, setEntryBloomDone] = useState(false);
 
   useEffect(() => {
     setMounted(true);
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
     setReducedMotion(mq.matches);
     const onMq = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener('change', onMq);
@@ -59,10 +62,13 @@ export function OrbitScrollWorldHost() {
     window.addEventListener('resize', onResize);
 
     const onPointerMove = (e: PointerEvent) => {
+      if (isTouch) return;
       scrollTelemetry.targetMouseX = (e.clientX / window.innerWidth) * 2 - 1;
       scrollTelemetry.targetMouseY = -((e.clientY / window.innerHeight) * 2 - 1);
     };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    if (!isTouch) {
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+    }
 
     let raf = 0;
     let smoothP = 0;
@@ -71,16 +77,19 @@ export function OrbitScrollWorldHost() {
     let initialized = false;
 
     const tick = () => {
-      // Snap on first frame so browser Back restoration never sweeps plates 01 -> N.
-      // Match HUD lerp factor (0.14) afterwards so plate transitions & copy stay tightly locked.
-      if (!initialized || mq.matches) {
+      const direct = mq.matches || isTouch;
+      // Snap immediately on first frame and on touch devices so plates stay 1:1 with the thumb.
+      // Match HUD lerp factor (0.14) on desktop mouse wheel for silky inertia.
+      if (!initialized || direct) {
         smoothP = scrollTelemetry.targetFlightProgress;
         initialized = true;
       } else {
         smoothP += (scrollTelemetry.targetFlightProgress - smoothP) * 0.14;
       }
-      smoothMX += (scrollTelemetry.targetMouseX - smoothMX) * 0.055;
-      smoothMY += (scrollTelemetry.targetMouseY - smoothMY) * 0.055;
+      if (!isTouch) {
+        smoothMX += (scrollTelemetry.targetMouseX - smoothMX) * 0.055;
+        smoothMY += (scrollTelemetry.targetMouseY - smoothMY) * 0.055;
+      }
       scrollTelemetry.flightProgress = smoothP;
       scrollTelemetry.mouseX = smoothMX;
       scrollTelemetry.mouseY = smoothMY;
@@ -108,8 +117,12 @@ export function OrbitScrollWorldHost() {
 
         if (op <= 0.002) return;
 
-        if (mq.matches) {
+        if (mq.matches || isTouch) {
           img.style.transform = 'scale(1.02)';
+          if (i === 0) {
+            if (bloomRef.current) bloomRef.current.style.transform = 'scale(1.02)';
+            if (entryBloomRef.current) entryBloomRef.current.style.transform = 'scale(1.02)';
+          }
           return;
         }
 
@@ -163,7 +176,7 @@ export function OrbitScrollWorldHost() {
             ref={(el) => {
               imgRefs.current[i] = el;
             }}
-            src={plate.src}
+            src={assetPath(plate.src)}
             alt=""
             decoding="sync"
             loading="eager"
@@ -180,7 +193,7 @@ export function OrbitScrollWorldHost() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 ref={bloomRef}
-                src={plate.src}
+                src={assetPath(plate.src)}
                 alt=""
                 decoding="sync"
                 loading="eager"
@@ -188,26 +201,33 @@ export function OrbitScrollWorldHost() {
                 style={{
                   transformOrigin: plate.origin,
                   transform: 'scale(1.04)',
-                  filter: 'contrast(2.1) brightness(0.96) blur(10px)',
+                  filter: isMobile
+                    ? 'contrast(1.9) brightness(0.95) blur(5px)'
+                    : 'contrast(2.1) brightness(0.96) blur(10px)',
                   mixBlendMode: 'screen',
                 }}
               />
-              {/* Initial natural highlight surge right as the preloader lifts */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                ref={entryBloomRef}
-                src={plate.src}
-                alt=""
-                decoding="sync"
-                loading="eager"
-                className="hero-entry-bloom pointer-events-none absolute inset-0 h-full w-full select-none object-cover will-change-[transform,opacity]"
-                style={{
-                  transformOrigin: plate.origin,
-                  transform: 'scale(1.04)',
-                  filter: 'contrast(2.4) brightness(1.12) blur(14px)',
-                  mixBlendMode: 'screen',
-                }}
-              />
+              {/* Initial natural highlight surge right as the preloader lifts — unmounts once finished */}
+              {!entryBloomDone && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  ref={entryBloomRef}
+                  src={assetPath(plate.src)}
+                  alt=""
+                  decoding="sync"
+                  loading="eager"
+                  onAnimationEnd={() => setEntryBloomDone(true)}
+                  className="hero-entry-bloom pointer-events-none absolute inset-0 h-full w-full select-none object-cover will-change-[transform,opacity]"
+                  style={{
+                    transformOrigin: plate.origin,
+                    transform: 'scale(1.04)',
+                    filter: isMobile
+                      ? 'contrast(2.1) brightness(1.08) blur(6px)'
+                      : 'contrast(2.4) brightness(1.12) blur(14px)',
+                    mixBlendMode: 'screen',
+                  }}
+                />
+              )}
             </>
           )}
         </div>

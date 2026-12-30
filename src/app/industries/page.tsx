@@ -10,7 +10,7 @@ import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
 import { IndustriesScrollGallery } from '@/components/IndustriesScrollGallery';
 import { getAllIndustries } from '@/lib/pages';
-import { CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
+import { assetPath, CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 const INDUSTRIES_URL = `${SITE_URL}/industries`;
 const INDUSTRIES_LIST = getAllIndustries();
@@ -101,7 +101,7 @@ export default function IndustriesPage() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/page-industries.jpg"
+              src={assetPath('/images/page-industries.jpg')}
               alt=""
               loading="eager"
               decoding="sync"

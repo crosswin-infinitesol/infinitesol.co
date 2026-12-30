@@ -8,7 +8,7 @@ import { ArrowUpRight, Mail, MessageSquare, Plus } from 'lucide-react';
 import { HOME_FAQS, INTEGRATIONS, OFFICES, TECH_CATEGORIES } from '@/data/homepage';
 import { useSceneStore } from '@/store/useSceneStore';
 import { MagneticButton } from '@/components/MagneticButton';
-import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, WHATSAPP_URL } from '@/lib/utils';
+import { assetPath, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, WHATSAPP_URL } from '@/lib/utils';
 
 const LOWER_ORBIT_NODES = [
   { left: '10%', top: '26%', size: 4, delay: '0.5s', cyan: true },
@@ -142,7 +142,7 @@ export function StackCTASection() {
           <div
             role="tablist"
             aria-label="Technology categories"
-            className="inline-flex w-fit flex-wrap gap-1 rounded-none border border-slate-900/12 bg-white/88 p-1.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.2)] backdrop-blur-md"
+            className="inline-flex w-fit flex-wrap gap-1 rounded-none border border-slate-900/12 bg-white/95 p-1.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.2)] md:bg-white/88 md:backdrop-blur-md"
           >
             {TECH_CATEGORIES.map((cat) => {
               const active = cat.id === activeTab;
@@ -191,11 +191,11 @@ export function StackCTASection() {
                   href={SKILL_ROUTES[skill.name] ?? '/hire-developers'}
                   onPointerEnter={() => setCursorLabel('VIEW')}
                   onPointerLeave={() => setCursorLabel('')}
-                  className="group flex h-full cursor-pointer items-start gap-4 rounded-none border border-slate-900/10 bg-white/90 p-5 text-left shadow-[0_12px_32px_-22px_rgba(10,12,16,0.18)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50"
+                  className="group flex h-full cursor-pointer items-start gap-4 rounded-none border border-slate-900/10 bg-white/96 p-5 text-left shadow-[0_12px_32px_-22px_rgba(10,12,16,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50 md:bg-white/90 md:backdrop-blur-md"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-slate-100 p-2 transition-transform duration-300 group-hover:scale-105">
                     <Image
-                      src={skill.logo}
+                      src={assetPath(skill.logo)}
                       alt={skill.name}
                       width={28}
                       height={28}
@@ -253,11 +253,11 @@ export function StackCTASection() {
             {[...rowA, ...rowA, ...rowA, ...rowA].map((item, idx) => (
               <div
                 key={`a-${idx}`}
-                className="flex items-center gap-3.5 rounded-none border border-slate-900/10 bg-white/92 px-5 py-3.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.22)] backdrop-blur-md transition-colors hover:border-[#0097d9]/50"
+                className="flex items-center gap-3.5 rounded-none border border-slate-900/10 bg-white/96 px-5 py-3.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.22)] transition-colors hover:border-[#0097d9]/50 md:bg-white/92 md:backdrop-blur-md"
               >
                 <span className="flex h-9 w-9 items-center justify-center bg-slate-100 p-1.5">
                   <Image
-                    src={item.logo}
+                    src={assetPath(item.logo)}
                     alt={item.name}
                     width={26}
                     height={26}
@@ -275,11 +275,11 @@ export function StackCTASection() {
             {[...rowB, ...rowB, ...rowB, ...rowB].map((item, idx) => (
               <div
                 key={`b-${idx}`}
-                className="flex items-center gap-3.5 rounded-none border border-slate-900/10 bg-white/92 px-5 py-3.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.22)] backdrop-blur-md transition-colors hover:border-[#0097d9]/50"
+                className="flex items-center gap-3.5 rounded-none border border-slate-900/10 bg-white/96 px-5 py-3.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.22)] transition-colors hover:border-[#0097d9]/50 md:bg-white/92 md:backdrop-blur-md"
               >
                 <span className="flex h-9 w-9 items-center justify-center bg-slate-100 p-1.5">
                   <Image
-                    src={item.logo}
+                    src={assetPath(item.logo)}
                     alt={item.name}
                     width={26}
                     height={26}
@@ -335,7 +335,7 @@ export function StackCTASection() {
 
         {/* Closing CTA — sharp light architectural orbital station block right above the dark Footer */}
         <div className="mt-20 sm:mt-24">
-          <div className="relative w-full overflow-hidden border border-slate-900/14 bg-white/90 shadow-[0_26px_64px_-34px_rgba(10,12,16,0.22)] backdrop-blur-md">
+          <div className="relative w-full overflow-hidden border border-slate-900/14 bg-white/96 shadow-[0_26px_64px_-34px_rgba(10,12,16,0.22)] md:bg-white/90 md:backdrop-blur-md">
             {/* Subtle top hairline highlight */}
             <div
               aria-hidden="true"
