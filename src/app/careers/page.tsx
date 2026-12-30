@@ -8,7 +8,7 @@ import { BriefModal } from '@/components/BriefModal';
 import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
 import { OPEN_ROLES, OFFICES } from '@/data/homepage';
-import { CONTACT_EMAIL, SITE_URL } from '@/lib/utils';
+import { CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 const CAREERS_URL = `${SITE_URL}/careers`;
 
@@ -117,10 +117,12 @@ const careersSchema: Graph = {
 export default function CareersPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(careersSchema) }}
-      />
+      {IS_SEO_ENABLED && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(careersSchema) }}
+        />
+      )}
 
       <Navbar />
       <BriefModal />

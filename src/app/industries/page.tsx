@@ -10,7 +10,7 @@ import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
 import { IndustriesScrollGallery } from '@/components/IndustriesScrollGallery';
 import { getAllIndustries } from '@/lib/pages';
-import { CONTACT_EMAIL, SITE_URL } from '@/lib/utils';
+import { CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 const INDUSTRIES_URL = `${SITE_URL}/industries`;
 const INDUSTRIES_LIST = getAllIndustries();
@@ -84,10 +84,12 @@ const industriesSchema: Graph = {
 export default function IndustriesPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(industriesSchema) }}
-      />
+      {IS_SEO_ENABLED && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(industriesSchema) }}
+        />
+      )}
 
       <Navbar />
       <MagneticCursor />

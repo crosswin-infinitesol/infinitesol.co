@@ -6,6 +6,12 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export const SITE_URL = 'https://infinitesol.co';
+/**
+ * Single switch for SEO, GEO, and AEO indexing signals.
+ * Stays disabled (`false`) until production explicitly sets
+ * `NEXT_PUBLIC_ALLOW_INDEXING=true`.
+ */
+export const IS_SEO_ENABLED = process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true';
 export const CONTACT_EMAIL = 'info@infinitesol.co';
 export const CONTACT_PHONE = '+91 880 718 6799';
 export const CONTACT_PHONE_HREF = 'tel:+918807186799';

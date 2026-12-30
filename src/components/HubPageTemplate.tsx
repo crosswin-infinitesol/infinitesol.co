@@ -7,7 +7,7 @@ import { BriefModal } from '@/components/BriefModal';
 import { MagneticCursor } from '@/components/MagneticCursor';
 import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
-import { CONTACT_EMAIL, SITE_URL } from '@/lib/utils';
+import { CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 export interface HubCardItem {
   title: string;
@@ -89,10 +89,12 @@ export function HubPageTemplate({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      {IS_SEO_ENABLED && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      )}
 
       <Navbar />
       <MagneticCursor />

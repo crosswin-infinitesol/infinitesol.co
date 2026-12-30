@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { WORLD_BEATS } from '@/data/worlds';
 import { scrollTelemetry, useSceneStore } from '@/store/useSceneStore';
-import { scrollToWorld } from './SmoothScrollProvider';
+import { scrollToSection, scrollToWorld } from './SmoothScrollProvider';
 import { CipherText } from './CipherText';
 
 function clamp(x: number, a = 0, b = 1) {
@@ -45,6 +45,8 @@ export function LusionStageHUD() {
     let raf = 0;
     let lastActive = 0;
     let smoothScaled = 0;
+    let initialized = false;
+    let hiddenInDock = false;
     const start = performance.now();
 
     const update = (now: number) => {
@@ -62,11 +64,44 @@ export function LusionStageHUD() {
 
         const n = WORLD_BEATS.length;
         const targetScaled = raw * (n - 1);
-        smoothScaled += (targetScaled - smoothScaled) * (reduce ? 1 : 0.14);
+
+        if (!initialized || reduce) {
+          smoothScaled = targetScaled;
+          const initialActive = clamp(Math.round(smoothScaled), 0, n - 1);
+          lastActive = initialActive;
+          setActiveWorld(initialActive);
+          setActiveChapter(initialActive);
+          initialized = true;
+        } else {
+          smoothScaled += (targetScaled - smoothScaled) * 0.14;
+        }
 
         if (pctRef.current) {
           pctRef.current.textContent = `${String(Math.round(raw * 100)).padStart(2, '0')}%`;
         }
+
+        if (railRef.current) {
+          const vis = clamp((rect.bottom - window.innerHeight * 0.4) / 260, 0, 1);
+          railRef.current.style.opacity = String(vis);
+          railRef.current.style.pointerEvents = vis > 0.2 ? 'auto' : 'none';
+        }
+
+        // Skip chapter DOM math when completely scrolled deep past the flight stage
+        const farBelow = rect.bottom < -window.innerHeight * 0.25;
+        if (farBelow) {
+          if (!hiddenInDock) {
+            beatRefs.current.forEach((el) => {
+              if (!el) return;
+              el.style.opacity = '0';
+              el.style.visibility = 'hidden';
+              el.style.pointerEvents = 'none';
+            });
+            hiddenInDock = true;
+          }
+          raf = requestAnimationFrame(update);
+          return;
+        }
+        hiddenInDock = false;
 
         // Precision horizon crosshairs drift & rotate (+ -> × -> +) through seams
         if (crossRef.current && !reduce) {
@@ -81,12 +116,6 @@ export function LusionStageHUD() {
             const dir = idx % 2 === 0 ? 1 : -1;
             span.style.transform = `rotate(${(rot * dir).toFixed(1)}deg)`;
           });
-        }
-
-        if (railRef.current) {
-          const vis = clamp((rect.bottom - window.innerHeight * 0.4) / 260, 0, 1);
-          railRef.current.style.opacity = String(vis);
-          railRef.current.style.pointerEvents = vis > 0.2 ? 'auto' : 'none';
         }
 
         // Hysteresis prevents chapter seam jitter from bouncing activeWorld & CipherText
@@ -205,9 +234,9 @@ export function LusionStageHUD() {
         id="flight-stage"
         aria-label="InfiniteSol software engineering capabilities"
         className="relative z-10 w-full"
-        style={{ height: `${WORLD_BEATS.length * 125}vh` }}
+        style={{ height: `${WORLD_BEATS.length * 125}svh` }}
       >
-        <div className="sticky top-0 h-[100dvh] w-full overflow-hidden">
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
           {/* Rotating Precision Horizon Crosshairs (+ -> × -> +) */}
           <div
             ref={crossRef}
@@ -344,11 +373,7 @@ export function LusionStageHUD() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => {
-                            document
-                              .getElementById('ai-engineering')
-                              ?.scrollIntoView({ behavior: 'smooth' });
-                          }}
+                          onClick={() => scrollToSection('ai-engineering')}
                           className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-[#0a0c10]/82 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white transition hover:border-white"
                         >
                           Ecosystem &amp; Stack ↓

@@ -46,6 +46,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
           scrollTelemetry.flightProgress = ratio;
           scrollTelemetry.targetFlightProgress = ratio;
         }
+        ScrollTrigger.refresh();
       } else {
         scrollTelemetry.flightProgress = 0;
         scrollTelemetry.targetFlightProgress = 0;
@@ -59,6 +60,12 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       ScrollTrigger.update();
       scrollTelemetry.targetProgress = e.progress;
       scrollTelemetry.velocity = e.velocity;
+      const stage = document.getElementById('flight-stage');
+      if (stage) {
+        const rect = stage.getBoundingClientRect();
+        const maxScroll = Math.max(1, stage.offsetHeight - window.innerHeight);
+        scrollTelemetry.targetFlightProgress = Math.min(1, Math.max(0, -rect.top / maxScroll));
+      }
     });
 
     const onTick = (time: number) => {
@@ -99,7 +106,8 @@ export function scrollToWorld(index: number) {
   if (lenis) {
     lenis.scrollTo(targetY, { duration: 1.4 });
   } else {
-    window.scrollTo({ top: targetY, behavior: 'smooth' });
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: targetY, behavior: reduce ? 'auto' : 'smooth' });
   }
 }
 
@@ -117,6 +125,7 @@ export function scrollToSection(id: string) {
   if (lenis) {
     lenis.scrollTo(target, { offset: 0, duration: 1.3 });
   } else {
-    target.scrollIntoView({ behavior: 'smooth' });
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   }
 }

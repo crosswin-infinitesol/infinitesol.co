@@ -68,10 +68,17 @@ export function OrbitScrollWorldHost() {
     let smoothP = 0;
     let smoothMX = 0;
     let smoothMY = 0;
+    let initialized = false;
 
     const tick = () => {
-      // Match HUD lerp factor (0.14) so plate transitions & chapter copy stay tightly locked
-      smoothP += (scrollTelemetry.targetFlightProgress - smoothP) * (mq.matches ? 1 : 0.14);
+      // Snap on first frame so browser Back restoration never sweeps plates 01 -> N.
+      // Match HUD lerp factor (0.14) afterwards so plate transitions & copy stay tightly locked.
+      if (!initialized || mq.matches) {
+        smoothP = scrollTelemetry.targetFlightProgress;
+        initialized = true;
+      } else {
+        smoothP += (scrollTelemetry.targetFlightProgress - smoothP) * 0.14;
+      }
       smoothMX += (scrollTelemetry.targetMouseX - smoothMX) * 0.055;
       smoothMY += (scrollTelemetry.targetMouseY - smoothMY) * 0.055;
       scrollTelemetry.flightProgress = smoothP;

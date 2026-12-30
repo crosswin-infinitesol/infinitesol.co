@@ -3,7 +3,11 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import type Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { scrollTelemetry } from '@/store/useSceneStore';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const STORAGE_PREFIX = 'infinitesol:scroll:';
 
@@ -31,7 +35,7 @@ function readScroll(path: string): number | null {
   }
 }
 
-function applyScroll(y: number) {
+function applyScroll(y: number, refreshTriggers = false) {
   const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
   if (lenis) {
     lenis.scrollTo(y, { immediate: true, force: true });
@@ -44,6 +48,9 @@ function applyScroll(y: number) {
     const ratio = Math.min(1, Math.max(0, (y - stage.offsetTop) / maxScroll));
     scrollTelemetry.flightProgress = ratio;
     scrollTelemetry.targetFlightProgress = ratio;
+  }
+  if (refreshTriggers) {
+    ScrollTrigger.refresh();
   }
 }
 
@@ -74,26 +81,59 @@ export function ScrollToTopOnLoad() {
     }
 
     let saveTimer: ReturnType<typeof setTimeout> | null = null;
-    const onScroll = () => {
-      if (saveTimer) return;
-      saveTimer = setTimeout(() => {
+    let pendingPath = '';
+    let pendingY = 0;
+
+    const flushPendingSave = () => {
+      if (saveTimer) {
+        clearTimeout(saveTimer);
         saveTimer = null;
-        saveScroll(window.location.pathname, window.scrollY);
-      }, 120);
+      }
+      if (pendingPath) {
+        saveScroll(pendingPath, pendingY);
+        pendingPath = '';
+      }
+    };
+
+    const onScroll = () => {
+      // Do not overwrite saved scroll during an active Back/Forward restore
+      if (window.__pendingPopRestore || typeof window.__restoreScrollY === 'number') {
+        return;
+      }
+      pendingPath = window.location.pathname;
+      pendingY = window.scrollY;
+      if (saveTimer) return;
+      saveTimer = setTimeout(flushPendingSave, 120);
     };
 
     const onPointerDownOrClick = (e: Event) => {
       const target = e.target as HTMLElement | null;
       if (target?.closest('a[href]')) {
+        if (saveTimer) {
+          clearTimeout(saveTimer);
+          saveTimer = null;
+          pendingPath = '';
+        }
         saveScroll(window.location.pathname, window.scrollY);
       }
     };
 
     const onPageHide = () => {
+      if (saveTimer) {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+        pendingPath = '';
+      }
       saveScroll(window.location.pathname, window.scrollY);
     };
 
     const onPopState = () => {
+      // Cancel any stale scroll save timer so it never clobbers the restored position
+      if (saveTimer) {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+        pendingPath = '';
+      }
       window.__pendingPopRestore = true;
       window.__skipPreloaderOnce = true;
     };
@@ -147,15 +187,22 @@ export function ScrollToTopOnLoad() {
       if (saved !== null && saved > 0) {
         window.__restoreScrollY = saved;
         window.__skipPreloaderOnce = true;
-        requestAnimationFrame(() => {
-          applyScroll(saved);
+        let t1: ReturnType<typeof setTimeout> | null = null;
+        let t2: ReturnType<typeof setTimeout> | null = null;
+        const raf = requestAnimationFrame(() => {
+          applyScroll(saved, true);
           // Re-apply once more after dynamic content/sticky containers settle
-          setTimeout(() => {
-            applyScroll(saved);
+          t1 = setTimeout(() => applyScroll(saved, true), 90);
+          t2 = setTimeout(() => {
+            applyScroll(saved, true);
             window.__restoreScrollY = null;
-          }, 90);
+          }, 260);
         });
-        return;
+        return () => {
+          cancelAnimationFrame(raf);
+          if (t1) clearTimeout(t1);
+          if (t2) clearTimeout(t2);
+        };
       }
     }
 

@@ -5,6 +5,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   FACEBOOK_URL,
+  IS_SEO_ENABLED,
   LINKEDIN_URL,
   SITE_URL,
   WHATSAPP_URL,
@@ -13,6 +14,16 @@ import {
 export const dynamic = 'force-static';
 
 export function GET() {
+  if (!IS_SEO_ENABLED) {
+    return new Response('Not available while indexing is disabled.', {
+      status: 404,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet',
+      },
+    });
+  }
+
   const coreServices = getCoreServices();
   const hireServices = getHireServices();
   const industries = getAllIndustries();

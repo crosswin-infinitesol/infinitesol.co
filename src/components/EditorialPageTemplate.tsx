@@ -15,7 +15,7 @@ import {
   type ExtractedPage,
   type PageBlock,
 } from '@/lib/pages';
-import { CONTACT_EMAIL, SITE_URL } from '@/lib/utils';
+import { CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 export interface BreadcrumbItem {
   name: string;
@@ -218,10 +218,12 @@ export function EditorialPageTemplate({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      {IS_SEO_ENABLED && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      )}
 
       <Navbar />
       <MagneticCursor />

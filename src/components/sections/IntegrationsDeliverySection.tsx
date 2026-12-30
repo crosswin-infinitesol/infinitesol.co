@@ -29,31 +29,45 @@ export function IntegrationsDeliverySection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.delivery-card', {
-        y: 30,
-        opacity: 0,
-        duration: 0.68,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: '.delivery-grid',
-          start: 'top 80%',
-          once: true,
-        },
-      });
+      const grid = sectionRef.current?.querySelector('.delivery-grid');
+      const gridAlreadyPassed =
+        grid instanceof HTMLElement &&
+        grid.getBoundingClientRect().top < window.innerHeight * 0.92;
 
-      gsap.from('.orbital-entry', {
-        scale: 0.94,
-        opacity: 0,
-        duration: 1.05,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-      });
+      if (!gridAlreadyPassed) {
+        gsap.from('.delivery-card', {
+          y: 30,
+          opacity: 0,
+          duration: 0.68,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '.delivery-grid',
+            start: 'top 85%',
+            once: true,
+          },
+        });
+      }
+
+      const sectionAlreadyPassed =
+        sectionRef.current &&
+        sectionRef.current.getBoundingClientRect().top < window.innerHeight * 0.92;
+
+      if (!sectionAlreadyPassed) {
+        gsap.from('.orbital-entry', {
+          scale: 0.94,
+          opacity: 0,
+          duration: 1.05,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 85%',
+            once: true,
+          },
+        });
+      }
     }, sectionRef);
 
     return () => ctx.revert();

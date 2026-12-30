@@ -5,6 +5,7 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   FACEBOOK_URL,
+  IS_SEO_ENABLED,
   LINKEDIN_URL,
   SITE_URL,
 } from '@/lib/utils';
@@ -164,6 +165,7 @@ const schema: Graph = {
 };
 
 export function JsonLd() {
+  if (!IS_SEO_ENABLED) return null;
   return (
     <script
       type="application/ld+json"

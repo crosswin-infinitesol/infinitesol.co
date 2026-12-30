@@ -1,7 +1,7 @@
 import type { Graph } from 'schema-dts';
 import { HomePageClient } from '@/components/HomePageClient';
 import { HOME_FAQS } from '@/data/homepage';
-import { SITE_URL } from '@/lib/utils';
+import { IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 const homeSchema: Graph = {
   '@context': 'https://schema.org',
@@ -38,10 +38,12 @@ const homeSchema: Graph = {
 export default function HomePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema) }}
-      />
+      {IS_SEO_ENABLED && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema) }}
+        />
+      )}
       <HomePageClient />
     </>
   );

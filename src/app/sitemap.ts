@@ -1,9 +1,13 @@
 import type { MetadataRoute } from 'next';
 import { getAllIndustries, getAllServiceSlugs } from '@/lib/pages';
 import { AI_SERVICE_PAGES } from '@/data/ai-pages';
-import { SITE_URL } from '@/lib/utils';
+import { IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (!IS_SEO_ENABLED) {
+    return [];
+  }
+
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [

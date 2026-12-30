@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { SITE_URL } from '@/lib/utils';
+import { IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 const AI_AND_SEARCH_BOTS = [
   'Googlebot',
@@ -18,15 +18,18 @@ const AI_AND_SEARCH_BOTS = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
-  const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING !== 'false';
-
-  if (!allowIndexing) {
+  if (!IS_SEO_ENABLED) {
     return {
-      rules: {
-        userAgent: '*',
-        disallow: '/',
-      },
-      sitemap: `${SITE_URL}/sitemap.xml`,
+      rules: [
+        {
+          userAgent: '*',
+          disallow: '/',
+        },
+        ...AI_AND_SEARCH_BOTS.map((userAgent) => ({
+          userAgent,
+          disallow: '/',
+        })),
+      ],
     };
   }
 

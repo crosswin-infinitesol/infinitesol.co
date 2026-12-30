@@ -65,6 +65,7 @@ This document captures all agreed design, content, animation, SEO, and engineeri
 - **Free (\$0) solutions only:** Do not require paid third-party CLI services (e.g. Monid, Higgsfield) unless explicitly requested.
 
 ## 10. SEO, GEO, AEO & Multi-Page Architecture
+- **Pre-production toggle (`NEXT_PUBLIC_ALLOW_INDEXING`):** SEO, GEO, and AEO indexing signals stay **disabled by default** (`IS_SEO_ENABLED = process.env.NEXT_PUBLIC_ALLOW_INDEXING === 'true'` in `src/lib/utils.ts`, `.env.local` set to `false`): `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex`, `robots.txt` disallows `*` and AI crawlers, `sitemap.xml` returns `[]`, `/llms.txt` & `/llms-full.txt` return `404`, and GEO meta tags / alternate links / JSON-LD scripts are suppressed. **When moving to production, set `NEXT_PUBLIC_ALLOW_INDEXING=true`** to re-enable everything cleanly in one switch.
 - **59 static routes:**
   - `/` (homepage)
   - `/industries` + `/industries/[slug]` (6 sectors)
