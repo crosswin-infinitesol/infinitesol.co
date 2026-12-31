@@ -1,6 +1,6 @@
 import type { Graph } from 'schema-dts';
 import { AI_SERVICE_PAGES } from '@/data/ai-pages';
-import { BRANCH_OFFICES, FOUNDERS } from '@/data/homepage';
+import { FOUNDERS, OFFICES } from '@/data/homepage';
 import { getCoreServices } from '@/lib/pages';
 import {
   CONTACT_EMAIL,
@@ -33,6 +33,7 @@ const schema: Graph = {
         '@type': 'Person',
         name: f.name,
         jobTitle: f.role,
+        ...(f.linkedinUrl ? { sameAs: [f.linkedinUrl] } : {}),
       })),
       sameAs: [LINKEDIN_URL, FACEBOOK_URL],
       areaServed: [
@@ -65,51 +66,15 @@ const schema: Graph = {
           areaServed: ['AE', 'IN', 'US', 'GB'],
         },
       ],
-      location: [
-        { '@id': `${SITE_URL}/#office-dubai` },
-        { '@id': `${SITE_URL}/#office-coimbatore` },
-        { '@id': `${SITE_URL}/#branch-coimbatore` },
-        { '@id': `${SITE_URL}/#branch-bangalore` },
-        { '@id': `${SITE_URL}/#branch-abu-dhabi` },
-      ],
-      address: [
-        {
-          '@type': 'PostalAddress',
-          streetAddress: '1202, 12th Floor, Al Shafar Tower 1, TECOM, Dubai Internet City',
-          addressLocality: 'Dubai',
-          addressCountry: 'AE',
-        },
-        {
-          '@type': 'PostalAddress',
-          streetAddress: 'New No: 30/1, SRP Nagar, 2nd Cross Road, Saibabacolony',
-          addressLocality: 'Coimbatore',
-          addressRegion: 'Tamil Nadu',
-          postalCode: '641011',
-          addressCountry: 'IN',
-        },
-        {
-          '@type': 'PostalAddress',
-          streetAddress: 'No. 5, Arumuga Goundanur',
-          addressLocality: 'Coimbatore',
-          addressRegion: 'Tamil Nadu',
-          postalCode: '641010',
-          addressCountry: 'IN',
-        },
-        {
-          '@type': 'PostalAddress',
-          streetAddress: '10th floor, Raheja Towers, MG Road',
-          addressLocality: 'Bangalore',
-          addressRegion: 'Karnataka',
-          postalCode: '560001',
-          addressCountry: 'IN',
-        },
-        {
-          '@type': 'PostalAddress',
-          streetAddress: 'Al Yasat Tower',
-          addressLocality: 'Abu Dhabi',
-          addressCountry: 'AE',
-        },
-      ],
+      location: OFFICES.map((o) => ({
+        '@id': `${SITE_URL}/#office-${o.city.toLowerCase().replace(/\s+/g, '-')}`,
+      })),
+      address: OFFICES.map((o) => ({
+        '@type': 'PostalAddress',
+        streetAddress: o.address,
+        addressLocality: o.city,
+        addressCountry: o.country === 'India' ? 'IN' : 'AE',
+      })),
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Software & AI Engineering Services',
@@ -135,70 +100,25 @@ const schema: Graph = {
         ],
       },
     },
-    {
+    ...OFFICES.map((office) => ({
       '@type': 'ProfessionalService',
-      '@id': `${SITE_URL}/#office-dubai`,
-      name: 'InfiniteSol Software House — Dubai',
+      '@id': `${SITE_URL}/#office-${office.city.toLowerCase().replace(/\s+/g, '-')}`,
+      name: `InfiniteSol Software House — ${office.city}`,
       url: `${SITE_URL}/contact`,
       image: `${SITE_URL}/assets/infinitesol_logo.png`,
       email: CONTACT_EMAIL,
-      telephone: CONTACT_PHONE,
+      telephone: office.phone,
       parentOrganization: { '@id': `${SITE_URL}/#organization` },
-      hasMap: 'https://maps.google.com/?q=Al+Shafar+Tower+1+TECOM+Dubai+Internet+City',
+      hasMap: office.mapUrl,
       areaServed: [
-        { '@type': 'City', name: 'Dubai' },
-        { '@type': 'Country', name: 'United Arab Emirates' },
+        { '@type': 'City', name: office.city },
+        { '@type': 'Country', name: office.country },
       ],
       address: {
         '@type': 'PostalAddress',
-        streetAddress: '1202, 12th Floor, Al Shafar Tower 1, TECOM, Dubai Internet City',
-        addressLocality: 'Dubai',
-        addressCountry: 'AE',
-      },
-    },
-    {
-      '@type': 'ProfessionalService',
-      '@id': `${SITE_URL}/#office-coimbatore`,
-      name: 'InfiniteSol Software House — Coimbatore',
-      url: `${SITE_URL}/contact`,
-      image: `${SITE_URL}/assets/infinitesol_logo.png`,
-      email: CONTACT_EMAIL,
-      telephone: CONTACT_PHONE,
-      parentOrganization: { '@id': `${SITE_URL}/#organization` },
-      hasMap: 'https://maps.google.com/?q=SRP+Nagar+Saibabacolony+Coimbatore+641011',
-      areaServed: [
-        { '@type': 'City', name: 'Coimbatore' },
-        { '@type': 'State', name: 'Tamil Nadu' },
-        { '@type': 'Country', name: 'India' },
-      ],
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'New No: 30/1, SRP Nagar, 2nd Cross Road, Saibabacolony',
-        addressLocality: 'Coimbatore',
-        addressRegion: 'Tamil Nadu',
-        postalCode: '641011',
-        addressCountry: 'IN',
-      },
-    },
-    ...BRANCH_OFFICES.map((branch) => ({
-      '@type': 'ProfessionalService',
-      '@id': `${SITE_URL}/#branch-${branch.city.toLowerCase().replace(/\s+/g, '-')}`,
-      name: `InfiniteSol Software House — ${branch.city} Branch`,
-      url: `${SITE_URL}/contact`,
-      image: `${SITE_URL}/assets/infinitesol_logo.png`,
-      email: CONTACT_EMAIL,
-      telephone: branch.phone,
-      parentOrganization: { '@id': `${SITE_URL}/#organization` },
-      hasMap: branch.mapUrl,
-      areaServed: [
-        { '@type': 'City', name: branch.city },
-        { '@type': 'Country', name: branch.country },
-      ],
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: branch.address,
-        addressLocality: branch.city,
-        addressCountry: branch.country === 'India' ? 'IN' : 'AE',
+        streetAddress: office.address,
+        addressLocality: office.city,
+        addressCountry: office.country === 'India' ? 'IN' : 'AE',
       },
     })),
     {
@@ -211,7 +131,7 @@ const schema: Graph = {
         '@id': `${SITE_URL}/#organization`,
       },
       description:
-        'Custom enterprise software, web applications, mobile platforms, and AI engineering from Dubai and Coimbatore.',
+        'Custom enterprise software, web applications, mobile platforms, and AI engineering from Coimbatore, Bangalore, and Abu Dhabi.',
     },
   ] as unknown as Graph['@graph'],
 };

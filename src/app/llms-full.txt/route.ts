@@ -1,5 +1,5 @@
 import { AI_AGENTS_WE_USE, AI_SERVICE_PAGES } from '@/data/ai-pages';
-import { BRANCH_OFFICES, DELIVERY_STAGES, FOUNDERS, HOME_FAQS, OFFICES, OPEN_ROLES } from '@/data/homepage';
+import { DELIVERY_STAGES, FOUNDERS, HOME_FAQS, OFFICES, OPEN_ROLES } from '@/data/homepage';
 import { extractFaqs, getAllIndustries, getCoreServices, getHireServices } from '@/lib/pages';
 import {
   CONTACT_EMAIL,
@@ -31,10 +31,10 @@ export function GET() {
   const lines: string[] = [
     '# InfiniteSol Software House — Full Factual Reference',
     '',
-    '> Founded in 2015, InfiniteSol designs and engineers custom software, ERP systems, web and mobile applications, UX/UI design, cloud infrastructure, DevOps, data science, and AI-driven engineering workflows. Based in Dubai Internet City, UAE and Saibabacolony, Coimbatore, Tamil Nadu, India.',
+    '> Founded in 2015, InfiniteSol designs and engineers custom software, ERP systems, web and mobile applications, UX/UI design, cloud infrastructure, DevOps, data science, and AI-driven engineering workflows. Offices in Coimbatore and Bangalore (India) and Abu Dhabi (UAE).',
     '',
     '## Leadership',
-    ...FOUNDERS.map((f) => `- ${f.name} — ${f.role}`),
+    ...FOUNDERS.map((f) => `- ${f.name} — ${f.role}${f.linkedinUrl ? ` (${f.linkedinUrl})` : ''}`),
     '',
     '## Contact & Offices',
     `- Canonical URL: ${SITE_URL}`,
@@ -43,8 +43,7 @@ export function GET() {
     `- WhatsApp: ${WHATSAPP_URL}`,
     `- LinkedIn: ${LINKEDIN_URL}`,
     `- Facebook: ${FACEBOOK_URL}`,
-    ...OFFICES.map((o) => `- ${o.tag} (${o.country}): ${o.address}`),
-    ...BRANCH_OFFICES.map((b) => `- ${b.tag} (${b.city}, ${b.country}): ${b.address} | ${b.phone}`),
+    ...OFFICES.map((o) => `- ${o.tag} (${o.country}): ${o.address} | ${o.phone}`),
     '',
     '## Frequently Asked Questions (Direct Answers)',
     ...HOME_FAQS.flatMap((faq) => [`### ${faq.q}`, faq.a, '']),

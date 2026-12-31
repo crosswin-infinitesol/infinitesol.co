@@ -688,10 +688,11 @@ export const TECH_CATEGORIES: TechCategory[] = [
   },
 ];
 
-export const FOUNDERS = [
+export const FOUNDERS: { name: string; role: string; linkedinUrl?: string }[] = [
   {
     name: 'Maharaja Vignesh',
     role: 'CEO and Co-Founder',
+    linkedinUrl: 'https://in.linkedin.com/in/maharaja-vignesh-ganesan-364444117',
   },
   {
     name: 'Saranraj',
@@ -701,44 +702,30 @@ export const FOUNDERS = [
 
 export const OFFICES = [
   {
-    tag: 'DUBAI — UAE HUB',
-    country: 'United Arab Emirates',
-    company: 'InfiniteSol Software House',
-    address: '1202, 12th Floor, Al Shafar Tower 1, TECOM, Dubai Internet City, Dubai, UAE',
-    mapUrl: 'https://maps.google.com/?q=Al+Shafar+Tower+1+TECOM+Dubai+Internet+City',
-  },
-  {
-    tag: 'INDIA — DELIVERY HUB',
-    country: 'India',
-    company: 'InfiniteSol Software House',
-    address: 'New No: 30/1, SRP Nagar, 2nd Cross Road, Saibabacolony, Coimbatore, Tamil Nadu 641011',
-    mapUrl: 'https://maps.google.com/?q=SRP+Nagar+Saibabacolony+Coimbatore+641011',
-  },
-];
-
-export const BRANCH_OFFICES = [
-  {
-    tag: 'INDIA — BRANCH OFFICE',
+    tag: 'INDIA — COIMBATORE',
     city: 'Coimbatore',
     country: 'India',
+    company: 'InfiniteSol Software House',
     address: 'No. 5, Arumuga Goundanur, Coimbatore – 641010, Tamil Nadu',
     phone: '+91 88071 86799',
     phoneHref: 'tel:+918807186799',
     mapUrl: 'https://maps.google.com/?q=Arumuga+Goundanur+Coimbatore+641010+Tamil+Nadu',
   },
   {
-    tag: 'INDIA — BRANCH OFFICE',
+    tag: 'INDIA — BANGALORE',
     city: 'Bangalore',
     country: 'India',
-    address: '10th floor, Raheja Towers, MG Road, Bangalore 560001, Karnataka',
-    phone: '+91 96060 17002',
+    company: 'InfiniteSol Software House',
+    address: '10th floor, Raheja Towers, MG Road, Bangalore 560001 Karnataka',
+    phone: '+91 9606017002',
     phoneHref: 'tel:+919606017002',
     mapUrl: 'https://maps.google.com/?q=Raheja+Towers+MG+Road+Bangalore+560001+Karnataka',
   },
   {
-    tag: 'UAE — BRANCH OFFICE',
+    tag: 'UAE — ABU DHABI',
     city: 'Abu Dhabi',
     country: 'United Arab Emirates',
+    company: 'InfiniteSol Software House',
     address: 'Al Yasat Tower, Abu Dhabi, UAE',
     phone: '+971 56 907 1180',
     phoneHref: 'tel:+971569071180',
@@ -776,7 +763,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'Where is InfiniteSol located?',
-    a: 'InfiniteSol operates hubs in Dubai Internet City (Al Shafar Tower 1, TECOM, Dubai, UAE) and Saibabacolony, Coimbatore (641011), with branch offices in Coimbatore (Arumuga Goundanur, 641010), Bangalore (Raheja Towers, MG Road, 560001), and Abu Dhabi (Al Yasat Tower, UAE).',
+    a: 'InfiniteSol operates from India — Coimbatore (No. 5, Arumuga Goundanur, Coimbatore – 641010, Tamil Nadu) and Bangalore (10th floor, Raheja Towers, MG Road, Bangalore 560001 Karnataka) — and UAE (Al Yasat Tower, Abu Dhabi, UAE).',
   },
   {
     q: 'What is InfiniteSol’s AI-driven development approach?',

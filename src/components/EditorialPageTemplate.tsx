@@ -186,10 +186,11 @@ export function EditorialPageTemplate({
       serviceType: serviceSchema.serviceType,
       provider: { '@id': `${SITE_URL}/#organization` },
       areaServed: [
-        { '@type': 'City', name: 'Dubai' },
-        { '@type': 'Country', name: 'United Arab Emirates' },
         { '@type': 'City', name: 'Coimbatore' },
+        { '@type': 'City', name: 'Bangalore' },
         { '@type': 'Country', name: 'India' },
+        { '@type': 'City', name: 'Abu Dhabi' },
+        { '@type': 'Country', name: 'United Arab Emirates' },
         { '@type': 'Place', name: 'Worldwide' },
       ],
       description: page.description,

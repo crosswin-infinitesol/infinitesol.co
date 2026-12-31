@@ -1,5 +1,5 @@
 import { AI_SERVICE_PAGES } from '@/data/ai-pages';
-import { BRANCH_OFFICES, FOUNDERS, OFFICES } from '@/data/homepage';
+import { FOUNDERS, OFFICES } from '@/data/homepage';
 import { getAllIndustries, getCoreServices, getHireServices } from '@/lib/pages';
 import {
   CONTACT_EMAIL,
@@ -31,10 +31,10 @@ export function GET() {
   const lines: string[] = [
     '# InfiniteSol Software House',
     '',
-    '> InfiniteSol (founded 2015) designs and engineers custom enterprise software, ERP systems, web and mobile applications, cloud infrastructure, and AI-driven automation. Operating from Dubai Internet City, UAE and Coimbatore, Tamil Nadu, India.',
+    '> InfiniteSol (founded 2015) designs and engineers custom enterprise software, ERP systems, web and mobile applications, cloud infrastructure, and AI-driven automation. Operating from Coimbatore and Bangalore (India) and Abu Dhabi (UAE).',
     '',
     '## Leadership',
-    ...FOUNDERS.map((f) => `- ${f.name} — ${f.role}`),
+    ...FOUNDERS.map((f) => `- ${f.name} — ${f.role}${f.linkedinUrl ? ` (${f.linkedinUrl})` : ''}`),
     '',
     '## Key Facts',
     `- Website: ${SITE_URL}`,
@@ -43,8 +43,7 @@ export function GET() {
     `- WhatsApp: ${WHATSAPP_URL}`,
     `- LinkedIn: ${LINKEDIN_URL}`,
     `- Facebook: ${FACEBOOK_URL}`,
-    ...OFFICES.map((o) => `- ${o.tag}: ${o.address}`),
-    ...BRANCH_OFFICES.map((b) => `- ${b.tag} (${b.city}): ${b.address} | ${b.phone}`),
+    ...OFFICES.map((o) => `- ${o.tag}: ${o.address} | ${o.phone}`),
     `- Full Context Document: ${SITE_URL}/llms-full.txt`,
     `- Sitemap: ${SITE_URL}/sitemap.xml`,
     '',
@@ -75,7 +74,7 @@ export function GET() {
     `- [Industries Hub](${SITE_URL}/industries): Overview of six industries served.`,
     `- [Hire Developers Hub](${SITE_URL}/hire-developers): Directory of 23 dedicated specialist developer profiles.`,
     `- [Careers](${SITE_URL}/careers): Open engineering roles and how to apply.`,
-    `- [Contact](${SITE_URL}/contact): Dubai and Coimbatore office details and project enquiries.`,
+    `- [Contact](${SITE_URL}/contact): Coimbatore, Bangalore, and Abu Dhabi office details and project enquiries.`,
     `- [Privacy Policy](${SITE_URL}/privacy-policy): Privacy practices and enquiry handling.`,
     `- [Terms & Conditions](${SITE_URL}/terms-conditions): Website terms of use.`,
     '',

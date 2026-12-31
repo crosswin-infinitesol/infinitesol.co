@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'InfiniteSol Software House',
     short_name: 'InfiniteSol',
     description:
-      'Custom enterprise software, web applications, mobile platforms, and AI engineering from Dubai Internet City and Coimbatore, India.',
+      'Custom enterprise software, web applications, mobile platforms, and AI engineering from Coimbatore, Bangalore, and Abu Dhabi.',
     start_url: BASE_PATH ? `${BASE_PATH}/` : '/',
     display: 'standalone',
     background_color: '#0a0c10',

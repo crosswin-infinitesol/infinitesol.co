@@ -2,7 +2,7 @@
   "services": {
     "software-development": {
       "title": "Custom Software Development Company | InfiniteSol",
-      "description": "Plan and build custom software around your users, workflows and requirements with InfiniteSol, a software development company in Dubai and Coimbatore.",
+      "description": "Plan and build custom software around your users, workflows and requirements with InfiniteSol across Coimbatore, Bangalore, and Abu Dhabi.",
       "sections": [
         {
           "eyebrow": "Software engineering",
@@ -159,7 +159,7 @@
     },
     "erp-solutions": {
       "title": "Custom ERP Solutions for Business Operations | InfiniteSol",
-      "description": "Plan a custom ERP solution around your business workflows, users and requirements with InfiniteSol, a digital engineering company based in Dubai and Coimbatore.",
+      "description": "Plan a custom ERP solution around your business workflows, users and requirements with InfiniteSol across Coimbatore, Bangalore, and Abu Dhabi.",
       "sections": [
         {
           "eyebrow": "ERP solutions",
@@ -822,7 +822,7 @@
     },
     "web-applications": {
       "title": "Web Application Development | InfiniteSol",
-      "description": "InfiniteSol plans and develops web applications around user tasks, business workflows and technical requirements in Dubai and Coimbatore.",
+      "description": "InfiniteSol plans and develops web applications around user tasks, business workflows and technical requirements across Coimbatore, Bangalore, and Abu Dhabi.",
       "sections": [
         {
           "eyebrow": "Web application development",
@@ -6569,7 +6569,7 @@
   },
   "pages": {
     "about": {
-      "title": "About InfiniteSol Software House | Dubai & Coimbatore",
+      "title": "About InfiniteSol Software House | India & UAE",
       "description": "Learn about InfiniteSol, a digital engineering and technology partner founded in 2015, supporting SMEs with software, AI, cloud, data and digital services.",
       "sections": [
         {
@@ -6609,12 +6609,12 @@
         },
         {
           "eyebrow": "Where we work",
-          "heading": "Two locations, one connected practice",
+          "heading": "Three locations, one connected practice",
           "headingTag": "h2",
           "blocks": [
             {
               "type": "p",
-              "text": "InfiniteSol has offices in Dubai, United Arab Emirates, and Coimbatore, Tamil Nadu, India. The locations support the company’s work across software and digital services."
+              "text": "InfiniteSol has offices in Coimbatore and Bangalore in India, and Abu Dhabi in the United Arab Emirates. The locations support the company’s work across software and digital services."
             },
             {
               "type": "p",
@@ -6623,8 +6623,9 @@
             {
               "type": "ul",
               "items": [
-                "Dubai Internet City, Dubai, UAE",
-                "Saibabacolony, Coimbatore, Tamil Nadu, India"
+                "No. 5, Arumuga Goundanur, Coimbatore – 641010, Tamil Nadu",
+                "10th floor, Raheja Towers, MG Road, Bangalore 560001 Karnataka",
+                "Al Yasat Tower, Abu Dhabi, UAE"
               ]
             }
           ]
@@ -6751,20 +6752,20 @@
         },
         {
           "eyebrow": "A partner across locations",
-          "heading": "Connect with a team based in Dubai and Coimbatore",
+          "heading": "Connect with our teams in India and UAE",
           "headingTag": "h2",
           "blocks": [
             {
               "type": "p",
-              "text": "InfiniteSol is headquartered in Dubai, United Arab Emirates, with an office in Coimbatore, Tamil Nadu, India. The company works with SMEs in India and international markets across software and digital services."
+              "text": "InfiniteSol operates in India (Coimbatore and Bangalore) and the United Arab Emirates (Abu Dhabi). The company works with SMEs in India and international markets across software and digital services."
             },
             {
               "type": "ul",
               "items": [
-                "Dubai, United Arab Emirates",
                 "Coimbatore, Tamil Nadu, India",
-                "Software and IT consulting capabilities",
-                "A starting point built around your brief"
+                "Bangalore, Karnataka, India",
+                "Abu Dhabi, United Arab Emirates",
+                "Software and IT consulting capabilities"
               ]
             }
           ]
@@ -6970,11 +6971,11 @@
       ]
     },
     "contact": {
-      "title": "Contact InfiniteSol | Dubai & Coimbatore Offices",
-      "description": "Contact InfiniteSol Software House about software development, analytics, immersive technology and IT services. Find our Dubai and Coimbatore office locations.",
+      "title": "Contact InfiniteSol | India & UAE Offices",
+      "description": "Contact InfiniteSol Software House about software development, analytics, immersive technology and IT services. Find our Coimbatore, Bangalore, and Abu Dhabi office locations.",
       "sections": [
         {
-          "eyebrow": "Contact InfiniteSol · Dubai & Coimbatore",
+          "eyebrow": "Contact InfiniteSol · India & UAE",
           "heading": "Bring your idealet’s talk it through.",
           "headingTag": "h1",
           "blocks": [
@@ -7051,7 +7052,7 @@
             },
             {
               "type": "p",
-              "text": "Email info@infinitesol.co or call +91 880 718 6799 to introduce your project. Our Dubai and Coimbatore office details are below."
+              "text": "Email info@infinitesol.co or call +91 88071 86799 to introduce your project. Our Coimbatore, Bangalore, and Abu Dhabi office details are below."
             },
             {
               "type": "p",
@@ -7086,36 +7087,34 @@
           ]
         },
         {
-          "eyebrow": "Dubai office",
+          "eyebrow": "UAE office",
           "heading": "United Arab Emirates",
           "headingTag": "h2",
           "blocks": [
             {
               "type": "p",
-              "text": "1202, 12th Floor, Al Shafar Tower 1TECOM, Dubai Internet CityDubai, United Arab Emirates"
+              "text": "Al Yasat Tower, Abu Dhabi, UAE"
             },
             {
               "type": "ul",
               "items": [
-                "Open Dubai office in maps"
+                "+971 56 907 1180"
               ]
             }
           ]
         },
         {
-          "eyebrow": "Coimbatore office",
-          "heading": "India",
+          "eyebrow": "India offices",
+          "heading": "Coimbatore & Bangalore",
           "headingTag": "h2",
           "blocks": [
             {
               "type": "p",
-              "text": "New No: 30/1, SRP Nagar, 2nd Cross RoadSaibabacolony, CoimbatoreTamil Nadu 641011, India"
+              "text": "No. 5, Arumuga Goundanur, Coimbatore – 641010, Tamil Nadu · +91 88071 86799"
             },
             {
-              "type": "ul",
-              "items": [
-                "Open Coimbatore office in maps"
-              ]
+              "type": "p",
+              "text": "10th floor, Raheja Towers, MG Road, Bangalore 560001 Karnataka · +91 9606017002"
             }
           ]
         }

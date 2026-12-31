@@ -74,7 +74,7 @@ export default function OpenGraphImage() {
             paddingTop: 24,
           }}
         >
-          <span>Dubai Internet City · Coimbatore, India</span>
+          <span>Coimbatore · Bangalore · Abu Dhabi</span>
           <span style={{ color: '#5cc8f5' }}>infinitesol.co</span>
         </div>
       </div>

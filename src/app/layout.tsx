@@ -36,8 +36,9 @@ export const metadata: Metadata = {
         'mobile app development',
         'ERP solutions',
         'hire dedicated developers',
-        'software company Dubai',
         'software company Coimbatore',
+        'software company Bangalore',
+        'software company Abu Dhabi',
       ]
     : undefined,
   robots: IS_SEO_ENABLED
@@ -67,8 +68,8 @@ export const metadata: Metadata = {
       },
   other: IS_SEO_ENABLED
     ? {
-        'geo.region': 'AE-DU; IN-TN',
-        'geo.placename': 'Dubai Internet City, UAE; Coimbatore, Tamil Nadu, India',
+        'geo.region': 'IN-TN; IN-KA; AE-AZ',
+        'geo.placename': 'Coimbatore, Tamil Nadu, India; Bangalore, Karnataka, India; Abu Dhabi, UAE',
         'DC.language': 'en',
       }
     : undefined,
@@ -96,7 +97,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'InfiniteSol | Custom Software, Web Apps & AI Engineering',
     description:
-      'Custom software, web applications, mobile platforms, and AI automations from Dubai & Coimbatore.',
+      'Custom software, web applications, mobile platforms, and AI automations from Coimbatore, Bangalore & Abu Dhabi.',
   },
 };
 

@@ -7,7 +7,7 @@ import { Footer } from '@/components/Footer';
 import { BriefModal } from '@/components/BriefModal';
 import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
-import { BRANCH_OFFICES, OPEN_ROLES, OFFICES } from '@/data/homepage';
+import { OPEN_ROLES, OFFICES } from '@/data/homepage';
 import { assetPath, CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 const CAREERS_URL = `${SITE_URL}/careers`;
@@ -314,7 +314,7 @@ export default function CareersPage() {
 
                   <div className="mt-8 flex items-center justify-between border-t border-slate-900/10 pt-5">
                     <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
-                      Dubai · Coimbatore
+                      India · UAE
                     </span>
                     <a
                       href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
@@ -369,38 +369,24 @@ export default function CareersPage() {
                   ))}
                 </ul>
 
-                <div className="grid gap-4 pt-4 sm:grid-cols-2">
+                <div className="grid gap-4 pt-4 sm:grid-cols-3">
                   {OFFICES.map((office) => (
                     <div
-                      key={office.tag}
+                      key={`${office.city}-${office.phone}`}
                       className="rounded-none border border-slate-900/10 bg-white/85 p-5"
                     >
                       <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
-                        <MapPin className="h-3.5 w-3.5" />
-                        <span>{office.tag}</span>
+                        <MapPin className="h-3.5 w-3.5 shrink-0" />
+                        <span>{office.city}</span>
                       </div>
                       <p className="mt-2 text-xs leading-relaxed text-slate-600">
                         {office.address}
                       </p>
-                    </div>
-                  ))}
-                  {BRANCH_OFFICES.map((branch) => (
-                    <div
-                      key={`${branch.city}-${branch.phone}`}
-                      className="rounded-none border border-slate-900/10 bg-white/85 p-5"
-                    >
-                      <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
-                        <MapPin className="h-3.5 w-3.5" />
-                        <span>{branch.city} Branch</span>
-                      </div>
-                      <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                        {branch.address}
-                      </p>
                       <a
-                        href={branch.phoneHref}
+                        href={office.phoneHref}
                         className="mt-2 inline-block font-mono text-[10.5px] font-medium text-[#0a0c10] hover:text-[#007eb5]"
                       >
-                        {branch.phone}
+                        {office.phone}
                       </a>
                     </div>
                   ))}

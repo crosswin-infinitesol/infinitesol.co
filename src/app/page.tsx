@@ -12,7 +12,7 @@ const homeSchema: Graph = {
       url: SITE_URL,
       name: 'InfiniteSol | Custom Software, Web Apps & AI Engineering',
       description:
-        'InfiniteSol designs and engineers custom enterprise software, mobile platforms, web applications, and AI automations from Dubai and Coimbatore.',
+        'InfiniteSol designs and engineers custom enterprise software, mobile platforms, web applications, and AI automations from Coimbatore, Bangalore, and Abu Dhabi.',
       inLanguage: 'en',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },

@@ -267,7 +267,7 @@ export function Navbar() {
 
                 <div className="space-y-2 border-t border-white/10 pt-6 text-sm text-slate-400">
                   <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
-                    Dubai · Coimbatore
+                    Coimbatore · Bangalore · Abu Dhabi
                   </p>
                   <p className="text-white">{CONTACT_EMAIL}</p>
                   <p>{CONTACT_PHONE}</p>

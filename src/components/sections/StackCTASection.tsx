@@ -5,10 +5,10 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Mail, MessageSquare, Plus } from 'lucide-react';
-import { BRANCH_OFFICES, HOME_FAQS, INTEGRATIONS, OFFICES, TECH_CATEGORIES } from '@/data/homepage';
+import { HOME_FAQS, INTEGRATIONS, OFFICES, TECH_CATEGORIES } from '@/data/homepage';
 import { useSceneStore } from '@/store/useSceneStore';
 import { MagneticButton } from '@/components/MagneticButton';
-import { assetPath, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, WHATSAPP_URL } from '@/lib/utils';
+import { assetPath, CONTACT_EMAIL, WHATSAPP_URL } from '@/lib/utils';
 
 const LOWER_ORBIT_NODES = [
   { left: '10%', top: '26%', size: 4, delay: '0.5s', cyan: true },
@@ -397,78 +397,40 @@ export function StackCTASection() {
               </div>
             </div>
 
-            {/* Bottom hairline-divided offices + direct line bar */}
-            <div className="relative z-10 grid divide-y divide-slate-900/10 border-t border-slate-900/10 md:grid-cols-[1fr_1fr_minmax(190px,auto)] md:divide-x md:divide-y-0">
+            {/* Bottom hairline-divided offices bar (India: Coimbatore & Bangalore · UAE: Abu Dhabi) */}
+            <div className="relative z-10 grid divide-y divide-slate-900/10 border-t border-slate-900/10 md:grid-cols-3 md:divide-x md:divide-y-0">
               {OFFICES.map((office) => (
-                <a
-                  key={office.tag}
-                  href={office.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col justify-between px-6 py-6 transition-colors hover:bg-slate-900/[0.025] sm:px-8"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
-                      {office.tag}
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0a0c10]" />
-                  </div>
-                  <p className="mt-2.5 font-display text-base font-semibold text-[#0a0c10]">
-                    {office.country}
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                    {office.address}
-                  </p>
-                </a>
-              ))}
-
-              <div className="flex flex-col justify-center px-6 py-6 sm:px-8">
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-                  Direct line
-                </span>
-                <a
-                  href={CONTACT_PHONE_HREF}
-                  className="mt-2 inline-flex whitespace-nowrap font-mono text-sm font-medium tracking-[0.04em] text-[#0a0c10] transition hover:text-[#007eb5]"
-                >
-                  {CONTACT_PHONE}
-                </a>
-                <span className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-slate-500">
-                  Dubai · Abu Dhabi · Coimbatore · Bangalore
-                </span>
-              </div>
-            </div>
-
-            {/* Branch offices strip (India & UAE) */}
-            <div className="relative z-10 grid divide-y divide-slate-900/10 border-t border-slate-900/10 bg-slate-900/[0.015] md:grid-cols-3 md:divide-x md:divide-y-0">
-              {BRANCH_OFFICES.map((branch) => (
                 <div
-                  key={`${branch.city}-${branch.phone}`}
-                  className="flex flex-col justify-between px-6 py-5 sm:px-8"
+                  key={`${office.city}-${office.phone}`}
+                  className="flex flex-col justify-between px-6 py-6 sm:px-8"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
-                        {branch.city} Branch
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
+                        {office.tag}
                       </span>
                       <a
-                        href={branch.mapUrl}
+                        href={office.mapUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Open ${branch.city} branch on maps`}
+                        aria-label={`Open ${office.city} office on maps`}
                         className="text-slate-400 transition hover:text-[#007eb5]"
                       >
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                       </a>
                     </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                      {branch.address}
+                    <p className="mt-2 font-display text-base font-semibold text-[#0a0c10]">
+                      {office.city}, {office.country === 'India' ? 'India' : 'UAE'}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                      {office.address}
                     </p>
                   </div>
                   <a
-                    href={branch.phoneHref}
-                    className="mt-2.5 inline-flex whitespace-nowrap font-mono text-[11px] font-medium text-[#0a0c10] transition hover:text-[#007eb5]"
+                    href={office.phoneHref}
+                    className="mt-3 inline-flex whitespace-nowrap font-mono text-[11px] font-medium tracking-[0.03em] text-[#0a0c10] transition hover:text-[#007eb5]"
                   >
-                    {branch.phone}
+                    {office.phone}
                   </a>
                 </div>
               ))}

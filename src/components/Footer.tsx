@@ -102,9 +102,16 @@ export function Footer() {
             <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
               © 2026 InfiniteSol Software House. All rights reserved.
             </p>
-            <div className="space-y-1 text-xs leading-relaxed text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
-              <p>UAE — Dubai Internet City · Al Yasat Tower, Abu Dhabi</p>
-              <p>India — Coimbatore (641010 &amp; 641011) · Raheja Towers, MG Road, Bangalore</p>
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.16em] drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+              <span>
+                <span className="font-semibold text-[#5cc8f5]">India</span>{' '}
+                <span className="text-slate-200">Coimbatore · Bangalore</span>
+              </span>
+              <span aria-hidden="true" className="text-white/30">/</span>
+              <span>
+                <span className="font-semibold text-[#5cc8f5]">UAE</span>{' '}
+                <span className="text-slate-200">Abu Dhabi</span>
+              </span>
             </div>
           </div>
 
