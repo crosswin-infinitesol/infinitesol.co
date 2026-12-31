@@ -319,13 +319,18 @@ export function StackCTASection() {
           </div>
 
           <div className="divide-y divide-slate-900/12 border-y border-slate-900/12 lg:col-span-7">
-            {HOME_FAQS.map((faq) => (
+            {HOME_FAQS.map((faq, idx) => (
               <details key={faq.q} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-medium text-[#0a0c10]">
-                  <span>{faq.q}</span>
+                  <span className="flex items-baseline gap-3">
+                    <span className="shrink-0 font-mono text-[10px] font-semibold tracking-[0.18em] text-[#007eb5]">
+                      Q.{String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span>{faq.q}</span>
+                  </span>
                   <Plus className="h-5 w-5 shrink-0 text-[#007eb5] transition-transform duration-300 group-open:rotate-45" />
                 </summary>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">
+                <p className="mt-3 max-w-2xl pl-9 text-sm leading-relaxed text-slate-600">
                   {faq.a}
                 </p>
               </details>
@@ -407,7 +412,7 @@ export function StackCTASection() {
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
-                        {office.tag}
+                        {office.code} · {office.city}
                       </span>
                       <a
                         href={office.mapUrl}

@@ -56,8 +56,10 @@ export default function AboutPage() {
               {FOUNDERS.map((founder, idx) => (
                 <article
                   key={founder.name}
-                  className="flex flex-col justify-between rounded-none border border-slate-900/12 bg-white/95 p-6 shadow-[0_12px_32px_-24px_rgba(10,12,16,0.18)] sm:p-7"
+                  className="relative flex flex-col justify-between rounded-none border border-slate-900/12 bg-white/95 p-6 shadow-[0_12px_32px_-24px_rgba(10,12,16,0.18)] sm:p-7"
                 >
+                  <span aria-hidden="true" className="pointer-events-none absolute left-2.5 top-2 font-mono text-[10px] font-light text-slate-300">+</span>
+                  <span aria-hidden="true" className="pointer-events-none absolute right-2.5 top-2 font-mono text-[10px] font-light text-slate-300">+</span>
                   <div>
                     <div className="flex items-center justify-between gap-4">
                       <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-[#007eb5]">
@@ -111,7 +113,7 @@ export default function AboutPage() {
                   <div>
                     <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
                       <MapPin className="h-3.5 w-3.5 shrink-0" />
-                      <span>{office.tag}</span>
+                      <span>{office.code} · {office.country === 'India' ? 'INDIA' : 'UAE'}</span>
                     </div>
                     <h3 className="mt-3 font-display text-xl font-semibold text-[#0a0c10]">
                       {office.city}

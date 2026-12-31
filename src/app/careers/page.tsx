@@ -377,7 +377,7 @@ export default function CareersPage() {
                     >
                       <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
                         <MapPin className="h-3.5 w-3.5 shrink-0" />
-                        <span>{office.city}</span>
+                        <span>{office.code} · {office.city}</span>
                       </div>
                       <p className="mt-2 text-xs leading-relaxed text-slate-600">
                         {office.address}

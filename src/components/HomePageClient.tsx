@@ -50,21 +50,41 @@ export function HomePageClient() {
           <IntegrationsDeliverySection />
           <StackCTASection />
 
-          {/* Bottom crisp curved eclipse transition back into dark lunar Footer */}
-          <div aria-hidden="true" className="pointer-events-none relative z-10 -mb-px h-16 w-full overflow-hidden sm:h-20">
+          {/* Bottom Earth-limb eclipse curve back into dark lunar Footer */}
+          <div aria-hidden="true" className="pointer-events-none relative z-10 -mb-px h-16 w-full overflow-hidden sm:h-24">
             <svg
-              viewBox="0 0 1440 72"
+              viewBox="0 0 1440 84"
               preserveAspectRatio="none"
               className="h-full w-full"
             >
-              <path d="M0,0 Q720,72 1440,0 L1440,72 L0,72 Z" fill="#050608" />
+              <defs>
+                <linearGradient id="earth-limb-rim" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#0097d9" stopOpacity="0" />
+                  <stop offset="28%" stopColor="#5cc8f5" stopOpacity="0.45" />
+                  <stop offset="50%" stopColor="#5cc8f5" stopOpacity="0.92" />
+                  <stop offset="72%" stopColor="#0097d9" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#0097d9" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M0,4 Q720,82 1440,4 L1440,84 L0,84 Z" fill="#050608" />
               <path
-                d="M0,0 Q720,72 1440,0"
+                d="M0,4 Q720,82 1440,4"
                 fill="none"
-                stroke="rgba(0,151,217,0.42)"
-                strokeWidth="1.25"
+                stroke="#0097d9"
+                strokeOpacity="0.18"
+                strokeWidth="5"
+              />
+              <path
+                d="M0,4 Q720,82 1440,4"
+                fill="none"
+                stroke="url(#earth-limb-rim)"
+                strokeWidth="1.5"
               />
             </svg>
+            <span
+              aria-hidden="true"
+              className="absolute bottom-[48.8%] left-1/2 h-1.5 w-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-[#5cc8f5] shadow-[0_0_10px_rgba(92,200,245,0.9)]"
+            />
           </div>
         </div>
       </main>

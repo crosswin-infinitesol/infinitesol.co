@@ -702,6 +702,7 @@ export const FOUNDERS: { name: string; role: string; linkedinUrl?: string }[] = 
 
 export const OFFICES = [
   {
+    code: 'IN-01',
     tag: 'INDIA — COIMBATORE',
     city: 'Coimbatore',
     country: 'India',
@@ -712,6 +713,7 @@ export const OFFICES = [
     mapUrl: 'https://maps.google.com/?q=Arumuga+Goundanur+Coimbatore+641010+Tamil+Nadu',
   },
   {
+    code: 'IN-02',
     tag: 'INDIA — BANGALORE',
     city: 'Bangalore',
     country: 'India',
@@ -722,6 +724,7 @@ export const OFFICES = [
     mapUrl: 'https://maps.google.com/?q=Raheja+Towers+MG+Road+Bangalore+560001+Karnataka',
   },
   {
+    code: 'AE-01',
     tag: 'UAE — ABU DHABI',
     city: 'Abu Dhabi',
     country: 'United Arab Emirates',

@@ -54,7 +54,9 @@ export function Footer() {
       {/* Compact, high-contrast footer content */}
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 py-14 sm:px-10 sm:py-16">
         {/* Top Partnership Band */}
-        <div className="flex flex-col justify-between gap-8 border-b border-white/15 pb-10 lg:flex-row lg:items-end lg:pb-12">
+        <div className="relative flex flex-col justify-between gap-8 border-b border-white/15 pb-10 pt-4 lg:flex-row lg:items-end lg:pb-12">
+          <span aria-hidden="true" className="pointer-events-none absolute -top-1 left-0 font-mono text-[11px] font-light text-white/35">+</span>
+          <span aria-hidden="true" className="pointer-events-none absolute -top-1 right-0 font-mono text-[11px] font-light text-white/35">+</span>
           <div className="max-w-2xl">
             <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.26em] text-[#5cc8f5]">
               Partnership

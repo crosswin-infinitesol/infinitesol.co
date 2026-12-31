@@ -60,7 +60,7 @@ export default function ContactPage() {
                   <div>
                     <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
                       <MapPin className="h-3.5 w-3.5 shrink-0" />
-                      <span>{office.tag}</span>
+                      <span>{office.code} · {office.country === 'India' ? 'INDIA' : 'UAE'}</span>
                     </div>
                     <h3 className="mt-3 font-display text-xl font-semibold text-[#0a0c10]">
                       {office.city}
