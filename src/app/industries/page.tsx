@@ -8,6 +8,7 @@ import { BriefModal } from '@/components/BriefModal';
 import { MagneticCursor } from '@/components/MagneticCursor';
 import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
+import { CornerSpaceAtmosphere } from '@/components/CornerSpaceAtmosphere';
 import { IndustriesScrollGallery } from '@/components/IndustriesScrollGallery';
 import { getAllIndustries } from '@/lib/pages';
 import { assetPath, CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
@@ -184,6 +185,7 @@ export default function IndustriesPage() {
           id="light-dock"
           className="relative z-10 overflow-x-clip bg-transparent text-[#0a0c10]"
         >
+          <CornerSpaceAtmosphere />
           {/* Fine architectural telemetry grid */}
           <div
             aria-hidden="true"

@@ -7,6 +7,7 @@ import { BriefModal } from '@/components/BriefModal';
 import { MagneticCursor } from '@/components/MagneticCursor';
 import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
+import { CornerSpaceAtmosphere } from '@/components/CornerSpaceAtmosphere';
 import { assetPath, CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 export interface HubCardItem {
@@ -173,6 +174,7 @@ export function HubPageTemplate({
           id="light-dock"
           className="relative z-10 overflow-hidden bg-transparent text-[#0a0c10]"
         >
+          <CornerSpaceAtmosphere />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-[0.38]"

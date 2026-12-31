@@ -291,6 +291,23 @@ html.lenis body {
   animation: heroHorizonBreath 7.5s ease-in-out infinite;
 }
 
+/* Minimal subpage corner atmospheric cloud drift (pure GPU transform) */
+@keyframes cornerCloudDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-14px, 10px, 0);
+  }
+}
+
+.corner-cloud-drift {
+  animation: cornerCloudDrift 22s ease-in-out infinite;
+}
+.corner-cloud-drift-slow {
+  animation: cornerCloudDrift 28s ease-in-out infinite reverse;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .film-grain,
   .text-prism,
@@ -303,7 +320,9 @@ html.lenis body {
   .orbit-ring-mid,
   .orbit-ring-fast,
   .sat-ping,
-  .orbit-drift {
+  .orbit-drift,
+  .corner-cloud-drift,
+  .corner-cloud-drift-slow {
     animation: none !important;
   }
 }

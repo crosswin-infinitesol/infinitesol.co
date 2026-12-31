@@ -7,6 +7,7 @@ import { Footer } from '@/components/Footer';
 import { BriefModal } from '@/components/BriefModal';
 import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
+import { CornerSpaceAtmosphere } from '@/components/CornerSpaceAtmosphere';
 import { OPEN_ROLES, OFFICES } from '@/data/homepage';
 import { assetPath, CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
@@ -216,6 +217,7 @@ export default function CareersPage() {
           id="light-dock"
           className="relative z-10 overflow-hidden bg-transparent text-[#0a0c10]"
         >
+          <CornerSpaceAtmosphere />
           {/* Fine architectural telemetry grid */}
           <div
             aria-hidden="true"

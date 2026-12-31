@@ -11,6 +11,7 @@ import { StackCTASection } from './sections/StackCTASection';
 import { Footer } from './Footer';
 import { BriefModal } from './BriefModal';
 import { SolarHorizonTransition } from './SolarHorizonTransition';
+import { CornerSpaceAtmosphere } from './CornerSpaceAtmosphere';
 
 export function HomePageClient() {
   return (
@@ -32,6 +33,7 @@ export function HomePageClient() {
           id="light-dock"
           className="relative z-20 overflow-hidden bg-transparent text-[#0a0c10]"
         >
+          <CornerSpaceAtmosphere />
           {/* Global subtle telemetry grid running cleanly through white sections */}
           <div
             aria-hidden="true"

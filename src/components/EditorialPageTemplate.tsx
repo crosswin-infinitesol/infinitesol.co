@@ -8,6 +8,7 @@ import { MagneticCursor } from '@/components/MagneticCursor';
 import { CipherText } from '@/components/CipherText';
 import { BrandText } from '@/components/BrandText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
+import { CornerSpaceAtmosphere } from '@/components/CornerSpaceAtmosphere';
 import {
   cleanCopy,
   extractFaqs,
@@ -325,6 +326,7 @@ export function EditorialPageTemplate({
           id="light-dock"
           className="relative z-10 overflow-hidden bg-transparent text-[#0a0c10]"
         >
+          <CornerSpaceAtmosphere />
           {/* Fine architectural telemetry grid */}
           <div
             aria-hidden="true"
