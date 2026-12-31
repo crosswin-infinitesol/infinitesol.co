@@ -5,7 +5,14 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { WORLD_BEATS } from '@/data/worlds';
 import { scrollTelemetry, useSceneStore } from '@/store/useSceneStore';
-import { scrollToSection, scrollToWorld } from './SmoothScrollProvider';
+import {
+  animateScrollToY,
+  cancelScrollAnimation,
+  easeInOutQuad,
+  linearEasing,
+  scrollToSection,
+  scrollToWorld,
+} from './SmoothScrollProvider';
 import { CipherText } from './CipherText';
 
 function clamp(x: number, a = 0, b = 1) {
@@ -39,6 +46,176 @@ export function LusionStageHUD() {
   const setBriefOpen = useSceneStore((s) => s.setBriefOpen);
   const setActiveChapter = useSceneStore((s) => s.setActiveChapter);
   const preloaderDone = useSceneStore((s) => s.preloaderDone);
+  const currentStepRef = useRef(0);
+  const lockStepRef = useRef(false);
+  const lockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Strict 1-step-per-gesture scroll locking across the 6 hero chapters (wheel, trackpad, touch, keyboard).
+  // No matter how fast the user scrolls or flicks, each gesture advances strictly ONE image at a time.
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+
+    const getMetrics = () => {
+      const stage = stageRef.current;
+      if (!stage) return null;
+      const top = stage.offsetTop;
+      const maxScroll = Math.max(1, stage.offsetHeight - window.innerHeight);
+      return { top, maxScroll, end: top + maxScroll };
+    };
+
+    const isModalOpen = () =>
+      Boolean(document.querySelector('[aria-modal="true"]')) ||
+      document.documentElement.style.overflow === 'hidden';
+
+    const lockFor = (ms: number) => {
+      lockStepRef.current = true;
+      if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
+      lockTimerRef.current = setTimeout(() => {
+        lockStepRef.current = false;
+        lockTimerRef.current = null;
+      }, ms);
+    };
+
+    const step = (dir: 1 | -1) => {
+      const m = getMetrics();
+      if (!m) return;
+      const n = WORLD_BEATS.length;
+      const curr = clamp(Math.round(((window.scrollY - m.top) / m.maxScroll) * (n - 1)), 0, n - 1);
+      const base = lockStepRef.current ? currentStepRef.current : curr;
+      const next = base + dir;
+
+      if (next < 0) {
+        currentStepRef.current = 0;
+        animateScrollToY(m.top, 0.4, easeInOutQuad);
+        lockFor(420);
+        return;
+      }
+
+      if (next >= n) {
+        // Release smoothly from 06 / 06 into #light-dock (normal scrolling resumes there)
+        currentStepRef.current = n - 1;
+        lockFor(800);
+        const dock = document.getElementById('ai-engineering');
+        if (dock) {
+          animateScrollToY(dock.getBoundingClientRect().top + window.scrollY, 0.78, easeInOutQuad);
+        } else {
+          animateScrollToY(m.end + window.innerHeight, 0.78, easeInOutQuad);
+        }
+        return;
+      }
+
+      currentStepRef.current = next;
+      // Linear scroll feeds a single smoothstep curve in OrbitScrollWorldHost:
+      // immediate frame-1 response, full ~410ms even dissolve, crisp unlock right on arrival.
+      lockFor(700);
+      const targetY = m.top + (next / (n - 1)) * m.maxScroll;
+      animateScrollToY(targetY, 0.68, linearEasing);
+    };
+
+    let lastWheelAt = 0;
+    const onWheel = (e: WheelEvent) => {
+      if (isModalOpen()) return;
+      const m = getMetrics();
+      if (!m) return;
+
+      const y = window.scrollY;
+      // Only lock strictly while inside the 6-chapter flight stage
+      const inStage = y <= m.end + 18;
+      if (!inStage) return;
+
+      // Ignore tiny sub-pixel trackpad noise
+      if (Math.abs(e.deltaY) < 6) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const now = performance.now();
+      const gap = now - lastWheelAt;
+      lastWheelAt = now;
+
+      // Absorb fast wheel spins & decaying trackpad inertia tails
+      if (lockStepRef.current) return;
+      if (gap < 90 && Math.abs(e.deltaY) < 28) return;
+
+      step(e.deltaY > 0 ? 1 : -1);
+    };
+
+    let touchStartY = 0;
+    let swipedThisGesture = false;
+    let touchActiveInStage = false;
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (isModalOpen()) {
+        touchActiveInStage = false;
+        return;
+      }
+      const m = getMetrics();
+      if (!m || e.touches.length !== 1) {
+        touchActiveInStage = false;
+        return;
+      }
+      touchStartY = e.touches[0].clientY;
+      swipedThisGesture = false;
+      touchActiveInStage = window.scrollY <= m.end + 18;
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (!touchActiveInStage || isModalOpen()) return;
+      const m = getMetrics();
+      if (!m || e.touches.length !== 1) return;
+      const dy = touchStartY - e.touches[0].clientY;
+      // Ignore tiny tap jitter so links/buttons remain effortlessly clickable
+      if (Math.abs(dy) < 6) return;
+
+      // Prevent native momentum flick so 1 thumb swipe = strictly 1 image
+      e.preventDefault();
+
+      if (swipedThisGesture || lockStepRef.current) return;
+      if (Math.abs(dy) >= 28) {
+        swipedThisGesture = true;
+        step(dy > 0 ? 1 : -1);
+      }
+    };
+
+    const onTouchEnd = () => {
+      touchActiveInStage = false;
+      swipedThisGesture = false;
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (isModalOpen()) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || tag === 'A') return;
+      const m = getMetrics();
+      if (!m || window.scrollY > m.end + 18) return;
+
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) {
+        e.preventDefault();
+        if (!lockStepRef.current) step(1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) {
+        e.preventDefault();
+        if (!lockStepRef.current) step(-1);
+      }
+    };
+
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      window.removeEventListener('wheel', onWheel, { capture: true });
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('keydown', onKeyDown);
+      if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
+      cancelScrollAnimation();
+      lockStepRef.current = false;
+    };
+  }, [setActiveChapter]);
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,7 +223,6 @@ export function LusionStageHUD() {
     const directScroll = reduce || isTouch;
     let raf = 0;
     let lastActive = 0;
-    let smoothScaled = 0;
     let initialized = false;
     let hiddenInDock = false;
     const start = performance.now();
@@ -65,19 +241,16 @@ export function LusionStageHUD() {
         if (directScroll) scrollTelemetry.flightProgress = raw;
 
         const n = WORLD_BEATS.length;
-        const targetScaled = raw * (n - 1);
+        // Track targetScaled 1:1 — animateScrollToY owns the easing curve with zero secondary lag.
+        const smoothScaled = raw * (n - 1);
 
-        if (!initialized || directScroll) {
-          smoothScaled = targetScaled;
-          if (!initialized) {
-            const initialActive = clamp(Math.round(smoothScaled), 0, n - 1);
-            lastActive = initialActive;
-            setActiveWorld(initialActive);
-            setActiveChapter(initialActive);
-            initialized = true;
-          }
-        } else {
-          smoothScaled += (targetScaled - smoothScaled) * 0.14;
+        if (!initialized) {
+          const initialActive = clamp(Math.round(smoothScaled), 0, n - 1);
+          lastActive = initialActive;
+          currentStepRef.current = initialActive;
+          setActiveWorld(initialActive);
+          setActiveChapter(initialActive);
+          initialized = true;
         }
 
         if (pctRef.current) {
@@ -122,11 +295,13 @@ export function LusionStageHUD() {
           });
         }
 
-        // Hysteresis prevents chapter seam jitter from bouncing activeWorld & CipherText
-        if (Math.abs(smoothScaled - lastActive) > 0.58) {
+        // Switch active chapter strictly as the crossfade crosses midpoint (0.5),
+        // keeping CipherText decode synced with the emerging plate and zero bounce.
+        if (Math.abs(smoothScaled - lastActive) > 0.5) {
           const nearest = clamp(Math.round(smoothScaled), 0, n - 1);
           if (nearest !== lastActive) {
             lastActive = nearest;
+            if (!lockStepRef.current) currentStepRef.current = nearest;
             setActiveWorld(nearest);
             setActiveChapter(nearest);
           }
@@ -156,8 +331,18 @@ export function LusionStageHUD() {
           const left = leftRefs.current[i];
           const right = rightRefs.current[i];
 
-          if (reduce || isTouch) {
+          if (reduce) {
             if (left) left.style.transform = 'none';
+            if (right) right.style.transform = 'none';
+            return;
+          }
+
+          if (isTouch) {
+            const mobileArcY = Math.round(d * -22);
+            const mobileSettle = 0.985 + op * 0.015;
+            if (left) {
+              left.style.transform = `translate3d(0, ${mobileArcY}px, 0) scale(${mobileSettle.toFixed(3)})`;
+            }
             if (right) right.style.transform = 'none';
             return;
           }
@@ -202,7 +387,10 @@ export function LusionStageHUD() {
             <button
               key={beat.id}
               type="button"
-              onClick={() => scrollToWorld(idx)}
+              onClick={() => {
+                currentStepRef.current = idx;
+                scrollToWorld(idx);
+              }}
               aria-label={`Jump to ${beat.label}`}
               className="group flex cursor-pointer items-center gap-2 py-0.5 focus-visible:outline-none"
             >
@@ -297,15 +485,38 @@ export function LusionStageHUD() {
                     className="max-w-2xl will-change-transform"
                   >
                     <div className="mb-3 flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.2em] text-slate-300/90 sm:text-[11px] sm:tracking-[0.22em]">
-                      <span>{beat.index} / 06</span>
-                      <span className="h-[1px] w-5 bg-white/35" />
-                      <CipherText
-                        text={beat.eyebrow.toUpperCase()}
-                        active={isActive}
-                        delayMs={isHero ? 260 : 0}
-                        durationMs={680}
-                        className="text-[#5cc8f5]"
-                      />
+                      <span className="shrink-0 whitespace-nowrap">{beat.index} / 06</span>
+                      <span className="h-[1px] w-5 shrink-0 bg-white/35" />
+                      {beat.mobileEyebrow ? (
+                        <>
+                          <span className="whitespace-nowrap sm:hidden" aria-hidden="true">
+                            <CipherText
+                              text={beat.mobileEyebrow.toUpperCase()}
+                              active={isActive}
+                              delayMs={isHero ? 260 : 0}
+                              durationMs={680}
+                              className="text-[#5cc8f5]"
+                            />
+                          </span>
+                          <span className="hidden sm:inline">
+                            <CipherText
+                              text={beat.eyebrow.toUpperCase()}
+                              active={isActive}
+                              delayMs={isHero ? 260 : 0}
+                              durationMs={680}
+                              className="text-[#5cc8f5]"
+                            />
+                          </span>
+                        </>
+                      ) : (
+                        <CipherText
+                          text={beat.eyebrow.toUpperCase()}
+                          active={isActive}
+                          delayMs={isHero ? 260 : 0}
+                          durationMs={680}
+                          className="text-[#5cc8f5]"
+                        />
+                      )}
                     </div>
 
                     {isHero ? (
@@ -400,11 +611,15 @@ export function LusionStageHUD() {
                   >
                     <button
                       type="button"
-                      onClick={() =>
-                        idx < WORLD_BEATS.length - 1
-                          ? scrollToWorld(idx + 1)
-                          : setBriefOpen(true)
-                      }
+                      onClick={() => {
+                        if (idx < WORLD_BEATS.length - 1) {
+                          const next = idx + 1;
+                          currentStepRef.current = next;
+                          scrollToWorld(next);
+                        } else {
+                          setBriefOpen(true);
+                        }
+                      }}
                       className="group cursor-pointer text-right focus-visible:outline-none"
                     >
                       <span className="block font-display text-[clamp(1.35rem,2.05vw,1.9rem)] font-medium uppercase leading-[1.08] tracking-[-0.015em] not-italic text-white/92 [text-shadow:0_4px_18px_rgba(0,0,0,0.88)] transition group-hover:text-[#5cc8f5]">

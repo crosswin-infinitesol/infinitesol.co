@@ -114,20 +114,86 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   return <>{children}</>;
 }
 
+export function linearEasing(t: number) {
+  return t;
+}
+
+export function easeInOutQuad(t: number) {
+  return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+}
+
+let activeScrollRaf = 0;
+
+export function cancelScrollAnimation() {
+  if (activeScrollRaf) {
+    cancelAnimationFrame(activeScrollRaf);
+    activeScrollRaf = 0;
+  }
+}
+
+export function animateScrollToY(
+  targetY: number,
+  durationSec = 0.68,
+  easing: (t: number) => number = linearEasing
+) {
+  cancelScrollAnimation();
+  const clampedTarget = Math.max(
+    0,
+    Math.min(targetY, Math.max(0, document.documentElement.scrollHeight - window.innerHeight))
+  );
+  const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
+  if (lenis) {
+    lenis.scrollTo(clampedTarget, {
+      duration: durationSec,
+      lock: true,
+      easing,
+    });
+    return;
+  }
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || durationSec <= 0) {
+    window.scrollTo({ top: clampedTarget, behavior: 'auto' });
+    return;
+  }
+
+  const startY = window.scrollY;
+  const dist = clampedTarget - startY;
+  if (Math.abs(dist) < 1) {
+    window.scrollTo({ top: clampedTarget, behavior: 'auto' });
+    return;
+  }
+
+  const durationMs = durationSec * 1000;
+  const startAt = performance.now();
+
+  const frame = (now: number) => {
+    const progress = Math.min(1, Math.max(0, (now - startAt) / durationMs));
+    const y = startY + dist * easing(progress);
+    window.scrollTo({ top: y, behavior: 'auto' });
+    if (progress < 1) {
+      activeScrollRaf = requestAnimationFrame(frame);
+    } else {
+      activeScrollRaf = 0;
+    }
+  };
+  activeScrollRaf = requestAnimationFrame(frame);
+}
+
 export function scrollToWorld(index: number) {
   const stage = document.getElementById('flight-stage');
   if (!stage) return;
   const maxScroll = Math.max(1, stage.offsetHeight - window.innerHeight);
   const ratio = index / Math.max(1, WORLD_BEATS.length - 1);
   const targetY = stage.offsetTop + ratio * maxScroll;
-
-  const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
-  if (lenis) {
-    lenis.scrollTo(targetY, { duration: 1.4 });
-  } else {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: targetY, behavior: reduce ? 'auto' : 'smooth' });
-  }
+  const distChapters = Math.abs(targetY - window.scrollY) / Math.max(1, maxScroll / (WORLD_BEATS.length - 1));
+  // Single-chapter jump uses linear scroll (OrbitScrollWorldHost smoothstep provides one clean S-curve);
+  // multi-chapter rail jumps use easeInOutQuad so long glides feel swift and settled.
+  animateScrollToY(
+    targetY,
+    distChapters <= 1.2 ? 0.68 : Math.min(1.1, 0.55 + distChapters * 0.12),
+    distChapters <= 1.2 ? linearEasing : easeInOutQuad
+  );
 }
 
 export function scrollToSection(id: string) {
@@ -140,11 +206,5 @@ export function scrollToSection(id: string) {
     scrollToWorld(0);
     return;
   }
-  const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
-  if (lenis) {
-    lenis.scrollTo(target, { offset: 0, duration: 1.3 });
-  } else {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  }
+  animateScrollToY(target.getBoundingClientRect().top + window.scrollY, 0.82, easeInOutQuad);
 }

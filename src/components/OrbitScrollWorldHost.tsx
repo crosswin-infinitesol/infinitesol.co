@@ -71,24 +71,20 @@ export function OrbitScrollWorldHost() {
     }
 
     let raf = 0;
-    let smoothP = 0;
     let smoothMX = 0;
     let smoothMY = 0;
-    let initialized = false;
+    let prevNow = performance.now();
 
-    const tick = () => {
-      const direct = mq.matches || isTouch;
-      // Snap immediately on first frame and on touch devices so plates stay 1:1 with the thumb.
-      // Match HUD lerp factor (0.14) on desktop mouse wheel for silky inertia.
-      if (!initialized || direct) {
-        smoothP = scrollTelemetry.targetFlightProgress;
-        initialized = true;
-      } else {
-        smoothP += (scrollTelemetry.targetFlightProgress - smoothP) * 0.14;
-      }
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - prevNow) * 0.001));
+      prevNow = now;
+      // Track scroll progress 1:1 — animateScrollToY already drives smooth frame-by-frame motion,
+      // avoiding double-easing lag so crossfades respond on frame 1 at 60Hz, 120Hz, 144Hz, and mobile.
+      const smoothP = scrollTelemetry.targetFlightProgress;
       if (!isTouch) {
-        smoothMX += (scrollTelemetry.targetMouseX - smoothMX) * 0.055;
-        smoothMY += (scrollTelemetry.targetMouseY - smoothMY) * 0.055;
+        const alphaM = 1 - Math.exp(-4.5 * dt);
+        smoothMX += (scrollTelemetry.targetMouseX - smoothMX) * alphaM;
+        smoothMY += (scrollTelemetry.targetMouseY - smoothMY) * alphaM;
       }
       scrollTelemetry.flightProgress = smoothP;
       scrollTelemetry.mouseX = smoothMX;
@@ -101,9 +97,9 @@ export function OrbitScrollWorldHost() {
         const img = imgRefs.current[i];
         if (!layer || !img) return;
 
-        // Monotonic stacking (zIndex = i + 1): upper plate fades 0->1 over opaque lower plate.
+        // Monotonic stacking (zIndex = i + 1): full 0 -> 1 smoothstep dissolve with zero dead zones.
         // Keep all plates GPU-resident (opacity only, no visibility:hidden teardown/re-upload).
-        const coveredByNext = i < n - 1 && scaled >= i + 0.8;
+        const coveredByNext = i < n - 1 && scaled >= i + 0.995;
         const op =
           i === 0
             ? coveredByNext
@@ -111,13 +107,13 @@ export function OrbitScrollWorldHost() {
               : 1
             : coveredByNext
               ? 0
-              : smooth((scaled - (i - 0.78)) / 0.56);
+              : smooth(scaled - (i - 1));
 
         layer.style.opacity = op > 0.002 ? op.toFixed(3) : '0';
 
         if (op <= 0.002) return;
 
-        if (mq.matches || isTouch) {
+        if (mq.matches) {
           img.style.transform = 'scale(1.02)';
           if (i === 0) {
             if (bloomRef.current) bloomRef.current.style.transform = 'scale(1.02)';
@@ -127,9 +123,20 @@ export function OrbitScrollWorldHost() {
         }
 
         const d = clamp(scaled - i, -1, 1);
-        const scale = clamp(1.04 + d * 0.035 + Math.abs(d) * 0.015, 1.02, 1.1);
-        const tx = -smoothMX * 12 - d * 12;
-        const ty = smoothMY * 8 + d * 5;
+        if (isTouch) {
+          const mobileScale = clamp(1.02 + Math.abs(d) * 0.035 + d * 0.015, 1.02, 1.07);
+          const mobileTransform = `scale(${mobileScale.toFixed(4)})`;
+          img.style.transform = mobileTransform;
+          if (i === 0) {
+            if (bloomRef.current) bloomRef.current.style.transform = mobileTransform;
+            if (entryBloomRef.current) entryBloomRef.current.style.transform = mobileTransform;
+          }
+          return;
+        }
+
+        const scale = clamp(1.04 + d * 0.035 + Math.abs(d) * 0.02, 1.02, 1.11);
+        const tx = -smoothMX * 12 - d * 14;
+        const ty = smoothMY * 8 + d * 6;
         const transformStr = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
 
         img.style.transform = transformStr;

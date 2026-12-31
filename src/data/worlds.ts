@@ -5,6 +5,7 @@ export interface ScrollWorldBeat {
   index: string;
   label: string;
   eyebrow: string;
+  mobileEyebrow?: string;
   title: string;
   body: string;
   accent: string;
@@ -49,6 +50,7 @@ export const WORLD_BEATS: ScrollWorldBeat[] = [
     index: '01',
     label: 'Vision',
     eyebrow: 'Software · Cloud · AI Engineering',
+    mobileEyebrow: 'Software · Cloud · AI',
     title: 'Engineering beyond the possible',
     body: 'One focused partner for custom software, web & mobile platforms, ERP systems, and AI automation — turning bold business ideas into reliable production systems.',
     accent: '#0097d9',
