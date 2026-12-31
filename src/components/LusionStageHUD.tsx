@@ -140,11 +140,11 @@ export function LusionStageHUD() {
           const d = smoothScaled - i;
           const absD = Math.abs(d);
 
-          // Non-overlapping fade windows eliminate dual-plane flicker between chapters
+          // Keep a short crossfade between chapters so the copy never disappears at a seam.
           let op = 0;
-          if (i === 0) op = smooth(1 - smoothScaled / 0.44);
-          else if (i === n - 1) op = smooth(1 - Math.max(0, n - 1 - smoothScaled) / 0.44);
-          else op = smooth(1 - absD / 0.44);
+          if (i === 0) op = smooth(1 - smoothScaled / 0.58);
+          else if (i === n - 1) op = smooth(1 - Math.max(0, n - 1 - smoothScaled) / 0.58);
+          else op = smooth(1 - absD / 0.58);
 
           const visible = op > 0.002;
           el.style.opacity = visible ? op.toFixed(3) : '0';
@@ -163,19 +163,20 @@ export function LusionStageHUD() {
           }
 
           // Snap idle hero/chapter layers to crisp integer pixels (zero subpixel shimmer)
-          const arcY = d * -24 + Math.sin(t * 0.72 + i * 1.4) * 3;
+          const arcY = d * -34 + Math.sin(t * 0.72 + i * 1.4) * 2.5;
+          const settleScale = 0.985 + op * 0.015;
           const lx = Math.round(mx * -6);
           const ly = Math.round(arcY + my * 4);
 
           if (left) {
-            left.style.transform = `translate3d(${lx}px, ${ly}px, 0)`;
+            left.style.transform = `translate3d(${lx}px, ${ly}px, 0) scale(${settleScale.toFixed(3)})`;
           }
 
           if (right) {
-            const rArcY = -d * 20 + Math.cos(t * 0.68 + i * 1.1) * 3.5;
+            const rArcY = -d * 28 + Math.cos(t * 0.68 + i * 1.1) * 3;
             const rx = Math.round(mx * 8);
             const ry = Math.round(rArcY + my * -3.5);
-            right.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+            right.style.transform = `translate3d(${rx}px, ${ry}px, 0) scale(${settleScale.toFixed(3)})`;
           }
         });
       }
