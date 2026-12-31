@@ -11,7 +11,7 @@ This document captures all agreed design, content, animation, SEO, and engineeri
 ## 2. Typography
 - **Original repo fonts:** Keep `Space Grotesk` (display, 300–700), `Plus Jakarta Sans` (body, 200–800), and `JetBrains Mono Variable` (eyebrows, HUD labels, telemetry, button text).
 - **No italics:** Do not use `italic` or `<em>` styling anywhere on the homepage. Keep headings upright across all subpages for visual consistency.
-- **Compact headline scale:** Keep homepage stage typography crisp and compact (`clamp(1.65rem, 3.1vw, 2.7rem)` hero, `clamp(1.55rem, 2.85vw, 2.45rem)` chapters, `clamp(1.15rem, 1.75vw, 1.6rem)` right tagline).
+- **Homepage headline scale:** Hero `<h1>` (`clamp(2.2rem,9.2vw,3.1rem)` mobile / `clamp(2.25rem,3.8vw,3.45rem)` desktop), chapters `<h2>` (`clamp(2.05rem,8.4vw,2.75rem)` mobile / `clamp(2rem,3.4vw,3rem)` desktop), body `16px` mobile / `15.5px` desktop, right tagline `clamp(1.35rem,2.05vw,1.9rem)`.
 
 ## 3. Color System & Dark-to-Light Structure
 - **Dark orbital zone:** Charcoal-slate monochrome (`#0a0c10` / `#050608`), crisp silver-white (`#f2f4f8` / `#bfe8fa`), and InfiniteSol cyan accent (`#0097d9` / `#5cc8f5`).

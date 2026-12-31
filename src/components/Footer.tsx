@@ -66,7 +66,7 @@ export function Footer() {
               <br />
               Digital Systems
             </h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
+            <p className="mt-3 max-w-md text-[15px] leading-[1.6] text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)] sm:text-sm sm:leading-relaxed">
               Partner with InfiniteSol to engineer custom software, cloud platforms, and practical AI built around your real workflows.
             </p>
           </div>
@@ -101,10 +101,10 @@ export function Footer() {
             >
               <BrandLogo />
             </button>
-            <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+            <p className="font-mono text-[11.5px] uppercase leading-relaxed tracking-[0.14em] text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] sm:text-[10px]">
               © 2026 InfiniteSol Software House. All rights reserved.
             </p>
-            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.16em] drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-[11.5px] uppercase tracking-[0.14em] drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] sm:text-[10.5px] sm:tracking-[0.16em]">
               <span>
                 <span className="font-semibold text-[#5cc8f5]">India</span>{' '}
                 <span className="text-slate-200">Coimbatore · Bangalore</span>
@@ -121,7 +121,7 @@ export function Footer() {
             <h3 className="font-display text-base font-medium text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
               Quick Links
             </h3>
-            <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-100 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+            <div className="mt-4 grid grid-cols-2 gap-x-8 gap-y-3 font-mono text-[12.5px] uppercase tracking-[0.14em] text-slate-100 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] sm:gap-y-2.5 sm:text-[11px]">
               <Link
                 href="/"
                 onClick={(e) => {
@@ -156,7 +156,7 @@ export function Footer() {
                 Contact
               </Link>
             </div>
-            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-slate-300/90">
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-300/90 sm:gap-y-1.5 sm:text-[9.5px] sm:tracking-[0.16em]">
               <Link href="/privacy-policy" className="transition hover:text-[#5cc8f5]">
                 Privacy Policy
               </Link>
@@ -170,7 +170,7 @@ export function Footer() {
             <h3 className="font-display text-base font-medium text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
               Connect
             </h3>
-            <ul className="mt-4 space-y-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-100 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+            <ul className="mt-4 space-y-3 font-mono text-[12.5px] uppercase tracking-[0.14em] text-slate-100 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)] sm:space-y-2.5 sm:text-[11px]">
               <li>
                 <a
                   href={LINKEDIN_URL}

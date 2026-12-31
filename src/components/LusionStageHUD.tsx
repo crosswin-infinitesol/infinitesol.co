@@ -294,9 +294,9 @@ export function LusionStageHUD() {
                     ref={(el) => {
                       leftRefs.current[idx] = el;
                     }}
-                    className="max-w-xl will-change-transform"
+                    className="max-w-2xl will-change-transform"
                   >
-                    <div className="mb-2.5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-300/90">
+                    <div className="mb-3 flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.2em] text-slate-300/90 sm:text-[11px] sm:tracking-[0.22em]">
                       <span>{beat.index} / 06</span>
                       <span className="h-[1px] w-5 bg-white/35" />
                       <CipherText
@@ -309,7 +309,7 @@ export function LusionStageHUD() {
                     </div>
 
                     {isHero ? (
-                      <h1 className="font-display text-[clamp(1.65rem,3.1vw,2.7rem)] font-medium uppercase leading-[1.08] tracking-[-0.025em] text-white [text-shadow:0_4px_22px_rgba(0,0,0,0.9)]">
+                      <h1 className="font-display text-[clamp(2.2rem,9.2vw,3.1rem)] font-medium uppercase leading-[1.05] tracking-[-0.025em] text-white [text-shadow:0_4px_22px_rgba(0,0,0,0.9)] sm:text-[clamp(2.25rem,3.8vw,3.45rem)] sm:leading-[1.06]">
                         <CipherText
                           text="INFINITESOL"
                           active={isActive}
@@ -333,7 +333,7 @@ export function LusionStageHUD() {
                         />
                       </h1>
                     ) : (
-                      <h2 className="font-display text-[clamp(1.55rem,2.85vw,2.45rem)] font-medium uppercase leading-[1.08] tracking-[-0.025em] text-white [text-shadow:0_4px_22px_rgba(0,0,0,0.9)]">
+                      <h2 className="font-display text-[clamp(2.05rem,8.4vw,2.75rem)] font-medium uppercase leading-[1.05] tracking-[-0.025em] text-white [text-shadow:0_4px_22px_rgba(0,0,0,0.9)] sm:text-[clamp(2rem,3.4vw,3rem)] sm:leading-[1.06]">
                         <CipherText
                           text={lead.toUpperCase()}
                           active={isActive}
@@ -351,31 +351,31 @@ export function LusionStageHUD() {
                       </h2>
                     )}
 
-                    <p className="mt-3 max-w-[44ch] text-xs leading-relaxed text-slate-300/90 [text-shadow:0_2px_12px_rgba(0,0,0,0.95)] sm:text-[13.5px]">
+                    <p className="mt-4 max-w-[48ch] text-[16px] leading-[1.6] text-slate-200/95 [text-shadow:0_2px_12px_rgba(0,0,0,0.95)] sm:mt-3.5 sm:text-[15.5px] sm:leading-relaxed">
                       {beat.body}
                     </p>
 
                     {beat.quickActions && (
-                      <div className="mt-4 flex flex-wrap gap-2">
+                      <div className="mt-5 flex flex-wrap gap-2.5">
                         {beat.quickActions.map((act) => (
                           <Link
                             key={act.label}
                             href={act.href}
-                            className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/22 bg-[#0d1016]/82 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white transition hover:border-[#0097d9] hover:bg-[#0097d9]/25"
+                            className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/22 bg-[#0d1016]/82 px-4 py-2 font-mono text-[11.5px] uppercase tracking-[0.12em] text-white transition hover:border-[#0097d9] hover:bg-[#0097d9]/25 sm:text-[11px]"
                           >
                             <span>{act.label}</span>
-                            <ArrowUpRight className="h-3 w-3 text-[#5cc8f5]" />
+                            <ArrowUpRight className="h-3.5 w-3.5 text-[#5cc8f5]" />
                           </Link>
                         ))}
                       </div>
                     )}
 
                     {idx === WORLD_BEATS.length - 1 && (
-                      <div className="mt-4 flex flex-wrap gap-2.5">
+                      <div className="mt-5 flex flex-wrap gap-2.5">
                         <button
                           type="button"
                           onClick={() => setBriefOpen(true)}
-                          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#0a0c10] transition hover:bg-[#5cc8f5]"
+                          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-5 py-3 font-mono text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#0a0c10] transition hover:bg-[#5cc8f5] sm:text-[11px]"
                         >
                           Start a project
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -383,7 +383,7 @@ export function LusionStageHUD() {
                         <button
                           type="button"
                           onClick={() => scrollToSection('ai-engineering')}
-                          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-[#0a0c10]/82 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white transition hover:border-white"
+                          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-[#0a0c10]/82 px-5 py-3 font-mono text-[11.5px] uppercase tracking-[0.14em] text-white transition hover:border-white sm:text-[11px]"
                         >
                           Ecosystem &amp; Stack ↓
                         </button>
@@ -407,7 +407,7 @@ export function LusionStageHUD() {
                       }
                       className="group cursor-pointer text-right focus-visible:outline-none"
                     >
-                      <span className="block font-display text-[clamp(1.15rem,1.75vw,1.6rem)] font-medium uppercase leading-[1.1] tracking-[-0.015em] not-italic text-white/92 [text-shadow:0_4px_18px_rgba(0,0,0,0.88)] transition group-hover:text-[#5cc8f5]">
+                      <span className="block font-display text-[clamp(1.35rem,2.05vw,1.9rem)] font-medium uppercase leading-[1.08] tracking-[-0.015em] not-italic text-white/92 [text-shadow:0_4px_18px_rgba(0,0,0,0.88)] transition group-hover:text-[#5cc8f5]">
                         <CipherText
                           text={pair.top}
                           active={isActive}
@@ -423,7 +423,7 @@ export function LusionStageHUD() {
                           className="block"
                         />
                       </span>
-                      <span className="mt-1.5 inline-flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.22em] text-slate-400 transition group-hover:text-white">
+                      <span className="mt-2 inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.22em] text-slate-400 transition group-hover:text-white">
                         {idx < WORLD_BEATS.length - 1 ? 'Next Chapter ↓' : 'Let’s Talk →'}
                       </span>
                     </button>

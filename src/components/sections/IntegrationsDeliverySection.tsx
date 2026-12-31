@@ -167,16 +167,16 @@ export function IntegrationsDeliverySection() {
       <div className="relative z-10 mx-auto max-w-6xl px-6 pt-6 sm:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#007eb5]">
+            <span className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#007eb5] sm:text-[11px] sm:tracking-[0.24em]">
               <span className="h-[1px] w-8 bg-[#0097d9]" />
               Modern AI Engineering
             </span>
-            <h2 className="mt-5 font-display text-[clamp(2.2rem,4.6vw,3.85rem)] font-medium uppercase leading-[1.02] tracking-[-0.03em] text-[#0a0c10]">
+            <h2 className="mt-5 font-display text-[clamp(2.25rem,8.4vw,3.85rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-[#0a0c10] sm:text-[clamp(2.2rem,4.6vw,3.85rem)] sm:leading-[1.02]">
               AI-Native{' '}
               <span className="not-italic text-[#0082bd]">Software Delivery</span>
             </h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-slate-600">
+          <p className="max-w-sm text-[15.5px] leading-[1.62] text-slate-600 sm:text-sm sm:leading-relaxed">
             Contract-first specifications, disciplined AI-DLC delivery, and evaluated agentic workflows engineered for real production teams.
           </p>
         </div>
@@ -198,22 +198,22 @@ export function IntegrationsDeliverySection() {
               />
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#007eb5] sm:text-[10px]">
                     {item.category}
                   </span>
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-slate-400">
+                  <span className="font-mono text-[11px] tracking-[0.18em] text-slate-400 sm:text-[10px]">
                     0{idx + 1}
                   </span>
                 </div>
-                <h3 className="mt-3.5 font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10]">
+                <h3 className="mt-3.5 font-display text-[1.35rem] font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10] sm:text-xl">
                   {item.label}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-[13px]">
+                <p className="mt-2.5 text-[14.5px] leading-[1.6] text-slate-600 sm:mt-2 sm:text-[13px] sm:leading-relaxed">
                   {item.page.description}
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-slate-900/10 pt-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0a0c10] transition-colors group-hover:text-[#007eb5]">
+              <div className="mt-6 flex items-center justify-between border-t border-slate-900/10 pt-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a0c10] transition-colors group-hover:text-[#007eb5] sm:text-[10px]">
                 <span>Explore approach</span>
                 <ArrowUpRight className="h-4 w-4 text-[#0097d9] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
@@ -226,16 +226,16 @@ export function IntegrationsDeliverySection() {
       <div className="relative z-10 mx-auto mt-24 max-w-6xl px-6 sm:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-xl">
-            <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#007eb5]">
+            <span className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#007eb5] sm:text-[11px] sm:tracking-[0.24em]">
               <span className="h-[1px] w-8 bg-[#0097d9]" />
               AI-driven development
             </span>
-            <h2 className="mt-4 font-display text-[clamp(2.1rem,4.2vw,3.45rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-[#0a0c10]">
+            <h2 className="mt-4 font-display text-[clamp(2.15rem,7.8vw,3.45rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-[#0a0c10] sm:text-[clamp(2.1rem,4.2vw,3.45rem)]">
               Built with AI.{' '}
               <span className="not-italic text-[#0082bd]">Guided by engineers.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-slate-600">
+          <p className="max-w-sm text-[15.5px] leading-[1.62] text-slate-600 sm:text-sm sm:leading-relaxed">
             AI accelerates discovery, specs, coding and verification across every cycle — while engineers stay accountable for architecture, security and release decisions.
           </p>
         </div>
@@ -249,7 +249,7 @@ export function IntegrationsDeliverySection() {
               className="delivery-card flex h-full flex-col p-6"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#007eb5]">
+                <span className="font-mono text-[13px] font-semibold tracking-[0.2em] text-[#007eb5] sm:text-xs">
                   {stage.step}
                 </span>
                 <span className="relative flex h-2 w-2 items-center justify-center">
@@ -260,10 +260,10 @@ export function IntegrationsDeliverySection() {
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#0097d9]" />
                 </span>
               </div>
-              <h3 className="mt-5 font-display text-lg font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10]">
+              <h3 className="mt-5 font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10] sm:text-lg">
                 {stage.title}
               </h3>
-              <p className="mt-3 text-xs leading-relaxed text-slate-600">
+              <p className="mt-3 text-[14.5px] leading-[1.6] text-slate-600 sm:text-xs sm:leading-relaxed">
                 {stage.description}
               </p>
             </TiltGlassCard>
