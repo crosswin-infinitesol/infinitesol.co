@@ -43,6 +43,7 @@ interface EditorialPageTemplateProps {
   relatedTitle?: string;
   relatedEyebrow?: string;
   relatedLinks?: RelatedLinkItem[];
+  afterSections?: React.ReactNode;
   backHref?: string;
   backLabel?: string;
 }
@@ -137,6 +138,7 @@ export function EditorialPageTemplate({
   relatedTitle = 'Explore more capabilities',
   relatedEyebrow = 'Related pages',
   relatedLinks = [],
+  afterSections,
   backHref = '/',
   backLabel = '← Back to home',
 }: EditorialPageTemplateProps) {
@@ -579,6 +581,8 @@ export function EditorialPageTemplate({
               );
             })}
           </div>
+
+          {afterSections}
 
           {/* Related cross-links strip for strong internal SEO */}
           {relatedLinks.length > 0 && (

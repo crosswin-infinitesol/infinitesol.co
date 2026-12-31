@@ -688,6 +688,17 @@ export const TECH_CATEGORIES: TechCategory[] = [
   },
 ];
 
+export const FOUNDERS = [
+  {
+    name: 'Maharaja Vignesh',
+    role: 'CEO and Co-Founder',
+  },
+  {
+    name: 'Saranraj',
+    role: 'CTO and Co-Founder',
+  },
+];
+
 export const OFFICES = [
   {
     tag: 'DUBAI — UAE HUB',
@@ -702,6 +713,36 @@ export const OFFICES = [
     company: 'InfiniteSol Software House',
     address: 'New No: 30/1, SRP Nagar, 2nd Cross Road, Saibabacolony, Coimbatore, Tamil Nadu 641011',
     mapUrl: 'https://maps.google.com/?q=SRP+Nagar+Saibabacolony+Coimbatore+641011',
+  },
+];
+
+export const BRANCH_OFFICES = [
+  {
+    tag: 'INDIA — BRANCH OFFICE',
+    city: 'Coimbatore',
+    country: 'India',
+    address: 'No. 5, Arumuga Goundanur, Coimbatore – 641010, Tamil Nadu',
+    phone: '+91 88071 86799',
+    phoneHref: 'tel:+918807186799',
+    mapUrl: 'https://maps.google.com/?q=Arumuga+Goundanur+Coimbatore+641010+Tamil+Nadu',
+  },
+  {
+    tag: 'INDIA — BRANCH OFFICE',
+    city: 'Bangalore',
+    country: 'India',
+    address: '10th floor, Raheja Towers, MG Road, Bangalore 560001, Karnataka',
+    phone: '+91 96060 17002',
+    phoneHref: 'tel:+919606017002',
+    mapUrl: 'https://maps.google.com/?q=Raheja+Towers+MG+Road+Bangalore+560001+Karnataka',
+  },
+  {
+    tag: 'UAE — BRANCH OFFICE',
+    city: 'Abu Dhabi',
+    country: 'United Arab Emirates',
+    address: 'Al Yasat Tower, Abu Dhabi, UAE',
+    phone: '+971 56 907 1180',
+    phoneHref: 'tel:+971569071180',
+    mapUrl: 'https://maps.google.com/?q=Al+Yasat+Tower+Abu+Dhabi+UAE',
   },
 ];
 
@@ -735,7 +776,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'Where is InfiniteSol located?',
-    a: 'InfiniteSol operates from Dubai Internet City (Al Shafar Tower 1, TECOM, Dubai, UAE) and Saibabacolony, Coimbatore, Tamil Nadu, India, partnering with businesses across the UAE, India, and international markets since 2015.',
+    a: 'InfiniteSol operates hubs in Dubai Internet City (Al Shafar Tower 1, TECOM, Dubai, UAE) and Saibabacolony, Coimbatore (641011), with branch offices in Coimbatore (Arumuga Goundanur, 641010), Bangalore (Raheja Towers, MG Road, 560001), and Abu Dhabi (Al Yasat Tower, UAE).',
   },
   {
     q: 'What is InfiniteSol’s AI-driven development approach?',

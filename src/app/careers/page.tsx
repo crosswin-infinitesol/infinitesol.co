@@ -7,7 +7,7 @@ import { Footer } from '@/components/Footer';
 import { BriefModal } from '@/components/BriefModal';
 import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
-import { OPEN_ROLES, OFFICES } from '@/data/homepage';
+import { BRANCH_OFFICES, OPEN_ROLES, OFFICES } from '@/data/homepage';
 import { assetPath, CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 const CAREERS_URL = `${SITE_URL}/careers`;
@@ -382,6 +382,26 @@ export default function CareersPage() {
                       <p className="mt-2 text-xs leading-relaxed text-slate-600">
                         {office.address}
                       </p>
+                    </div>
+                  ))}
+                  {BRANCH_OFFICES.map((branch) => (
+                    <div
+                      key={`${branch.city}-${branch.phone}`}
+                      className="rounded-none border border-slate-900/10 bg-white/85 p-5"
+                    >
+                      <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
+                        <MapPin className="h-3.5 w-3.5" />
+                        <span>{branch.city} Branch</span>
+                      </div>
+                      <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                        {branch.address}
+                      </p>
+                      <a
+                        href={branch.phoneHref}
+                        className="mt-2 inline-block font-mono text-[10.5px] font-medium text-[#0a0c10] hover:text-[#007eb5]"
+                      >
+                        {branch.phone}
+                      </a>
                     </div>
                   ))}
                 </div>

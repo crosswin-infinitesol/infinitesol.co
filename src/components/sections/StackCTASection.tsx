@@ -5,7 +5,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Mail, MessageSquare, Plus } from 'lucide-react';
-import { HOME_FAQS, INTEGRATIONS, OFFICES, TECH_CATEGORIES } from '@/data/homepage';
+import { BRANCH_OFFICES, HOME_FAQS, INTEGRATIONS, OFFICES, TECH_CATEGORIES } from '@/data/homepage';
 import { useSceneStore } from '@/store/useSceneStore';
 import { MagneticButton } from '@/components/MagneticButton';
 import { assetPath, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, WHATSAPP_URL } from '@/lib/utils';
@@ -433,9 +433,45 @@ export function StackCTASection() {
                   {CONTACT_PHONE}
                 </a>
                 <span className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-slate-500">
-                  Dubai · Coimbatore
+                  Dubai · Abu Dhabi · Coimbatore · Bangalore
                 </span>
               </div>
+            </div>
+
+            {/* Branch offices strip (India & UAE) */}
+            <div className="relative z-10 grid divide-y divide-slate-900/10 border-t border-slate-900/10 bg-slate-900/[0.015] md:grid-cols-3 md:divide-x md:divide-y-0">
+              {BRANCH_OFFICES.map((branch) => (
+                <div
+                  key={`${branch.city}-${branch.phone}`}
+                  className="flex flex-col justify-between px-6 py-5 sm:px-8"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
+                        {branch.city} Branch
+                      </span>
+                      <a
+                        href={branch.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${branch.city} branch on maps`}
+                        className="text-slate-400 transition hover:text-[#007eb5]"
+                      >
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                      {branch.address}
+                    </p>
+                  </div>
+                  <a
+                    href={branch.phoneHref}
+                    className="mt-2.5 inline-flex whitespace-nowrap font-mono text-[11px] font-medium text-[#0a0c10] transition hover:text-[#007eb5]"
+                  >
+                    {branch.phone}
+                  </a>
+                </div>
+              ))}
             </div>
           </div>
         </div>

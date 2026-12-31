@@ -1,5 +1,5 @@
 import { AI_AGENTS_WE_USE, AI_SERVICE_PAGES } from '@/data/ai-pages';
-import { DELIVERY_STAGES, HOME_FAQS, OFFICES, OPEN_ROLES } from '@/data/homepage';
+import { BRANCH_OFFICES, DELIVERY_STAGES, FOUNDERS, HOME_FAQS, OFFICES, OPEN_ROLES } from '@/data/homepage';
 import { extractFaqs, getAllIndustries, getCoreServices, getHireServices } from '@/lib/pages';
 import {
   CONTACT_EMAIL,
@@ -33,6 +33,9 @@ export function GET() {
     '',
     '> Founded in 2015, InfiniteSol designs and engineers custom software, ERP systems, web and mobile applications, UX/UI design, cloud infrastructure, DevOps, data science, and AI-driven engineering workflows. Based in Dubai Internet City, UAE and Saibabacolony, Coimbatore, Tamil Nadu, India.',
     '',
+    '## Leadership',
+    ...FOUNDERS.map((f) => `- ${f.name} — ${f.role}`),
+    '',
     '## Contact & Offices',
     `- Canonical URL: ${SITE_URL}`,
     `- Email: ${CONTACT_EMAIL}`,
@@ -41,6 +44,7 @@ export function GET() {
     `- LinkedIn: ${LINKEDIN_URL}`,
     `- Facebook: ${FACEBOOK_URL}`,
     ...OFFICES.map((o) => `- ${o.tag} (${o.country}): ${o.address}`),
+    ...BRANCH_OFFICES.map((b) => `- ${b.tag} (${b.city}, ${b.country}): ${b.address} | ${b.phone}`),
     '',
     '## Frequently Asked Questions (Direct Answers)',
     ...HOME_FAQS.flatMap((faq) => [`### ${faq.q}`, faq.a, '']),

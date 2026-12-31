@@ -103,8 +103,8 @@ export function Footer() {
               © 2026 InfiniteSol Software House. All rights reserved.
             </p>
             <div className="space-y-1 text-xs leading-relaxed text-slate-200 drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
-              <p>Dubai — Al Shafar Tower 1, TECOM, Dubai Internet City</p>
-              <p>India — 30/1, SRP Nagar, Saibabacolony, Coimbatore 641011</p>
+              <p>UAE — Dubai Internet City · Al Yasat Tower, Abu Dhabi</p>
+              <p>India — Coimbatore (641010 &amp; 641011) · Raheja Towers, MG Road, Bangalore</p>
             </div>
           </div>
 

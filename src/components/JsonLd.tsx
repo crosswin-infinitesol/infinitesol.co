@@ -1,5 +1,6 @@
 import type { Graph } from 'schema-dts';
 import { AI_SERVICE_PAGES } from '@/data/ai-pages';
+import { BRANCH_OFFICES, FOUNDERS } from '@/data/homepage';
 import { getCoreServices } from '@/lib/pages';
 import {
   CONTACT_EMAIL,
@@ -28,6 +29,11 @@ const schema: Graph = {
       email: CONTACT_EMAIL,
       telephone: CONTACT_PHONE,
       foundingDate: '2015',
+      founder: FOUNDERS.map((f) => ({
+        '@type': 'Person',
+        name: f.name,
+        jobTitle: f.role,
+      })),
       sameAs: [LINKEDIN_URL, FACEBOOK_URL],
       areaServed: [
         { '@type': 'Country', name: 'United Arab Emirates' },
@@ -62,6 +68,9 @@ const schema: Graph = {
       location: [
         { '@id': `${SITE_URL}/#office-dubai` },
         { '@id': `${SITE_URL}/#office-coimbatore` },
+        { '@id': `${SITE_URL}/#branch-coimbatore` },
+        { '@id': `${SITE_URL}/#branch-bangalore` },
+        { '@id': `${SITE_URL}/#branch-abu-dhabi` },
       ],
       address: [
         {
@@ -77,6 +86,28 @@ const schema: Graph = {
           addressRegion: 'Tamil Nadu',
           postalCode: '641011',
           addressCountry: 'IN',
+        },
+        {
+          '@type': 'PostalAddress',
+          streetAddress: 'No. 5, Arumuga Goundanur',
+          addressLocality: 'Coimbatore',
+          addressRegion: 'Tamil Nadu',
+          postalCode: '641010',
+          addressCountry: 'IN',
+        },
+        {
+          '@type': 'PostalAddress',
+          streetAddress: '10th floor, Raheja Towers, MG Road',
+          addressLocality: 'Bangalore',
+          addressRegion: 'Karnataka',
+          postalCode: '560001',
+          addressCountry: 'IN',
+        },
+        {
+          '@type': 'PostalAddress',
+          streetAddress: 'Al Yasat Tower',
+          addressLocality: 'Abu Dhabi',
+          addressCountry: 'AE',
         },
       ],
       hasOfferCatalog: {
@@ -149,6 +180,27 @@ const schema: Graph = {
         addressCountry: 'IN',
       },
     },
+    ...BRANCH_OFFICES.map((branch) => ({
+      '@type': 'ProfessionalService',
+      '@id': `${SITE_URL}/#branch-${branch.city.toLowerCase().replace(/\s+/g, '-')}`,
+      name: `InfiniteSol Software House — ${branch.city} Branch`,
+      url: `${SITE_URL}/contact`,
+      image: `${SITE_URL}/assets/infinitesol_logo.png`,
+      email: CONTACT_EMAIL,
+      telephone: branch.phone,
+      parentOrganization: { '@id': `${SITE_URL}/#organization` },
+      hasMap: branch.mapUrl,
+      areaServed: [
+        { '@type': 'City', name: branch.city },
+        { '@type': 'Country', name: branch.country },
+      ],
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: branch.address,
+        addressLocality: branch.city,
+        addressCountry: branch.country === 'India' ? 'IN' : 'AE',
+      },
+    })),
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
