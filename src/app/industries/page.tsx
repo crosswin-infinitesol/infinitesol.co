@@ -114,6 +114,13 @@ export default function IndustriesPage() {
                   'linear-gradient(180deg, rgba(10,12,16,0.34) 0%, rgba(10,12,16,0.52) 52%, #0a0c10 100%)',
               }}
             />
+            <div
+              className="hero-horizon-breath pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(62% 56% at 88% 12%, rgba(191,232,250,0.85) 0%, rgba(0,151,217,0.55) 34%, rgba(10,12,16,0) 72%)',
+              }}
+            />
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-6xl px-6 sm:px-8">

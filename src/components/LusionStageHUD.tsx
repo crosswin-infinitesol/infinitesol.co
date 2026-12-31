@@ -246,16 +246,6 @@ export function LusionStageHUD() {
         className="relative z-10 h-[540svh] w-full md:h-[750svh]"
       >
         <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
-          {/* Desktop Cupola Viewfinder Corner Registration Brackets (scoped strictly to flight stage) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-6 bottom-6 top-20 z-20 hidden md:block lg:inset-x-9"
-          >
-            <span className="absolute left-0 top-0 h-4 w-4 border-l border-t border-white/22" />
-            <span className="absolute right-0 top-0 h-4 w-4 border-r border-t border-white/22" />
-            <span className="absolute bottom-0 left-0 h-4 w-4 border-b border-l border-white/22" />
-            <span className="absolute bottom-0 right-0 h-4 w-4 border-b border-r border-white/22" />
-          </div>
           {/* Rotating Precision Horizon Crosshairs (+ -> × -> +) */}
           <div
             ref={crossRef}

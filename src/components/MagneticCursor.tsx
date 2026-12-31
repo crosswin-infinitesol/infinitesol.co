@@ -1,15 +1,23 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { useSceneStore } from '@/store/useSceneStore';
 
 export function MagneticCursor() {
+  const pathname = usePathname();
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const cursorLabel = useSceneStore((s) => s.cursorLabel);
+  const setCursorLabel = useSceneStore((s) => s.setCursorLabel);
   const overlayOpen = useSceneStore((s) => Boolean(s.drawer) || s.briefOpen);
   const [visible, setVisible] = useState(false);
   const [overLight, setOverLight] = useState(false);
+
+  // Always clear hover label on route change, Back/Forward, or modal toggle
+  useEffect(() => {
+    setCursorLabel('');
+  }, [pathname, overlayOpen, setCursorLabel]);
 
   useEffect(() => {
     if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
@@ -53,6 +61,16 @@ export function MagneticCursor() {
     const onLeave = () => {
       isVisible = false;
       setVisible(false);
+      setCursorLabel('');
+    };
+    const onPopOrBlur = () => {
+      setCursorLabel('');
+    };
+    const onLinkClick = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('a[href]')) {
+        setCursorLabel('');
+      }
     };
 
     const loop = () => {
@@ -66,16 +84,23 @@ export function MagneticCursor() {
 
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('popstate', onPopOrBlur);
+    window.addEventListener('blur', onPopOrBlur);
+    document.addEventListener('click', onLinkClick, true);
     document.addEventListener('mouseleave', onLeave);
     raf = requestAnimationFrame(loop);
 
     return () => {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('popstate', onPopOrBlur);
+      window.removeEventListener('blur', onPopOrBlur);
+      document.removeEventListener('click', onLinkClick, true);
       document.removeEventListener('mouseleave', onLeave);
       cancelAnimationFrame(raf);
+      setCursorLabel('');
     };
-  }, []);
+  }, [setCursorLabel]);
 
   const expanded = Boolean(cursorLabel);
   const darkCursor = overLight && !overlayOpen;
