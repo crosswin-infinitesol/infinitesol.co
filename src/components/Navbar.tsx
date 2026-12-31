@@ -4,11 +4,11 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Mail, MessageSquare } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { scrollToWorld } from './SmoothScrollProvider';
 import { useSceneStore } from '@/store/useSceneStore';
-import { CONTACT_EMAIL, CONTACT_PHONE, WHATSAPP_URL } from '@/lib/utils';
+import { CONTACT_EMAIL } from '@/lib/utils';
 
 const PRIMARY_MENU = [
   { index: '01', label: 'Home', href: '/', match: (p: string) => p === '/' },
@@ -35,6 +35,18 @@ const COMPANY_LINKS = [
   { label: 'Terms & Conditions', href: '/terms-conditions' },
 ];
 
+function setBrowserThemeColor(color: string) {
+  const tags = document.querySelectorAll('meta[name="theme-color"]');
+  if (tags.length > 0) {
+    tags.forEach((tag) => tag.setAttribute('content', color));
+  } else {
+    const meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    meta.content = color;
+    document.head.appendChild(meta);
+  }
+}
+
 export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -42,7 +54,9 @@ export function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [overLight, setOverLight] = useState(false);
+  const activeChapter = useSceneStore((s) => s.activeChapter);
   const setBriefOpen = useSceneStore((s) => s.setBriefOpen);
+  const isHomeFirstHero = isHome && activeChapter === 0 && !overLight && !menuOpen;
 
   useEffect(() => {
     setMenuOpen(false);
@@ -57,10 +71,8 @@ export function Navbar() {
         // Flip polarity right as the full-viewport white veil crosses ~50% opacity
         const isLight = r.top < vh * 0.58 && r.bottom > 48;
         setOverLight(isLight);
-        document.documentElement.dataset.surface = isLight ? 'light' : 'dark';
       } else {
         setOverLight(false);
-        document.documentElement.dataset.surface = 'dark';
       }
     };
     onScroll();
@@ -68,16 +80,34 @@ export function Navbar() {
     return () => {
       window.removeEventListener('scroll', onScroll);
       document.documentElement.dataset.surface = 'dark';
+      setBrowserThemeColor('#0a0c10');
     };
   }, [pathname]);
 
   useEffect(() => {
+    const isLightBar = overLight && !menuOpen;
+    document.documentElement.dataset.surface = isLightBar ? 'light' : 'dark';
+    setBrowserThemeColor(isLightBar ? '#f3f6fa' : '#0a0c10');
+  }, [overLight, menuOpen]);
+
+  useEffect(() => {
     if (!menuOpen) return;
+    const prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+    lenis?.stop();
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      if (!useSceneStore.getState().briefOpen && !useSceneStore.getState().drawer) {
+        document.documentElement.style.overflow = prevOverflow;
+        lenis?.start();
+      }
+    };
   }, [menuOpen]);
 
   const goHomeTop = () => {
@@ -129,7 +159,9 @@ export function Navbar() {
               className={`hidden cursor-pointer items-center gap-2 rounded-full border px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] backdrop-blur-md transition min-[375px]:inline-flex sm:gap-2.5 sm:px-4 sm:py-2.5 sm:text-[11px] sm:tracking-[0.14em] ${
                 overLight && !menuOpen
                   ? 'border-slate-900/18 bg-slate-900/[0.04] text-[#0a0c10] hover:border-[#0097d9] hover:bg-[#0097d9]/10'
-                  : 'border-white/20 bg-white/[0.08] text-white hover:border-white/40 hover:bg-white/[0.16]'
+                  : isHomeFirstHero
+                    ? 'border-white/25 bg-[#0a0c10] text-white hover:bg-[#171b24] sm:border-white/20 sm:bg-white/[0.08] sm:hover:border-white/40 sm:hover:bg-white/[0.16]'
+                    : 'border-white/20 bg-white/[0.08] text-white hover:border-white/40 hover:bg-white/[0.16]'
               }`}
             >
               <span>Let&apos;s Talk</span>
@@ -168,18 +200,18 @@ export function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.28 }}
-            className="fixed inset-0 z-[70] flex flex-col justify-between overflow-y-auto bg-[#0a0c10]/96 px-6 py-24 backdrop-blur-2xl sm:px-14"
+            exit={{ opacity: 0, pointerEvents: 'none' }}
+            transition={{ duration: 0.24 }}
+            className="fixed inset-0 z-[70] flex flex-col justify-between overflow-y-auto overscroll-contain bg-[#0a0c10]/96 px-6 py-24 backdrop-blur-2xl sm:px-14"
           >
             <div className="mx-auto grid w-full max-w-6xl gap-12 md:grid-cols-12">
               <div className="md:col-span-7">
-                <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-slate-400">
-                  Navigation
-                </span>
-                <div className="mt-6 divide-y divide-white/10">
+                <div className="divide-y divide-white/10">
                   {PRIMARY_MENU.map((item, idx) => {
                     const active = item.match(pathname);
                     return (
@@ -195,11 +227,11 @@ export function Navbar() {
                             if (item.href === '/' && isHome) {
                               e.preventDefault();
                               goHomeTop();
-                            } else {
+                            } else if (pathname === item.href) {
                               setMenuOpen(false);
                             }
                           }}
-                          className="group flex w-full items-center justify-between py-3.5 text-left"
+                          className="group flex w-full touch-manipulation items-center justify-between py-3.5 text-left"
                         >
                           <span className="flex items-baseline gap-5">
                             <span className="font-mono text-xs tracking-[0.2em] text-slate-500 group-hover:text-[#0097d9]">
@@ -223,18 +255,20 @@ export function Navbar() {
                 </div>
               </div>
 
-              <div className="flex flex-col justify-end gap-8 md:col-span-5 md:pl-6">
-                <div className="space-y-3">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
+              <div className="flex flex-col justify-start gap-10 md:col-span-5 md:pl-6 md:pt-4">
+                <div>
+                  <span className="mb-4 block font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
                     Industries
                   </span>
-                  <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-medium">
+                  <div className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm font-medium">
                     {INDUSTRY_LINKS.map((ind) => (
                       <Link
                         key={ind.href}
                         href={ind.href}
-                        onClick={() => setMenuOpen(false)}
-                        className={`inline-flex items-center gap-1.5 transition hover:text-[#5cc8f5] ${
+                        onClick={() => {
+                          if (pathname === ind.href) setMenuOpen(false);
+                        }}
+                        className={`inline-flex touch-manipulation items-center gap-1.5 transition hover:text-[#5cc8f5] ${
                           pathname === ind.href ? 'text-[#5cc8f5]' : 'text-slate-200'
                         }`}
                       >
@@ -245,17 +279,19 @@ export function Navbar() {
                   </div>
                 </div>
 
-                <div className="space-y-3 border-t border-white/10 pt-6">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
+                <div className="border-t border-white/10 pt-8">
+                  <span className="mb-4 block font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
                     Company &amp; Legal
                   </span>
-                  <div className="flex flex-col items-start gap-2 text-sm text-slate-300">
+                  <div className="flex flex-col items-start gap-2.5 text-sm text-slate-300">
                     {COMPANY_LINKS.map((link) => (
                       <Link
                         key={link.href}
                         href={link.href}
-                        onClick={() => setMenuOpen(false)}
-                        className={`transition hover:text-[#5cc8f5] ${
+                        onClick={() => {
+                          if (pathname === link.href) setMenuOpen(false);
+                        }}
+                        className={`touch-manipulation transition hover:text-[#5cc8f5] ${
                           pathname === link.href ? 'text-[#5cc8f5]' : 'text-slate-300'
                         }`}
                       >
@@ -269,23 +305,6 @@ export function Navbar() {
                       </Link>
                     ))}
                   </div>
-                </div>
-
-                <div className="space-y-2 border-t border-white/10 pt-6 text-sm text-slate-400">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
-                    Coimbatore · Bangalore · Abu Dhabi
-                  </p>
-                  <p className="text-white">{CONTACT_EMAIL}</p>
-                  <p>{CONTACT_PHONE}</p>
-                  <a
-                    href={WHATSAPP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 pt-2 text-[#5cc8f5] hover:underline"
-                  >
-                    <MessageSquare className="h-3.5 w-3.5" />
-                    WhatsApp direct
-                  </a>
                 </div>
               </div>
             </div>

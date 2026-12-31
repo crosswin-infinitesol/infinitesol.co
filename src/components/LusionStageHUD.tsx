@@ -150,6 +150,11 @@ export function LusionStageHUD() {
         touchActiveInStage = false;
         return;
       }
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('header, nav, [role="dialog"], [aria-modal="true"], a, button')) {
+        touchActiveInStage = false;
+        return;
+      }
       const m = getMetrics();
       if (!m || e.touches.length !== 1) {
         touchActiveInStage = false;

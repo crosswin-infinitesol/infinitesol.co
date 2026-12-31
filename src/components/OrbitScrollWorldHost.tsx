@@ -11,13 +11,37 @@ const OrbitDustOverlay = dynamic(() => import('./three/OrbitDustOverlay'), {
   loading: () => null,
 });
 
-const ORBIT_PLATES = [
-  { src: '/images/orbit-01-hero.jpg', origin: '50% 48%' },
-  { src: '/images/orbit-02-systems.jpg', origin: '52% 48%' },
-  { src: '/images/orbit-03-products.jpg', origin: '50% 46%' },
-  { src: '/images/orbit-04-industries.jpg', origin: '52% 44%' },
-  { src: '/images/orbit-05-ai.jpg', origin: '50% 48%' },
-  { src: '/images/orbit-06-global.jpg', origin: '50% 50%' },
+const ORBIT_PLATES: { src: string; mobileSrc?: string; origin: string }[] = [
+  {
+    src: '/images/orbit-01-hero.jpg',
+    mobileSrc: '/images/orbit-01-hero-mobile.jpg',
+    origin: '50% 48%',
+  },
+  {
+    src: '/images/orbit-02-systems.jpg',
+    mobileSrc: '/images/orbit-02-systems-mobile.jpg',
+    origin: '52% 48%',
+  },
+  {
+    src: '/images/orbit-03-products.jpg',
+    mobileSrc: '/images/orbit-03-products-mobile.jpg',
+    origin: '50% 46%',
+  },
+  {
+    src: '/images/orbit-04-industries.jpg',
+    mobileSrc: '/images/orbit-04-industries-mobile.jpg',
+    origin: '52% 44%',
+  },
+  {
+    src: '/images/orbit-05-ai.jpg',
+    mobileSrc: '/images/orbit-05-ai-mobile.jpg',
+    origin: '50% 48%',
+  },
+  {
+    src: '/images/orbit-06-global.jpg',
+    mobileSrc: '/images/orbit-06-global-mobile.jpg',
+    origin: '50% 50%',
+  },
 ];
 
 function clamp(x: number, a = 0, b = 1) {
@@ -178,62 +202,77 @@ export function OrbitScrollWorldHost() {
             zIndex: i + 1,
           }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            ref={(el) => {
-              imgRefs.current[i] = el;
-            }}
-            src={assetPath(plate.src)}
-            alt=""
-            decoding="sync"
-            loading="eager"
-            className="h-full w-full object-cover will-change-transform"
-            style={{
-              transformOrigin: plate.origin,
-              transform: 'scale(1.04)',
-            }}
-          />
+          <picture className="contents">
+            {plate.mobileSrc && (
+              <source media="(max-width: 639px)" srcSet={assetPath(plate.mobileSrc)} />
+            )}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              ref={(el) => {
+                imgRefs.current[i] = el;
+              }}
+              src={assetPath(plate.src)}
+              alt=""
+              decoding="sync"
+              loading="eager"
+              className="h-full w-full object-cover will-change-transform"
+              style={{
+                transformOrigin: plate.origin,
+                transform: 'scale(1.04)',
+              }}
+            />
+          </picture>
 
           {/* Self-masked real-pixel halation bloom: brightens ONLY the photo's own light shaft, mist & suit */}
           {i === 0 && (
             <>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                ref={bloomRef}
-                src={assetPath(plate.src)}
-                alt=""
-                decoding="sync"
-                loading="eager"
-                className="beam-halation-pulse pointer-events-none absolute inset-0 h-full w-full select-none object-cover will-change-[transform,opacity]"
-                style={{
-                  transformOrigin: plate.origin,
-                  transform: 'scale(1.04)',
-                  filter: isMobile
-                    ? 'contrast(1.9) brightness(0.95) blur(5px)'
-                    : 'contrast(2.1) brightness(0.96) blur(10px)',
-                  mixBlendMode: 'screen',
-                }}
-              />
-              {/* Initial natural highlight surge right as the preloader lifts — unmounts once finished */}
-              {!entryBloomDone && (
-                // eslint-disable-next-line @next/next/no-img-element
+              <picture className="contents">
+                {plate.mobileSrc && (
+                  <source media="(max-width: 639px)" srcSet={assetPath(plate.mobileSrc)} />
+                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  ref={entryBloomRef}
+                  ref={bloomRef}
                   src={assetPath(plate.src)}
                   alt=""
                   decoding="sync"
                   loading="eager"
-                  onAnimationEnd={() => setEntryBloomDone(true)}
-                  className="hero-entry-bloom pointer-events-none absolute inset-0 h-full w-full select-none object-cover will-change-[transform,opacity]"
+                  className="beam-halation-pulse pointer-events-none absolute inset-0 h-full w-full select-none object-cover will-change-[transform,opacity]"
                   style={{
                     transformOrigin: plate.origin,
                     transform: 'scale(1.04)',
                     filter: isMobile
-                      ? 'contrast(2.1) brightness(1.08) blur(6px)'
-                      : 'contrast(2.4) brightness(1.12) blur(14px)',
+                      ? 'contrast(1.9) brightness(0.95) blur(5px)'
+                      : 'contrast(2.1) brightness(0.96) blur(10px)',
                     mixBlendMode: 'screen',
                   }}
                 />
+              </picture>
+              {/* Initial natural highlight surge right as the preloader lifts — unmounts once finished */}
+              {!entryBloomDone && (
+                <picture className="contents">
+                  {plate.mobileSrc && (
+                    <source media="(max-width: 639px)" srcSet={assetPath(plate.mobileSrc)} />
+                  )}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    ref={entryBloomRef}
+                    src={assetPath(plate.src)}
+                    alt=""
+                    decoding="sync"
+                    loading="eager"
+                    onAnimationEnd={() => setEntryBloomDone(true)}
+                    className="hero-entry-bloom pointer-events-none absolute inset-0 h-full w-full select-none object-cover will-change-[transform,opacity]"
+                    style={{
+                      transformOrigin: plate.origin,
+                      transform: 'scale(1.04)',
+                      filter: isMobile
+                        ? 'contrast(2.1) brightness(1.08) blur(6px)'
+                        : 'contrast(2.4) brightness(1.12) blur(14px)',
+                      mixBlendMode: 'screen',
+                    }}
+                  />
+                </picture>
               )}
             </>
           )}
