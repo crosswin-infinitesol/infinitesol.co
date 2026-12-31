@@ -4,6 +4,7 @@ import './globals.css';
 import { assetPath, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 import { JsonLd } from '@/components/JsonLd';
 import { ScrollToTopOnLoad } from '@/components/ScrollToTopOnLoad';
+import { BackToTop } from '@/components/BackToTop';
 
 export const viewport: Viewport = {
   themeColor: '#0a0c10',
@@ -122,6 +123,7 @@ export default function RootLayout({
         <ScrollToTopOnLoad />
         <div className="film-grain" aria-hidden="true" />
         {children}
+        <BackToTop />
       </body>
     </html>
   );

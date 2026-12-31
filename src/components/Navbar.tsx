@@ -55,14 +55,20 @@ export function Navbar() {
         const r = lightDock.getBoundingClientRect();
         const vh = window.innerHeight || 1;
         // Flip polarity right as the full-viewport white veil crosses ~50% opacity
-        setOverLight(r.top < vh * 0.58 && r.bottom > 48);
+        const isLight = r.top < vh * 0.58 && r.bottom > 48;
+        setOverLight(isLight);
+        document.documentElement.dataset.surface = isLight ? 'light' : 'dark';
       } else {
         setOverLight(false);
+        document.documentElement.dataset.surface = 'dark';
       }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      document.documentElement.dataset.surface = 'dark';
+    };
   }, [pathname]);
 
   useEffect(() => {
