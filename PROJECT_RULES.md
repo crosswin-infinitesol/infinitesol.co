@@ -54,7 +54,7 @@ This document captures all agreed design, content, animation, SEO, and engineeri
 - **`CipherText` layout stability:** Always lock the final text box using an invisible spacer (`aria-hidden`) with an `absolute inset-0` overlay, width-balanced glyph pool, and explicit stacked `block` headline lines so proportional fonts never re-wrap or bounce vertically during decode.
 
 ## 8. Preloader
-- **Spacecraft boot UI (`INFINITESOL // FLIGHT-OS 2.6`):** Keep it snappy at **`1.8s` duration + `0.22s` hold (`~2.0s` total)** with `Skip Boot →`, `prefers-reduced-motion` bypass, and timer cleanup on unmount.
+- **Spacecraft boot UI (`INFINITESOL // ORBIT-OS`):** Keep it snappy at **`1.8s` duration + `0.22s` hold (`~2.0s` total)** with `Skip →`, `prefers-reduced-motion` bypass, and timer cleanup on unmount.
 - **Synced hero reveal:**
   - `.hero-entry-bloom` delay (`2.05s`) fires right as the split-airlock shutter opens.
   - Pass `active={activeWorld === idx && preloaderDone}` (via `useSceneStore`) so hero `CipherText` decryption starts when the preloader opens instead of finishing behind the shutter.

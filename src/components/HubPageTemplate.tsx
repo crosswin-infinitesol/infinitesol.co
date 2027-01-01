@@ -8,6 +8,7 @@ import { MagneticCursor } from '@/components/MagneticCursor';
 import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
 import { CornerSpaceAtmosphere } from '@/components/CornerSpaceAtmosphere';
+import { EditorialSectionHeading } from '@/components/EditorialReveal';
 import { assetPath, CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 export interface HubCardItem {
@@ -193,17 +194,11 @@ export function HubPageTemplate({
             {groups.map((group) => (
               <section key={group.heading}>
                 <div className="flex flex-col justify-between gap-3 border-b border-slate-900/12 pb-6 sm:flex-row sm:items-end">
-                  <div>
-                    {group.eyebrow && (
-                      <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
-                        <span className="h-[1px] w-8 bg-[#0097d9]" />
-                        {group.eyebrow}
-                      </span>
-                    )}
-                    <h2 className="mt-2 font-display text-[clamp(1.75rem,3.3vw,2.65rem)] font-medium uppercase leading-[1.06] tracking-[-0.03em] text-[#0a0c10]">
-                      {group.heading}
-                    </h2>
-                  </div>
+                  <EditorialSectionHeading
+                    eyebrow={group.eyebrow}
+                    lead={group.heading}
+                    headingClassName="mt-2 font-display text-[clamp(1.75rem,3.3vw,2.65rem)] font-medium uppercase leading-[1.06] tracking-[-0.03em] text-[#0a0c10]"
+                  />
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
                     {group.items.length} {group.items.length === 1 ? 'Page' : 'Pages'}
                   </span>

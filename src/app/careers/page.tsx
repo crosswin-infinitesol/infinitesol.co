@@ -8,6 +8,7 @@ import { BriefModal } from '@/components/BriefModal';
 import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
 import { CornerSpaceAtmosphere } from '@/components/CornerSpaceAtmosphere';
+import { EditorialSectionHeading } from '@/components/EditorialReveal';
 import { OPEN_ROLES, OFFICES } from '@/data/homepage';
 import { assetPath, CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
@@ -284,15 +285,12 @@ export default function CareersPage() {
           {/* Open Roles Section */}
           <section id="open-roles" className="relative z-10 mx-auto max-w-6xl px-6 pb-20 pt-24 sm:px-8 sm:pb-24 sm:pt-32">
             <div className="flex flex-col justify-between gap-4 border-b border-slate-900/12 pb-8 sm:flex-row sm:items-end">
-              <div>
-                <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
-                  <span className="h-[1px] w-8 bg-[#0097d9]" />
-                  Career opportunities
-                </span>
-                <h2 className="mt-3 font-display text-[clamp(1.85rem,3.6vw,3rem)] font-medium uppercase leading-[1.05] tracking-[-0.03em] text-[#0a0c10]">
-                  Find a role that <span className="not-italic text-[#0082bd]">fits your craft</span>
-                </h2>
-              </div>
+              <EditorialSectionHeading
+                eyebrow="Career opportunities"
+                lead="Find a role that"
+                tail="fits your craft"
+                headingClassName="mt-3 font-display text-[clamp(1.85rem,3.6vw,3rem)] font-medium uppercase leading-[1.05] tracking-[-0.03em] text-[#0a0c10]"
+              />
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">
                 {OPEN_ROLES.length} Open Positions
               </span>
@@ -343,16 +341,12 @@ export default function CareersPage() {
           {/* How to Apply */}
           <section className="relative z-10 border-y border-slate-900/10 bg-white/55 backdrop-blur-sm">
             <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 sm:px-8 sm:py-24 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
-                  <span className="h-[1px] w-8 bg-[#0097d9]" />
-                  How to apply
-                </span>
-                <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.65rem)] font-medium uppercase leading-[1.06] tracking-[-0.03em] text-[#0a0c10]">
-                  Introduce yourself and the role{' '}
-                  <span className="not-italic text-[#0082bd]">you have in mind</span>
-                </h2>
-              </div>
+              <EditorialSectionHeading
+                eyebrow="How to apply"
+                lead="Introduce yourself and the role"
+                tail="you have in mind"
+                className="lg:col-span-5"
+              />
 
               <div className="space-y-6 lg:col-span-7">
                 <p className="text-base leading-relaxed text-slate-600">
@@ -406,15 +400,12 @@ export default function CareersPage() {
 
           {/* Common Questions (Semantic Accessible Accordions + FAQPage Schema) */}
           <section className="relative z-10 mx-auto grid max-w-6xl gap-12 px-6 py-20 sm:px-8 sm:py-24 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
-                <span className="h-[1px] w-8 bg-[#0097d9]" />
-                Common questions
-              </span>
-              <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.65rem)] font-medium uppercase leading-[1.06] tracking-[-0.03em] text-[#0a0c10]">
-                A few things <span className="not-italic text-[#0082bd]">to clarify</span>
-              </h2>
-            </div>
+            <EditorialSectionHeading
+              eyebrow="Common questions"
+              lead="A few things"
+              tail="to clarify"
+              className="lg:col-span-5"
+            />
 
             <div className="divide-y divide-slate-900/12 border-y border-slate-900/12 lg:col-span-7">
               {CAREERS_FAQS.map((faq) => (
@@ -443,12 +434,14 @@ export default function CareersPage() {
               <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-3 font-mono text-[11px] font-light text-slate-400">+</span>
               <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-3 font-mono text-[11px] font-light text-slate-400">+</span>
 
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#007eb5]">
-                Career enquiries
-              </span>
-              <h2 className="mx-auto mt-4 max-w-2xl font-display text-[clamp(2rem,4.4vw,3.6rem)] font-medium uppercase leading-[1.01] tracking-[-0.03em] text-[#0a0c10]">
-                Thinking about your <span className="not-italic text-[#0082bd]">next role?</span>
-              </h2>
+              <EditorialSectionHeading
+                eyebrow="Career enquiries"
+                lead="Thinking about your"
+                tail="next role?"
+                centered
+                plainEyebrow
+                headingClassName="mx-auto mt-4 max-w-2xl font-display text-[clamp(2rem,4.4vw,3.6rem)] font-medium uppercase leading-[1.01] tracking-[-0.03em] text-[#0a0c10]"
+              />
               <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-slate-600">
                 Share your CV, portfolio or GitHub link and tell us which engineering challenge excites you most.
               </p>

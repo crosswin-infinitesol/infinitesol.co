@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight, MapPin, Phone } from 'lucide-react';
 import { EditorialPageTemplate } from '@/components/EditorialPageTemplate';
+import { EditorialSectionHeading } from '@/components/EditorialReveal';
 import { OFFICES } from '@/data/homepage';
 import { getCompanyPage } from '@/lib/pages';
 import { SITE_URL } from '@/lib/utils';
@@ -40,16 +41,11 @@ export default function ContactPage() {
       afterSections={
         <section className="relative z-10 mx-auto max-w-6xl px-6 pb-20 sm:px-8 sm:pb-24">
           <div className="border-t border-slate-900/10 pt-16">
-            <div>
-              <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
-                <span className="h-[1px] w-8 bg-[#0097d9]" />
-                Offices
-              </span>
-              <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.65rem)] font-medium uppercase leading-[1.06] tracking-[-0.03em] text-[#0a0c10]">
-                India &amp;{' '}
-                <span className="not-italic text-[#0082bd]">UAE offices</span>
-              </h2>
-            </div>
+            <EditorialSectionHeading
+              eyebrow="Offices"
+              lead="India &"
+              tail="UAE offices"
+            />
 
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               {OFFICES.map((office) => (

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight, MapPin, Phone } from 'lucide-react';
 import { EditorialPageTemplate } from '@/components/EditorialPageTemplate';
+import { EditorialSectionHeading } from '@/components/EditorialReveal';
 import { FOUNDERS, OFFICES } from '@/data/homepage';
 import { getCompanyPage } from '@/lib/pages';
 import { SITE_URL } from '@/lib/utils';
@@ -41,16 +42,12 @@ export default function AboutPage() {
         <div className="relative z-10 mx-auto max-w-6xl space-y-20 px-6 pb-20 sm:px-8 sm:pb-24">
           {/* Leadership / Founders */}
           <section className="grid gap-10 border-t border-slate-900/10 pt-16 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
-                <span className="h-[1px] w-8 bg-[#0097d9]" />
-                Leadership
-              </span>
-              <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.65rem)] font-medium uppercase leading-[1.06] tracking-[-0.03em] text-[#0a0c10]">
-                Founded by{' '}
-                <span className="not-italic text-[#0082bd]">hands-on leaders</span>
-              </h2>
-            </div>
+            <EditorialSectionHeading
+              eyebrow="Leadership"
+              lead="Founded by"
+              tail="hands-on leaders"
+              className="lg:col-span-5"
+            />
 
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
               {FOUNDERS.map((founder, idx) => (
@@ -93,16 +90,11 @@ export default function AboutPage() {
 
           {/* Offices across India & UAE */}
           <section className="border-t border-slate-900/10 pt-16">
-            <div>
-              <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
-                <span className="h-[1px] w-8 bg-[#0097d9]" />
-                Offices
-              </span>
-              <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.65rem)] font-medium uppercase leading-[1.06] tracking-[-0.03em] text-[#0a0c10]">
-                India &amp;{' '}
-                <span className="not-italic text-[#0082bd]">UAE locations</span>
-              </h2>
-            </div>
+            <EditorialSectionHeading
+              eyebrow="Offices"
+              lead="India &"
+              tail="UAE locations"
+            />
 
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               {OFFICES.map((office) => (

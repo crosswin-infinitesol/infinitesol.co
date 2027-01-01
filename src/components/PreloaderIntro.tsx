@@ -115,7 +115,7 @@ export function PreloaderIntro() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0097d9] opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0097d9]" />
               </span>
-              <span>FLIGHT-OS</span>
+              <span>ORBIT-OS</span>
             </span>
             <span className="text-[#5cc8f5]/90">{progress >= 100 ? 'ONLINE' : 'BOOTING'}</span>
           </motion.div>

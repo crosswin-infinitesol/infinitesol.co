@@ -8,6 +8,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { DELIVERY_STAGES } from '@/data/homepage';
 import { AI_SERVICE_PAGES } from '@/data/ai-pages';
 import { assetPath } from '@/lib/utils';
+import { RevealLine, useRevealOnView } from '@/components/EditorialReveal';
 import { useSceneStore } from '@/store/useSceneStore';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -112,6 +113,8 @@ const AMBIENT_NODES = [
 
 export function IntegrationsDeliverySection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const { ref: aiHeaderRef, visible: aiHeaderVisible } = useRevealOnView<HTMLDivElement>();
+  const { ref: devHeaderRef, visible: devHeaderVisible } = useRevealOnView<HTMLDivElement>();
   const runwayRef = useRef<HTMLDivElement>(null);
   const flipRefs = useRef<(HTMLDivElement | null)[]>([]);
   const sceneRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -339,18 +342,39 @@ export function IntegrationsDeliverySection() {
 
       {/* AI-Native Software Delivery — links directly to the 5 dedicated SEO pages */}
       <div className="relative z-10 mx-auto max-w-6xl px-6 pt-6 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div
+          ref={aiHeaderRef}
+          className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+        >
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#007eb5] sm:text-[11px] sm:tracking-[0.24em]">
-              <span className="h-[1px] w-8 bg-[#0097d9]" />
-              Modern AI Engineering
+              <span
+                className={`h-[1px] w-8 origin-left bg-[#0097d9] transition-transform duration-500 ease-out ${
+                  aiHeaderVisible ? 'scale-x-100' : 'scale-x-0'
+                }`}
+              />
+              <span
+                className={`transition-all duration-500 ease-out ${
+                  aiHeaderVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+                }`}
+              >
+                Modern AI Engineering
+              </span>
             </span>
             <h2 className="mt-5 font-display text-[clamp(2.25rem,8.4vw,3.85rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-[#0a0c10] sm:text-[clamp(2.2rem,4.6vw,3.85rem)] sm:leading-[1.02]">
-              AI-Native{' '}
-              <span className="not-italic text-[#0082bd]">Software Delivery</span>
+              <RevealLine visible={aiHeaderVisible} delayMs={60}>
+                AI-Native
+              </RevealLine>
+              <RevealLine visible={aiHeaderVisible} delayMs={170} className="not-italic text-[#0082bd]">
+                Software Delivery
+              </RevealLine>
             </h2>
           </div>
-          <p className="max-w-sm text-[15.5px] leading-[1.62] text-slate-600 sm:text-sm sm:leading-relaxed">
+          <p
+            className={`max-w-sm text-[15.5px] leading-[1.62] text-slate-600 transition-all duration-700 ease-out delay-150 sm:text-sm sm:leading-relaxed ${
+              aiHeaderVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+            }`}
+          >
             Contract-first specifications, disciplined AI-DLC delivery, and evaluated agentic workflows engineered for real production teams.
           </p>
         </div>
@@ -409,18 +433,39 @@ export function IntegrationsDeliverySection() {
           }
         >
           <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div
+              ref={devHeaderRef}
+              className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+            >
               <div className="max-w-xl">
                 <span className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#007eb5] sm:text-[11px] sm:tracking-[0.24em]">
-                  <span className="h-[1px] w-8 bg-[#0097d9]" />
-                  AI-driven development
+                  <span
+                    className={`h-[1px] w-8 origin-left bg-[#0097d9] transition-transform duration-500 ease-out ${
+                      devHeaderVisible ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
+                  <span
+                    className={`transition-all duration-500 ease-out ${
+                      devHeaderVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+                    }`}
+                  >
+                    AI-driven development
+                  </span>
                 </span>
                 <h2 className="mt-4 font-display text-[clamp(2.15rem,7.8vw,3.45rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-[#0a0c10] sm:text-[clamp(2.1rem,4.2vw,3.45rem)]">
-                  Built with AI.{' '}
-                  <span className="not-italic text-[#0082bd]">Guided by engineers.</span>
+                  <RevealLine visible={devHeaderVisible} delayMs={60}>
+                    Built with AI.
+                  </RevealLine>
+                  <RevealLine visible={devHeaderVisible} delayMs={170} className="not-italic text-[#0082bd]">
+                    Guided by engineers.
+                  </RevealLine>
                 </h2>
               </div>
-              <p className="max-w-sm text-[15.5px] leading-[1.62] text-slate-600 sm:text-sm sm:leading-relaxed">
+              <p
+                className={`max-w-sm text-[15.5px] leading-[1.62] text-slate-600 transition-all duration-700 ease-out delay-150 sm:text-sm sm:leading-relaxed ${
+                  devHeaderVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+                }`}
+              >
                 AI accelerates discovery, specs, coding and verification across every cycle — while engineers stay accountable for architecture, security and release decisions.
               </p>
             </div>

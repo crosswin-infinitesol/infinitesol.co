@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { INDUSTRIES } from '@/data/homepage';
+import { EditorialSectionHeading } from '@/components/EditorialReveal';
 import { useSceneStore } from '@/store/useSceneStore';
 import { assetPath } from '@/lib/utils';
 
@@ -111,13 +112,12 @@ export function IndustriesScrollGallery() {
         className="relative z-10 w-full py-20"
       >
         <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
-          <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
-            <span className="h-[1px] w-8 bg-[#0097d9]" />
-            Sector solutions
-          </span>
-          <h2 className="mt-2 font-display text-[clamp(1.85rem,3.6vw,3.15rem)] font-medium uppercase leading-[1.04] tracking-[-0.03em] text-[#0a0c10]">
-            Select your <span className="not-italic text-[#0082bd]">industry</span>
-          </h2>
+          <EditorialSectionHeading
+            eyebrow="Sector solutions"
+            lead="Select your"
+            tail="industry"
+            headingClassName="mt-2 font-display text-[clamp(1.85rem,3.6vw,3.15rem)] font-medium uppercase leading-[1.04] tracking-[-0.03em] text-[#0a0c10]"
+          />
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {INDUSTRIES.map((ind) => (
               <Link
@@ -165,15 +165,13 @@ export function IndustriesScrollGallery() {
         {/* Section Header + Live Progress Bar (visible on both mobile & desktop) */}
         <div className="mx-auto w-full max-w-6xl shrink-0 px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-3 sm:gap-4 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#007eb5] sm:text-[11px]">
-                <span className="h-[1px] w-7 bg-[#0097d9] sm:w-8" />
-                Sector solutions
-              </span>
-              <h2 className="mt-1.5 font-display text-[clamp(1.75rem,3.6vw,3.15rem)] font-medium uppercase leading-[1.04] tracking-[-0.03em] text-[#0a0c10] sm:mt-2">
-                Select your <span className="not-italic text-[#0082bd]">industry</span>
-              </h2>
-            </div>
+            <EditorialSectionHeading
+              eyebrow="Sector solutions"
+              lead="Select your"
+              tail="industry"
+              className="max-w-2xl"
+              headingClassName="mt-1.5 font-display text-[clamp(1.75rem,3.6vw,3.15rem)] font-medium uppercase leading-[1.04] tracking-[-0.03em] text-[#0a0c10] sm:mt-2"
+            />
 
             <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-end lg:gap-2">
               <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.18em] text-slate-500 sm:text-[10px] sm:tracking-[0.2em]">

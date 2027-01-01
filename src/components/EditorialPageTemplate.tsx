@@ -9,6 +9,7 @@ import { CipherText } from '@/components/CipherText';
 import { BrandText } from '@/components/BrandText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
 import { CornerSpaceAtmosphere } from '@/components/CornerSpaceAtmosphere';
+import { EditorialSectionHeading } from '@/components/EditorialReveal';
 import {
   cleanCopy,
   extractFaqs,
@@ -408,22 +409,12 @@ export function EditorialPageTemplate({
                 >
                   {isFaqSection ? (
                     <div className="grid gap-10 lg:grid-cols-12">
-                      <div className="lg:col-span-5">
-                        {eyebrow && (
-                          <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
-                            <span className="h-[1px] w-8 bg-[#0097d9]" />
-                            {eyebrow}
-                          </span>
-                        )}
-                        {sec.heading && (
-                          <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.65rem)] font-medium uppercase leading-[1.06] tracking-[-0.03em] text-[#0a0c10]">
-                            {heading.lead}{' '}
-                            {heading.tail && (
-                              <span className="not-italic text-[#0082bd]">{heading.tail}</span>
-                            )}
-                          </h2>
-                        )}
-                      </div>
+                      <EditorialSectionHeading
+                        eyebrow={eyebrow}
+                        lead={sec.heading ? heading.lead : ''}
+                        tail={sec.heading && heading.tail ? heading.tail : undefined}
+                        className="lg:col-span-5"
+                      />
 
                       <div className="divide-y divide-slate-900/12 border-y border-slate-900/12 lg:col-span-7">
                         {units.map((u, uIdx) =>
@@ -449,22 +440,13 @@ export function EditorialPageTemplate({
                     </div>
                   ) : isCardSection ? (
                     <div>
-                      <div className="max-w-2xl">
-                        {eyebrow && (
-                          <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
-                            <span className="h-[1px] w-8 bg-[#0097d9]" />
-                            {eyebrow}
-                          </span>
-                        )}
-                        {sec.heading && (
-                          <h2 className="mt-3 font-display text-[clamp(1.85rem,3.4vw,2.85rem)] font-medium uppercase leading-[1.05] tracking-[-0.03em] text-[#0a0c10]">
-                            {heading.lead}{' '}
-                            {heading.tail && (
-                              <span className="not-italic text-[#0082bd]">{heading.tail}</span>
-                            )}
-                          </h2>
-                        )}
-                      </div>
+                      <EditorialSectionHeading
+                        eyebrow={eyebrow}
+                        lead={sec.heading ? heading.lead : ''}
+                        tail={sec.heading && heading.tail ? heading.tail : undefined}
+                        className="max-w-2xl"
+                        headingClassName="mt-3 font-display text-[clamp(1.85rem,3.4vw,2.85rem)] font-medium uppercase leading-[1.05] tracking-[-0.03em] text-[#0a0c10]"
+                      />
 
                       <div className="mt-10 space-y-6">
                         {units.map((u, uIdx) => {
@@ -523,22 +505,12 @@ export function EditorialPageTemplate({
                     </div>
                   ) : (
                     <div className="grid gap-10 lg:grid-cols-12">
-                      <div className="lg:col-span-5">
-                        {eyebrow && (
-                          <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
-                            <span className="h-[1px] w-8 bg-[#0097d9]" />
-                            {eyebrow}
-                          </span>
-                        )}
-                        {sec.heading && (
-                          <h2 className="mt-3 font-display text-[clamp(1.75rem,3.2vw,2.65rem)] font-medium uppercase leading-[1.06] tracking-[-0.03em] text-[#0a0c10]">
-                            {heading.lead}{' '}
-                            {heading.tail && (
-                              <span className="not-italic text-[#0082bd]">{heading.tail}</span>
-                            )}
-                          </h2>
-                        )}
-                      </div>
+                      <EditorialSectionHeading
+                        eyebrow={eyebrow}
+                        lead={sec.heading ? heading.lead : ''}
+                        tail={sec.heading && heading.tail ? heading.tail : undefined}
+                        className="lg:col-span-5"
+                      />
 
                       <div className="space-y-4 lg:col-span-7">
                         {units.map((u, uIdx) => {
@@ -598,15 +570,11 @@ export function EditorialPageTemplate({
           {relatedLinks.length > 0 && (
             <section className="relative z-10 mx-auto max-w-6xl border-t border-slate-900/10 px-6 py-16 sm:px-8">
               <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                <div>
-                  <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
-                    <span className="h-[1px] w-8 bg-[#0097d9]" />
-                    {relatedEyebrow}
-                  </span>
-                  <h2 className="mt-2 font-display text-2xl font-medium uppercase tracking-[-0.025em] text-[#0a0c10] sm:text-3xl">
-                    <BrandText text={relatedTitle} />
-                  </h2>
-                </div>
+                <EditorialSectionHeading
+                  eyebrow={relatedEyebrow}
+                  lead={<BrandText text={relatedTitle} />}
+                  headingClassName="mt-2 font-display text-2xl font-medium uppercase tracking-[-0.025em] text-[#0a0c10] sm:text-3xl"
+                />
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {relatedLinks.map((link) => (
@@ -644,13 +612,14 @@ export function EditorialPageTemplate({
               <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-3 font-mono text-[11px] font-light text-slate-400">+</span>
               <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-3 font-mono text-[11px] font-light text-slate-400">+</span>
 
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-[#007eb5]">
-                Start a conversation
-              </span>
-              <h2 className="mx-auto mt-4 max-w-2xl font-display text-[clamp(1.95rem,4.1vw,3.3rem)] font-medium uppercase leading-[1.02] tracking-[-0.03em] text-[#0a0c10]">
-                Ready to plan your{' '}
-                <span className="not-italic text-[#0082bd]">next build?</span>
-              </h2>
+              <EditorialSectionHeading
+                eyebrow="Start a conversation"
+                lead="Ready to plan your"
+                tail="next build?"
+                centered
+                plainEyebrow
+                headingClassName="mx-auto mt-4 max-w-2xl font-display text-[clamp(1.95rem,4.1vw,3.3rem)] font-medium uppercase leading-[1.02] tracking-[-0.03em] text-[#0a0c10]"
+              />
               <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-slate-600">
                 Share a rough outline of your process, system constraints, or product idea. We will map the first practical step together.
               </p>

@@ -8,6 +8,7 @@ import { ArrowUpRight, Mail, MessageSquare, Plus } from 'lucide-react';
 import { HOME_FAQS, INTEGRATIONS, OFFICES, TECH_CATEGORIES } from '@/data/homepage';
 import { useSceneStore } from '@/store/useSceneStore';
 import { MagneticButton } from '@/components/MagneticButton';
+import { RevealLine, useRevealOnView } from '@/components/EditorialReveal';
 import { assetPath, CONTACT_EMAIL, WHATSAPP_URL } from '@/lib/utils';
 
 const LOWER_ORBIT_NODES = [
@@ -50,6 +51,9 @@ const SKILL_ROUTES: Record<string, string> = {
 
 export function StackCTASection() {
   const [activeTab, setActiveTab] = useState(TECH_CATEGORIES[0].id);
+  const { ref: stackHeaderRef, visible: stackVisible } = useRevealOnView<HTMLDivElement>();
+  const { ref: toolsHeaderRef, visible: toolsVisible } = useRevealOnView<HTMLDivElement>();
+  const { ref: faqHeaderRef, visible: faqVisible } = useRevealOnView<HTMLDivElement>();
   const setBriefOpen = useSceneStore((s) => s.setBriefOpen);
   const setCursorLabel = useSceneStore((s) => s.setCursorLabel);
 
@@ -125,16 +129,34 @@ export function StackCTASection() {
         <div className="mb-16 h-px w-full bg-slate-900/10" />
 
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
+          <div ref={stackHeaderRef} className="max-w-2xl">
             <span className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#007eb5] sm:text-[11px] sm:tracking-[0.24em]">
-              <span className="h-[1px] w-8 bg-[#0097d9]" />
-              Engineering Capabilities
+              <span
+                className={`h-[1px] w-8 origin-left bg-[#0097d9] transition-transform duration-500 ease-out ${
+                  stackVisible ? 'scale-x-100' : 'scale-x-0'
+                }`}
+              />
+              <span
+                className={`transition-all duration-500 ease-out ${
+                  stackVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+                }`}
+              >
+                Engineering Capabilities
+              </span>
             </span>
             <h2 className="mt-4 font-display text-[clamp(2.25rem,8.4vw,3.95rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-[#0a0c10] sm:text-[clamp(2.2rem,4.6vw,3.95rem)] sm:leading-[1.02]">
-              Technology with{' '}
-              <span className="not-italic text-[#0082bd]">a purpose</span>
+              <RevealLine visible={stackVisible} delayMs={60}>
+                Technology with
+              </RevealLine>
+              <RevealLine visible={stackVisible} delayMs={170} className="not-italic text-[#0082bd]">
+                a purpose
+              </RevealLine>
             </h2>
-            <p className="mt-4 text-[16px] leading-[1.65] text-slate-600 sm:text-base sm:leading-relaxed">
+            <p
+              className={`mt-4 text-[16px] leading-[1.65] text-slate-600 transition-all duration-700 ease-out delay-200 sm:text-base sm:leading-relaxed ${
+                stackVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+              }`}
+            >
               Choose a skill to explore how it fits your project. The right stack starts with your users, existing systems and the way the software needs to operate.
             </p>
           </div>
@@ -224,16 +246,34 @@ export function StackCTASection() {
       {/* Enterprise Integrations — swapped cleanly into the lower light dock (full-bleed marquee) */}
       <div id="integrations" className="relative z-10 mt-24 border-t border-slate-900/10 pt-20 sm:mt-28 sm:pt-24">
         <div className="mx-auto max-w-6xl px-6 sm:px-8">
-          <div className="max-w-2xl">
+          <div ref={toolsHeaderRef} className="max-w-2xl">
             <span className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#007eb5] sm:text-[11px] sm:tracking-[0.24em]">
-              <span className="h-[1px] w-8 bg-[#0097d9]" />
-              Enterprise Integrations
+              <span
+                className={`h-[1px] w-8 origin-left bg-[#0097d9] transition-transform duration-500 ease-out ${
+                  toolsVisible ? 'scale-x-100' : 'scale-x-0'
+                }`}
+              />
+              <span
+                className={`transition-all duration-500 ease-out ${
+                  toolsVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+                }`}
+              >
+                Enterprise Integrations
+              </span>
             </span>
             <h2 className="mt-5 font-display text-[clamp(2.15rem,8vw,3.35rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-[#0a0c10] sm:text-[clamp(2rem,4.1vw,3.35rem)]">
-              Work with the tools{' '}
-              <span className="not-italic text-[#0082bd]">you already use</span>
+              <RevealLine visible={toolsVisible} delayMs={60}>
+                Work with the tools
+              </RevealLine>
+              <RevealLine visible={toolsVisible} delayMs={170} className="not-italic text-[#0082bd]">
+                you already use
+              </RevealLine>
             </h2>
-            <p className="mt-4 text-[16px] leading-[1.65] text-slate-600 sm:text-base sm:leading-relaxed">
+            <p
+              className={`mt-4 text-[16px] leading-[1.65] text-slate-600 transition-all duration-700 ease-out delay-200 sm:text-base sm:leading-relaxed ${
+                toolsVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+              }`}
+            >
               A new workflow often needs information from an existing system. We review vendor APIs, permissions and data requirements before agreeing what a connection should do.
             </p>
           </div>
@@ -304,16 +344,34 @@ export function StackCTASection() {
           id="faq"
           className="mt-24 grid gap-10 border-t border-slate-900/10 pt-20 sm:mt-28 sm:pt-24 lg:grid-cols-12"
         >
-          <div className="lg:col-span-5">
+          <div ref={faqHeaderRef} className="lg:col-span-5">
             <span className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#007eb5] sm:text-[11px] sm:tracking-[0.24em]">
-              <span className="h-[1px] w-8 bg-[#0097d9]" />
-              Common questions
+              <span
+                className={`h-[1px] w-8 origin-left bg-[#0097d9] transition-transform duration-500 ease-out ${
+                  faqVisible ? 'scale-x-100' : 'scale-x-0'
+                }`}
+              />
+              <span
+                className={`transition-all duration-500 ease-out ${
+                  faqVisible ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+                }`}
+              >
+                Common questions
+              </span>
             </span>
             <h2 className="mt-4 font-display text-[clamp(2rem,7.2vw,2.75rem)] font-medium uppercase leading-[1.05] tracking-[-0.03em] text-[#0a0c10] sm:text-[clamp(1.85rem,3.4vw,2.75rem)]">
-              Quick answers{' '}
-              <span className="not-italic text-[#0082bd]">before you reach out</span>
+              <RevealLine visible={faqVisible} delayMs={60}>
+                Quick answers
+              </RevealLine>
+              <RevealLine visible={faqVisible} delayMs={170} className="not-italic text-[#0082bd]">
+                before you reach out
+              </RevealLine>
             </h2>
-            <p className="mt-4 max-w-sm text-[15.5px] leading-[1.62] text-slate-600 sm:text-sm sm:leading-relaxed">
+            <p
+              className={`mt-4 max-w-sm text-[15.5px] leading-[1.62] text-slate-600 transition-all duration-700 ease-out delay-200 sm:text-sm sm:leading-relaxed ${
+                faqVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+              }`}
+            >
               Clear facts on what we build, how our AI-driven engineering workflow runs, and where our teams operate.
             </p>
           </div>
