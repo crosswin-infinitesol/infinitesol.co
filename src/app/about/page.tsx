@@ -35,7 +35,7 @@ export default function AboutPage() {
         { name: 'Home', href: '/' },
         { name: 'About', href: '/about' },
       ]}
-      heroImage="/images/page-about.jpg"
+      heroImage="/images/page-about.webp"
       emailSubject="Introduction to InfiniteSol"
       primaryCtaLabel="Talk to our team"
       afterSections={

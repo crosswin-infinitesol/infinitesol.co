@@ -7,9 +7,9 @@ import * as THREE from 'three';
 
 const GALLERY_ITEMS = [
   { img: '/images/industry-logistics.jpg', pos: [2.6, 0.7, 2.2] as [number, number, number], rotY: -0.52, color: '#22f0d8' },
-  { img: '/images/industry-healthtech.jpg', pos: [4.0, 0.4, -0.8] as [number, number, number], rotY: -0.68, color: '#3bc9f5' },
+  { img: '/images/industry-healthtech.webp', pos: [4.0, 0.4, -0.8] as [number, number, number], rotY: -0.68, color: '#3bc9f5' },
   { img: '/images/industry-ecommerce.jpg', pos: [2.4, 0.85, -3.6] as [number, number, number], rotY: -0.45, color: '#ff7a45' },
-  { img: '/images/industry-fintech.jpg', pos: [-3.9, 0.65, -2.0] as [number, number, number], rotY: 0.62, color: '#6e56ff' },
+  { img: '/images/industry-fintech.webp', pos: [-3.9, 0.65, -2.0] as [number, number, number], rotY: 0.62, color: '#6e56ff' },
   { img: '/images/industry-edtech.jpg', pos: [-4.2, 0.5, 1.8] as [number, number, number], rotY: 0.65, color: '#c084fc' },
   { img: '/images/industry-telecom.jpg', pos: [0.4, 1.85, -5.6] as [number, number, number], rotY: -0.05, color: '#8e7aff' },
 ];

@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
         { name: 'Home', href: '/' },
         { name: 'Privacy Policy', href: '/privacy-policy' },
       ]}
-      heroImage="/images/page-privacy.jpg"
+      heroImage="/images/page-privacy.webp"
       emailSubject="Privacy request"
       primaryCtaLabel="Email privacy enquiry"
       relatedEyebrow="Legal & company"

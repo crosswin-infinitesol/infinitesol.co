@@ -30,8 +30,8 @@ interface ExtractedPagesData {
 const DATA = rawPages as unknown as ExtractedPagesData;
 
 export const INDUSTRY_IMAGES: Record<string, string> = {
-  fintech: '/images/industry-fintech.jpg',
-  healthtech: '/images/industry-healthtech.jpg',
+  fintech: '/images/industry-fintech.webp',
+  healthtech: '/images/industry-healthtech.webp',
   edtech: '/images/industry-edtech.jpg',
   ecommerce: '/images/industry-ecommerce.jpg',
   logistics: '/images/industry-logistics.jpg',

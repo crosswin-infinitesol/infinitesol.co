@@ -5,12 +5,12 @@ import { scrollTelemetry } from '@/store/useSceneStore';
 import { WORLD_BEATS } from '@/data/worlds';
 
 const WORLD_IMAGES = [
-  { src: '/images/world-01-hq.jpg', origin: '62% 48%', pos: '50% 50%', alt: 'Sunlit Dubai glass technology headquarters' },
-  { src: '/images/world-02-systems.jpg', origin: '64% 46%', pos: '50% 50%', alt: 'Bright minimalist engineering campus atrium' },
-  { src: '/images/world-03-product.jpg', origin: '36% 52%', pos: '50% 50%', alt: 'Sunlit product design studio desk with laptop and phone' },
-  { src: '/images/world-04-industries.jpg', origin: '58% 45%', pos: '50% 50%', alt: 'Daytime aerial skyline over turquoise waterfront' },
-  { src: '/images/world-05-ai.jpg', origin: '64% 48%', pos: '50% 50%', alt: 'High-key macro optical AI silicon processor wafer' },
-  { src: '/images/world-06-global.jpg', origin: '50% 62%', pos: '50% 72%', alt: 'Daylight orbital Earth horizon over turquoise sea' },
+  { src: '/images/world-01-hq.webp', origin: '62% 48%', pos: '50% 50%', alt: 'Sunlit Dubai glass technology headquarters' },
+  { src: '/images/world-02-systems.webp', origin: '64% 46%', pos: '50% 50%', alt: 'Bright minimalist engineering campus atrium' },
+  { src: '/images/world-03-product.webp', origin: '36% 52%', pos: '50% 50%', alt: 'Sunlit product design studio desk with laptop and phone' },
+  { src: '/images/world-04-industries.webp', origin: '58% 45%', pos: '50% 50%', alt: 'Daytime aerial skyline over turquoise waterfront' },
+  { src: '/images/world-05-ai.webp', origin: '64% 48%', pos: '50% 50%', alt: 'High-key macro optical AI silicon processor wafer' },
+  { src: '/images/world-06-global.webp', origin: '50% 62%', pos: '50% 72%', alt: 'Daylight orbital Earth horizon over turquoise sea' },
 ];
 
 function clamp(x: number, a = 0, b = 1) {

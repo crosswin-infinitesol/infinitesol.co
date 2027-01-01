@@ -32,7 +32,7 @@ export default function TermsConditionsPage() {
         { name: 'Home', href: '/' },
         { name: 'Terms & Conditions', href: '/terms-conditions' },
       ]}
-      heroImage="/images/page-terms.jpg"
+      heroImage="/images/page-terms.webp"
       emailSubject="Terms enquiry"
       primaryCtaLabel="Contact InfiniteSol"
       relatedEyebrow="Legal & company"

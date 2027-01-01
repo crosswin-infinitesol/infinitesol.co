@@ -135,7 +135,7 @@ export default function CareersPage() {
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={assetPath('/images/page-careers.jpg')}
+              src={assetPath('/images/page-careers.webp')}
               alt=""
               loading="eager"
               decoding="sync"

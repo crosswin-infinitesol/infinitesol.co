@@ -43,16 +43,16 @@ export async function generateMetadata({
 
 function pickHeroImage(category: string, kind: 'service' | 'hire') {
   if (kind === 'hire') {
-    if (category === 'AI & Data') return '/images/hire-ai-data.jpg';
-    if (category === 'Mobile') return '/images/hire-mobile.jpg';
-    if (category === 'Cloud & APIs') return '/images/hire-cloud-api.jpg';
-    return '/images/hire-web.jpg';
+    if (category === 'AI & Data') return '/images/hire-ai-data.webp';
+    if (category === 'Mobile') return '/images/hire-mobile.webp';
+    if (category === 'Cloud & APIs') return '/images/hire-cloud-api.webp';
+    return '/images/hire-web.webp';
   }
   if (category === 'AI & Data') return '/images/orbit-05-ai.webp';
   if (category === 'Design & Web' || category === 'Mobile & Apps') return '/images/orbit-03-products.webp';
-  if (category === 'Growth') return '/images/page-industries.jpg';
+  if (category === 'Growth') return '/images/page-industries.webp';
   if (category === 'Cloud & Ops') return '/images/orbit-02-systems.webp';
-  return '/images/page-services.jpg';
+  return '/images/page-services.webp';
 }
 
 export default async function ServiceDetailPage({

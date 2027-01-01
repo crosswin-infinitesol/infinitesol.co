@@ -32,7 +32,7 @@ export default function WhyChoosePage() {
         { name: 'Home', href: '/' },
         { name: 'Why Choose InfiniteSol', href: '/why-choose-infinitesol' },
       ]}
-      heroImage="/images/page-why-choose.jpg"
+      heroImage="/images/page-why-choose.webp"
       emailSubject="Project enquiry"
       primaryCtaLabel="Start a conversation"
       relatedEyebrow="Explore further"

@@ -60,7 +60,7 @@ export function AlienScrollHost() {
         /* Static fallback image (our gorgeous high-key AI silicon wafer) for reduced motion */
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src="/images/world-05-ai.jpg"
+          src="/images/world-05-ai.webp"
           alt=""
           className="h-full w-full object-cover opacity-85"
         />

@@ -35,7 +35,7 @@ export default function ContactPage() {
         { name: 'Home', href: '/' },
         { name: 'Contact', href: '/contact' },
       ]}
-      heroImage="/images/page-contact.jpg"
+      heroImage="/images/page-contact.webp"
       emailSubject="Project enquiry"
       primaryCtaLabel="Email info@infinitesol.co"
       afterSections={

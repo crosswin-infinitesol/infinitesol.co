@@ -271,7 +271,7 @@ export const INDUSTRIES: IndustryItem[] = [
     shortTitle: 'HealthTech',
     description:
       'Connect patient journeys, care-team workflows and information access with the right privacy and access requirements.',
-    image: '/images/industry-healthtech.jpg',
+    image: '/images/industry-healthtech.webp',
     accent: '#3BC9F5',
     highlights: ['Patient journeys', 'Care-team portals', 'Role-based privacy'],
     drawer: {
@@ -321,7 +321,7 @@ export const INDUSTRIES: IndustryItem[] = [
     shortTitle: 'FinTech',
     description:
       'Shape financial applications around secure access, clear customer journeys and dependable service workflows.',
-    image: '/images/industry-fintech.jpg',
+    image: '/images/industry-fintech.webp',
     accent: '#6E56FF',
     highlights: ['Secure onboarding', 'Payment workflows', 'Audit & anomaly alerts'],
     drawer: {
