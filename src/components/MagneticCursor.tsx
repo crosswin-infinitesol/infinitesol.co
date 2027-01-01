@@ -45,6 +45,27 @@ export function MagneticCursor() {
       }
     };
 
+    const loop = () => {
+      raf = 0;
+      const dx = mouseX - ringX;
+      const dy = mouseY - ringY;
+      if (Math.abs(dx) < 0.08 && Math.abs(dy) < 0.08) {
+        ringX = mouseX;
+        ringY = mouseY;
+      } else {
+        ringX += dx * 0.14;
+        ringY += dy * 0.14;
+        raf = requestAnimationFrame(loop);
+      }
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0) translate(-50%, -50%)`;
+      }
+    };
+
+    const wakeLoop = () => {
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+
     const onMove = (e: PointerEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
@@ -56,6 +77,7 @@ export function MagneticCursor() {
         dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
       }
       checkSurface(mouseY);
+      wakeLoop();
     };
     const onScroll = () => checkSurface(mouseY);
     const onLeave = () => {
@@ -73,22 +95,12 @@ export function MagneticCursor() {
       }
     };
 
-    const loop = () => {
-      ringX += (mouseX - ringX) * 0.14;
-      ringY += (mouseY - ringY) * 0.14;
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-      }
-      raf = requestAnimationFrame(loop);
-    };
-
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('popstate', onPopOrBlur);
     window.addEventListener('blur', onPopOrBlur);
     document.addEventListener('click', onLinkClick, true);
     document.addEventListener('mouseleave', onLeave);
-    raf = requestAnimationFrame(loop);
 
     return () => {
       window.removeEventListener('pointermove', onMove);
@@ -97,7 +109,7 @@ export function MagneticCursor() {
       window.removeEventListener('blur', onPopOrBlur);
       document.removeEventListener('click', onLinkClick, true);
       document.removeEventListener('mouseleave', onLeave);
-      cancelAnimationFrame(raf);
+      if (raf) cancelAnimationFrame(raf);
       setCursorLabel('');
     };
   }, [setCursorLabel]);

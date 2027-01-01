@@ -20,23 +20,32 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     // On touch/mobile devices (and reduced motion), let the browser's native
     // 120Hz hardware compositor own momentum scroll without JS interception.
     if (mq.matches || isTouch) {
+      let cachedMaxDoc = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      let cachedStageMax = 1;
+      const syncMetrics = () => {
+        cachedMaxDoc = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const stage = document.getElementById('flight-stage');
+        cachedStageMax = stage ? Math.max(1, stage.offsetHeight - window.innerHeight) : 1;
+      };
       const onScrollNative = () => {
-        const doc = document.documentElement;
-        const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-        scrollTelemetry.targetProgress = window.scrollY / max;
-        scrollTelemetry.progress = window.scrollY / max;
+        scrollTelemetry.targetProgress = window.scrollY / cachedMaxDoc;
+        scrollTelemetry.progress = window.scrollY / cachedMaxDoc;
         const stage = document.getElementById('flight-stage');
         if (stage) {
           const rect = stage.getBoundingClientRect();
-          const maxScroll = Math.max(1, stage.offsetHeight - window.innerHeight);
-          const ratio = Math.min(1, Math.max(0, -rect.top / maxScroll));
+          const ratio = Math.min(1, Math.max(0, -rect.top / cachedStageMax));
           scrollTelemetry.targetFlightProgress = ratio;
           scrollTelemetry.flightProgress = ratio;
         }
       };
+      syncMetrics();
       onScrollNative();
+      window.addEventListener('resize', syncMetrics, { passive: true });
       window.addEventListener('scroll', onScrollNative, { passive: true });
-      return () => window.removeEventListener('scroll', onScrollNative);
+      return () => {
+        window.removeEventListener('resize', syncMetrics);
+        window.removeEventListener('scroll', onScrollNative);
+      };
     }
 
     const lenis = new Lenis({
@@ -48,14 +57,21 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     lenisRef.current = lenis;
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
+    let cachedStageMax = 1;
+    const syncStageMetrics = () => {
+      const stage = document.getElementById('flight-stage');
+      cachedStageMax = stage ? Math.max(1, stage.offsetHeight - window.innerHeight) : 1;
+    };
+    syncStageMetrics();
+    window.addEventListener('resize', syncStageMetrics, { passive: true });
+
     if (!window.location.hash) {
       const restoreY = (window as unknown as { __restoreScrollY?: number | null }).__restoreScrollY;
       if (typeof restoreY === 'number' && restoreY > 0) {
         lenis.scrollTo(restoreY, { immediate: true, force: true });
         const stage = document.getElementById('flight-stage');
         if (stage) {
-          const maxScroll = Math.max(1, stage.offsetHeight - window.innerHeight);
-          const ratio = Math.min(1, Math.max(0, (restoreY - stage.offsetTop) / maxScroll));
+          const ratio = Math.min(1, Math.max(0, (restoreY - stage.offsetTop) / cachedStageMax));
           scrollTelemetry.flightProgress = ratio;
           scrollTelemetry.targetFlightProgress = ratio;
         }
@@ -76,8 +92,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       const stage = document.getElementById('flight-stage');
       if (stage) {
         const rect = stage.getBoundingClientRect();
-        const maxScroll = Math.max(1, stage.offsetHeight - window.innerHeight);
-        scrollTelemetry.targetFlightProgress = Math.min(1, Math.max(0, -rect.top / maxScroll));
+        scrollTelemetry.targetFlightProgress = Math.min(1, Math.max(0, -rect.top / cachedStageMax));
       }
     });
 
@@ -85,9 +100,10 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       lenis.raf(time * 1000);
     };
     gsap.ticker.add(onTick);
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(500, 33);
 
     return () => {
+      window.removeEventListener('resize', syncStageMetrics);
       gsap.ticker.remove(onTick);
       lenis.destroy();
       lenisRef.current = null;

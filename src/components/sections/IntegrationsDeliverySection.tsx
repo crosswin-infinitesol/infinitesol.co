@@ -180,44 +180,87 @@ export function IntegrationsDeliverySection() {
     }
 
     let raf = 0;
+    let cachedMaxScroll = 1;
+    let lastWave = '';
+    const lastCardTransform = DELIVERY_STAGES.map(() => '');
     const smoothT = DELIVERY_STAGES.map(() => 0);
 
-    const tick = () => {
+    const syncRunwaySize = () => {
       const runway = runwayRef.current;
       if (runway) {
-        const rect = runway.getBoundingClientRect();
-        const maxScroll = Math.max(1, runway.offsetHeight - window.innerHeight);
-        const p = clamp(-rect.top / maxScroll, 0, 1);
+        cachedMaxScroll = Math.max(1, runway.offsetHeight - window.innerHeight);
+      }
+    };
+    syncRunwaySize();
 
-        let totalReveal = 0;
-        DELIVERY_STAGES.forEach((_, idx) => {
-          const el = flipRefs.current[idx];
-          if (!el) return;
-          const [start, end] = FLIP_WINDOWS[idx];
-          const targetT = smoothstep((p - start) / (end - start));
+    const tick = () => {
+      raf = 0;
+      const runway = runwayRef.current;
+      if (!runway) return;
 
-          smoothT[idx] += (targetT - smoothT[idx]) * 0.22;
-          const t = Math.abs(targetT - smoothT[idx]) < 0.002 ? targetT : smoothT[idx];
-          totalReveal += t;
+      const rect = runway.getBoundingClientRect();
+      const p = clamp(-rect.top / cachedMaxScroll, 0, 1);
 
-          const deg = (1 - t) * 180;
-          const liftY = -Math.sin(t * Math.PI) * 14;
-          const scale = 1 + Math.sin(t * Math.PI) * 0.03;
-          el.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) rotateY(${deg.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-        });
+      let totalReveal = 0;
+      let needsAnotherFrame = false;
 
-        // Smoothly draw the sweeping orbital wave ribbon behind cards as 01 -> 05 reveal
-        if (wavePathRef.current) {
-          const ribbonProgress = clamp(totalReveal / DELIVERY_STAGES.length, 0, 1);
-          wavePathRef.current.style.strokeDashoffset = (1 - ribbonProgress).toFixed(4);
+      DELIVERY_STAGES.forEach((_, idx) => {
+        const el = flipRefs.current[idx];
+        if (!el) return;
+        const [start, end] = FLIP_WINDOWS[idx];
+        const targetT = smoothstep((p - start) / (end - start));
+
+        const diff = targetT - smoothT[idx];
+        if (Math.abs(diff) < 0.002) {
+          smoothT[idx] = targetT;
+        } else {
+          smoothT[idx] += diff * 0.22;
+          needsAnotherFrame = true;
+        }
+        const t = smoothT[idx];
+        totalReveal += t;
+
+        const deg = (1 - t) * 180;
+        const liftY = -Math.sin(t * Math.PI) * 14;
+        const scale = 1 + Math.sin(t * Math.PI) * 0.03;
+        const nextTransform = `translate3d(0, ${liftY.toFixed(1)}px, 0) rotateY(${deg.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        if (nextTransform !== lastCardTransform[idx]) {
+          lastCardTransform[idx] = nextTransform;
+          el.style.transform = nextTransform;
+        }
+      });
+
+      // Smoothly draw the sweeping orbital wave ribbon behind cards as 01 -> 05 reveal
+      if (wavePathRef.current) {
+        const ribbonProgress = clamp(totalReveal / DELIVERY_STAGES.length, 0, 1);
+        const nextDash = (1 - ribbonProgress).toFixed(4);
+        if (nextDash !== lastWave) {
+          lastWave = nextDash;
+          wavePathRef.current.style.strokeDashoffset = nextDash;
         }
       }
 
-      raf = requestAnimationFrame(tick);
+      if (needsAnotherFrame) {
+        raf = requestAnimationFrame(tick);
+      }
     };
 
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const onResize = () => {
+      syncRunwaySize();
+      wake();
+    };
+
+    tick();
+    window.addEventListener('scroll', wake, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', wake);
+      window.removeEventListener('resize', onResize);
+    };
   }, [isDesktop, reducedMotion]);
 
   // Mobile (< 1024px): natural one-by-one 3D flip as each card enters view (no sticky pin).
@@ -259,10 +302,10 @@ export function IntegrationsDeliverySection() {
       {/* Sunlit orbital station backdrop: rotating orbital rings & live satellite nodes */}
       <div aria-hidden="true" className="orbital-entry pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="absolute left-1/2 top-[8%] h-[560px] w-[960px] -translate-x-1/2 rounded-full opacity-75 blur-[110px]"
+          className="absolute left-1/2 top-[2%] h-[680px] w-[1120px] -translate-x-1/2 rounded-full"
           style={{
             background:
-              'radial-gradient(circle, rgba(0,151,217,0.12) 0%, rgba(186,230,253,0.18) 38%, rgba(255,255,255,0) 72%)',
+              'radial-gradient(closest-side, rgba(0,151,217,0.11) 0%, rgba(186,230,253,0.16) 40%, rgba(255,255,255,0) 100%)',
           }}
         />
 
@@ -392,7 +435,7 @@ export function IntegrationsDeliverySection() {
                 href={`/services/${item.slug}`}
                 onPointerEnter={() => setCursorLabel('EXPLORE')}
                 onPointerLeave={() => setCursorLabel('')}
-                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-none border border-slate-900/12 bg-white/96 p-6 text-left shadow-[0_12px_32px_-22px_rgba(10,12,16,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/55 md:bg-white/92 md:backdrop-blur-md"
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-none border border-slate-900/12 bg-white/96 p-6 text-left shadow-[0_12px_32px_-22px_rgba(10,12,16,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/55"
               >
                 <span
                   aria-hidden="true"
@@ -617,7 +660,7 @@ export function IntegrationsDeliverySection() {
                             src={assetPath(STAGE_BACK_IMAGES[stage.step])}
                             alt=""
                             loading="eager"
-                            decoding="sync"
+                            decoding="async"
                             className="h-full w-full object-cover object-center"
                           />
                           <div

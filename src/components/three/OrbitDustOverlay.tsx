@@ -9,15 +9,20 @@ const bokehVertexShader = /* glsl */ `
   attribute float aSize;
   attribute float aPhase;
   attribute float aOpacity;
+  attribute float aSpeed;
   attribute vec3 aColor;
   uniform float uTime;
+  uniform float uScroll;
   uniform float uPixelRatio;
   varying vec3 vColor;
   varying float vAlpha;
 
   void main() {
     vColor = aColor;
-    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+    // GPU-only vertical drift (zero per-frame CPU loop or Float32Array upload)
+    float wrappedY = mod(position.y + uTime * aSpeed + uScroll * 10.0 + 5.6, 11.2) - 5.6;
+    vec3 drifted = vec3(position.x, wrappedY, position.z);
+    vec4 mvPosition = modelViewMatrix * vec4(drifted, 1.0);
     float dist = max(1.0, -mvPosition.z);
 
     float twinkle = 0.62 + 0.38 * sin(uTime * 1.6 + aPhase);
@@ -88,41 +93,31 @@ function AmbientBokehStars({ isMobile }: { isMobile: boolean }) {
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
+      uScroll: { value: 0 },
       uPixelRatio: { value: Math.min(gl.getPixelRatio(), 2) },
     }),
     [gl]
   );
 
-  const lastScroll = useRef(0);
-
   useFrame((state, delta) => {
-    // Pause GPU buffer uploads & matrix work when scrolled beneath the solid light dock
-    if (scrollTelemetry.inDock) return;
+    if (scrollTelemetry.inDock || scrollTelemetry.veilOpaque) return;
 
-    const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;
     const p = scrollTelemetry.flightProgress;
-    const dS = p - lastScroll.current;
-    lastScroll.current = p;
 
-    if (matRef.current) matRef.current.uniforms.uTime.value = t;
+    if (matRef.current) {
+      matRef.current.uniforms.uTime.value = t;
+      matRef.current.uniforms.uScroll.value = p;
+    }
 
     if (!isMobile) {
+      const dt = Math.min(delta, 0.05);
       camera.position.x = THREE.MathUtils.lerp(camera.position.x, scrollTelemetry.mouseX * 0.42, dt * 3);
       camera.position.y = THREE.MathUtils.lerp(camera.position.y, scrollTelemetry.mouseY * 0.26, dt * 3);
       camera.lookAt(0, 0, 0);
     }
 
     if (dustRef.current) {
-      const attr = dustRef.current.geometry.attributes.position as THREE.BufferAttribute;
-      const arr = attr.array as Float32Array;
-      for (let i = 0; i < count; i++) {
-        let y = arr[i * 3 + 1] + speeds[i] * dt + dS * 10;
-        if (y > 5.6) y -= 11.2;
-        if (y < -5.6) y += 11.2;
-        arr[i * 3 + 1] = y;
-      }
-      attr.needsUpdate = true;
       dustRef.current.rotation.y = Math.sin(t * 0.06) * 0.06 + p * 0.45;
     }
   });
@@ -135,6 +130,7 @@ function AmbientBokehStars({ isMobile }: { isMobile: boolean }) {
         <bufferAttribute attach="attributes-aSize" args={[sizes, 1]} />
         <bufferAttribute attach="attributes-aOpacity" args={[opacities, 1]} />
         <bufferAttribute attach="attributes-aPhase" args={[phases, 1]} />
+        <bufferAttribute attach="attributes-aSpeed" args={[speeds, 1]} />
       </bufferGeometry>
       <shaderMaterial
         ref={matRef}
@@ -149,9 +145,16 @@ function AmbientBokehStars({ isMobile }: { isMobile: boolean }) {
   );
 }
 
-export default function OrbitDustOverlay({ isMobile = false }: { isMobile?: boolean }) {
+export default function OrbitDustOverlay({
+  isMobile = false,
+  paused = false,
+}: {
+  isMobile?: boolean;
+  paused?: boolean;
+}) {
   return (
     <Canvas
+      frameloop={paused ? 'demand' : 'always'}
       dpr={isMobile ? [1, 1] : [1, 1.5]}
       camera={{ position: [0, 0, 7.2], fov: 44, near: 0.1, far: 40 }}
       gl={{

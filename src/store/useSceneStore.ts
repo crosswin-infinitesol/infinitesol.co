@@ -69,4 +69,6 @@ export const scrollTelemetry = {
   targetMouseY: 0,
   /** Whether the visitor has passed the flight stage into the lower ecosystem dock */
   inDock: false,
+  /** Whether the full-viewport white transition veil has completely covered the dark hero */
+  veilOpaque: false,
 };

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { scrollTelemetry } from '@/store/useSceneStore';
 
 function clamp(x: number, a = 0, b = 1) {
   return Math.min(b, Math.max(a, x));
@@ -20,7 +21,7 @@ interface SolarHorizonTransitionProps {
  * No stickers, no cut-out images, no hard strip seam or SVG edge lines.
  * As `#light-dock` scrolls into view, the ENTIRE screen smoothly dissolves from
  * deep dark space into pure sunlit gallery white (`#f3f6fa -> #ffffff -> #edf2f7`).
- * Drives opacity directly via rAF (zero React re-renders, respects `prefers-reduced-motion`).
+ * Wakes strictly on scroll/resize and sleeps once settled (zero idle CPU/layout reads).
  */
 export function SolarHorizonTransition({ zIndex = 15 }: SolarHorizonTransitionProps) {
   const veilRef = useRef<HTMLDivElement>(null);
@@ -32,8 +33,19 @@ export function SolarHorizonTransition({ zIndex = 15 }: SolarHorizonTransitionPr
     let raf = 0;
     let smoothP = 0;
     let initialized = false;
+    let lastOpaque = false;
+    let lastVisible = false;
+    let lastOpStr = '';
+
+    const setOpaque = (opaque: boolean) => {
+      if (opaque === lastOpaque) return;
+      lastOpaque = opaque;
+      scrollTelemetry.veilOpaque = opaque;
+      window.dispatchEvent(new CustomEvent('orbit:veil', { detail: opaque }));
+    };
 
     const tick = () => {
+      raf = 0;
       const dock = document.getElementById('light-dock');
       const veil = veilRef.current;
 
@@ -43,24 +55,54 @@ export function SolarHorizonTransition({ zIndex = 15 }: SolarHorizonTransitionPr
         // 0 until #light-dock genuinely scrolls into view below the fold; 1 once crossing upper third
         const raw = smoothstep(clamp((vh * 0.92 - r.top) / (vh * 0.62), 0, 1));
 
+        let settled = true;
         if (!initialized || direct) {
           smoothP = raw;
           initialized = true;
         } else {
-          smoothP += (raw - smoothP) * 0.14;
+          const diff = raw - smoothP;
+          if (Math.abs(diff) <= 0.002) {
+            smoothP = raw;
+          } else {
+            smoothP += diff * 0.14;
+            settled = false;
+          }
         }
 
-        // Only keep the white veil visible while at or past the transition entry
         const visible = smoothP > 0.004;
-        veil.style.opacity = visible ? smoothP.toFixed(3) : '0';
-        veil.style.visibility = visible ? 'visible' : 'hidden';
-      }
+        const opStr = visible ? smoothP.toFixed(3) : '0';
+        if (opStr !== lastOpStr) {
+          lastOpStr = opStr;
+          veil.style.opacity = opStr;
+        }
+        if (visible !== lastVisible) {
+          lastVisible = visible;
+          veil.style.visibility = visible ? 'visible' : 'hidden';
+        }
 
-      raf = requestAnimationFrame(tick);
+        setOpaque(smoothP >= 0.995);
+
+        if (!settled) {
+          raf = requestAnimationFrame(tick);
+        }
+      }
     };
 
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    tick();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      scrollTelemetry.veilOpaque = false;
+      window.dispatchEvent(new CustomEvent('orbit:veil', { detail: false }));
+    };
   }, []);
 
   return (

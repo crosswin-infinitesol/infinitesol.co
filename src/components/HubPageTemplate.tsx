@@ -209,7 +209,7 @@ export function HubPageTemplate({
                     <RevealItem key={item.href} index={idx} className="h-full">
                       <Link
                         href={item.href}
-                        className="group flex h-full flex-col justify-between overflow-hidden rounded-none border border-slate-900/12 bg-white/92 shadow-[0_14px_36px_-26px_rgba(10,12,16,0.2)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50"
+                        className="group flex h-full flex-col justify-between overflow-hidden rounded-none border border-slate-900/12 bg-white/96 shadow-[0_14px_36px_-26px_rgba(10,12,16,0.2)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50"
                       >
                         {item.image && (
                           <div className="relative h-44 w-full overflow-hidden bg-slate-900">

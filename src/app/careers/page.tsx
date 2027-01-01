@@ -299,7 +299,7 @@ export default function CareersPage() {
             <div className="mt-10 grid gap-5 md:grid-cols-2">
               {OPEN_ROLES.map((role, idx) => (
                 <RevealItem key={role.title} index={idx} className="h-full">
-                  <article className="group flex h-full flex-col justify-between rounded-none border border-slate-900/12 bg-white/90 p-7 shadow-[0_14px_38px_-26px_rgba(10,12,16,0.2)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50 sm:p-8">
+                  <article className="group flex h-full flex-col justify-between rounded-none border border-slate-900/12 bg-white/95 p-7 shadow-[0_14px_38px_-26px_rgba(10,12,16,0.2)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50 sm:p-8">
                     <div>
                       <div className="flex items-center justify-between gap-4">
                         <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
@@ -338,7 +338,7 @@ export default function CareersPage() {
           </section>
 
           {/* How to Apply */}
-          <section className="relative z-10 border-y border-slate-900/10 bg-white/55 backdrop-blur-sm">
+          <section className="relative z-10 border-y border-slate-900/10 bg-white/85">
             <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 sm:px-8 sm:py-24 lg:grid-cols-12">
               <EditorialSectionHeading
                 eyebrow="How to apply"
@@ -423,7 +423,7 @@ export default function CareersPage() {
 
           {/* Closing Career Enquiry CTA */}
           <section className="relative z-10 mx-auto max-w-6xl px-6 pb-20 sm:px-8 sm:pb-24">
-            <div className="relative overflow-hidden border border-slate-900/14 bg-white/90 px-7 py-14 text-center shadow-[0_26px_64px_-34px_rgba(10,12,16,0.22)] backdrop-blur-md sm:px-14 sm:py-20">
+            <div className="relative overflow-hidden border border-slate-900/14 bg-white/95 px-7 py-14 text-center shadow-[0_26px_64px_-34px_rgba(10,12,16,0.22)] sm:px-14 sm:py-20">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#0097d9]/75 to-transparent"

@@ -56,12 +56,20 @@ export function RevealLine({
   delayMs = 0,
   className = '',
 }: RevealLineProps) {
+  const [settled, setSettled] = useState(false);
+
+  useEffect(() => {
+    if (!visible) return;
+    const t = setTimeout(() => setSettled(true), delayMs + 860);
+    return () => clearTimeout(t);
+  }, [visible, delayMs]);
+
   return (
     <span className="block overflow-hidden pb-[0.06em]">
       <span
-        className={`block will-change-transform transition-transform duration-[820ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          visible ? 'translate-y-0' : 'translate-y-[108%]'
-        } ${className}`}
+        className={`block transition-transform duration-[820ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          settled ? '' : 'will-change-transform'
+        } ${visible ? 'translate-y-0' : 'translate-y-[108%]'} ${className}`}
         style={{ transitionDelay: `${delayMs}ms` }}
       >
         {children}
@@ -157,16 +165,25 @@ export function RevealItem({
 }: RevealItemProps) {
   const { ref, visible } = useRevealOnView<HTMLDivElement>(0.08);
   const delayMs = Math.min(index, 6) * 55;
+  const [settled, setSettled] = useState(false);
+
+  useEffect(() => {
+    if (!visible) return;
+    const t = setTimeout(() => setSettled(true), delayMs + 700);
+    return () => clearTimeout(t);
+  }, [visible, delayMs]);
 
   return (
     <div
       ref={ref}
-      className={`transition-[transform,opacity] duration-[640ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+      className={`transition-[transform,opacity] duration-[640ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        settled ? '' : 'will-change-transform'
+      } ${
         visible
           ? 'translate-y-0 scale-100 opacity-100'
           : 'translate-y-6 scale-[0.985] opacity-0'
       } ${className}`}
-      style={{ transitionDelay: `${delayMs}ms` }}
+      style={{ transitionDelay: settled ? '0ms' : `${delayMs}ms` }}
     >
       {children}
     </div>

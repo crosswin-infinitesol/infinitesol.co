@@ -462,7 +462,7 @@ export function EditorialPageTemplate({
                               <div key={uIdx} className="grid gap-4 md:grid-cols-2">
                                 {u.items.map((card, cIdx) => (
                                   <RevealItem key={`${cIdx}-${card.title}`} index={cIdx} className="h-full">
-                                    <article className="h-full rounded-none border border-slate-900/12 bg-white/90 p-6 shadow-[0_12px_32px_-24px_rgba(10,12,16,0.18)] backdrop-blur-md transition-colors duration-300 hover:border-[#0097d9]/45 sm:p-7">
+                                    <article className="h-full rounded-none border border-slate-900/12 bg-white/95 p-6 shadow-[0_12px_32px_-24px_rgba(10,12,16,0.18)] transition-colors duration-300 hover:border-[#0097d9]/45 sm:p-7">
                                       <div className="flex items-center justify-between gap-4">
                                         <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-[#007eb5]">
                                           {String(cIdx + 1).padStart(2, '0')}
@@ -602,7 +602,7 @@ export function EditorialPageTemplate({
 
           {/* Closing architectural CTA block */}
           <section className="relative z-10 mx-auto max-w-6xl px-6 pb-20 pt-4 sm:px-8 sm:pb-24">
-            <div className="relative overflow-hidden border border-slate-900/14 bg-white/90 px-7 py-14 text-center shadow-[0_26px_64px_-34px_rgba(10,12,16,0.22)] backdrop-blur-md sm:px-14 sm:py-20">
+            <div className="relative overflow-hidden border border-slate-900/14 bg-white/95 px-7 py-14 text-center shadow-[0_26px_64px_-34px_rgba(10,12,16,0.22)] sm:px-14 sm:py-20">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#0097d9]/75 to-transparent"

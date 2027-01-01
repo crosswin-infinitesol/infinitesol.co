@@ -230,16 +230,28 @@ export function LusionStageHUD() {
     let lastActive = 0;
     let initialized = false;
     let hiddenInDock = false;
+    let cachedMaxScroll = 1;
+    let lastPct = '';
+    let lastRailVis = '';
     const start = performance.now();
 
+    const syncStageSize = () => {
+      const stage = stageRef.current;
+      if (stage) {
+        cachedMaxScroll = Math.max(1, stage.offsetHeight - window.innerHeight);
+      }
+    };
+    syncStageSize();
+    window.addEventListener('resize', syncStageSize, { passive: true });
+
     const update = (now: number) => {
+      raf = 0;
       const t = (now - start) * 0.001;
       const stage = stageRef.current;
 
       if (stage) {
         const rect = stage.getBoundingClientRect();
-        const maxScroll = Math.max(1, stage.offsetHeight - window.innerHeight);
-        const raw = clamp(-rect.top / maxScroll, 0, 1);
+        const raw = clamp(-rect.top / cachedMaxScroll, 0, 1);
 
         scrollTelemetry.targetFlightProgress = raw;
         scrollTelemetry.inDock = rect.bottom < window.innerHeight * 0.85;
@@ -258,17 +270,22 @@ export function LusionStageHUD() {
           initialized = true;
         }
 
-        if (pctRef.current) {
-          pctRef.current.textContent = `${String(Math.round(raw * 100)).padStart(2, '0')}%`;
+        const nextPct = `${String(Math.round(raw * 100)).padStart(2, '0')}%`;
+        if (pctRef.current && nextPct !== lastPct) {
+          lastPct = nextPct;
+          pctRef.current.textContent = nextPct;
         }
 
-        if (railRef.current) {
-          const vis = clamp((rect.bottom - window.innerHeight * 0.4) / 260, 0, 1);
-          railRef.current.style.opacity = String(vis);
+        const vis = clamp((rect.bottom - window.innerHeight * 0.4) / 260, 0, 1);
+        const visStr = vis.toFixed(3);
+        if (railRef.current && visStr !== lastRailVis) {
+          lastRailVis = visStr;
+          railRef.current.style.opacity = visStr;
           railRef.current.style.pointerEvents = vis > 0.2 ? 'auto' : 'none';
         }
 
-        // Skip chapter DOM math when completely scrolled deep past the flight stage
+        // Sleep the rAF loop completely when scrolled deep past the flight stage;
+        // wake instantaneously on the next scroll or resize event.
         const farBelow = rect.bottom < -window.innerHeight * 0.25;
         if (farBelow) {
           if (!hiddenInDock) {
@@ -280,7 +297,6 @@ export function LusionStageHUD() {
             });
             hiddenInDock = true;
           }
-          raf = requestAnimationFrame(update);
           return;
         }
         hiddenInDock = false;
@@ -374,8 +390,19 @@ export function LusionStageHUD() {
       raf = requestAnimationFrame(update);
     };
 
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
     raf = requestAnimationFrame(update);
-    return () => cancelAnimationFrame(raf);
+    window.addEventListener('scroll', wake, { passive: true });
+    window.addEventListener('resize', wake, { passive: true });
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', wake);
+      window.removeEventListener('resize', wake);
+      window.removeEventListener('resize', syncStageSize);
+    };
   }, [setActiveChapter]);
 
   return (

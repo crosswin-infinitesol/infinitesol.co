@@ -70,10 +70,10 @@ export function StackCTASection() {
       {/* Subtle orbital continuity layer running behind Engineering Capabilities & Closing CTA */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="absolute left-1/2 top-[32%] h-[520px] w-[920px] -translate-x-1/2 rounded-full opacity-65 blur-[115px]"
+          className="absolute left-1/2 top-[26%] h-[640px] w-[1080px] -translate-x-1/2 rounded-full"
           style={{
             background:
-              'radial-gradient(circle, rgba(0,151,217,0.11) 0%, rgba(186,230,253,0.16) 42%, rgba(255,255,255,0) 74%)',
+              'radial-gradient(closest-side, rgba(0,151,217,0.1) 0%, rgba(186,230,253,0.14) 42%, rgba(255,255,255,0) 100%)',
           }}
         />
 
@@ -164,7 +164,7 @@ export function StackCTASection() {
           <div
             role="tablist"
             aria-label="Technology categories"
-            className="inline-flex w-fit flex-wrap gap-1 rounded-none border border-slate-900/12 bg-white/95 p-1.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.2)] md:bg-white/88 md:backdrop-blur-md"
+            className="inline-flex w-fit flex-wrap gap-1 rounded-none border border-slate-900/12 bg-white/95 p-1.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.2)]"
           >
             {TECH_CATEGORIES.map((cat) => {
               const active = cat.id === activeTab;
@@ -213,7 +213,7 @@ export function StackCTASection() {
                   href={SKILL_ROUTES[skill.name] ?? '/hire-developers'}
                   onPointerEnter={() => setCursorLabel('VIEW')}
                   onPointerLeave={() => setCursorLabel('')}
-                  className="group flex h-full cursor-pointer items-start gap-4 rounded-none border border-slate-900/10 bg-white/96 p-5 text-left shadow-[0_12px_32px_-22px_rgba(10,12,16,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50 md:bg-white/90 md:backdrop-blur-md"
+                  className="group flex h-full cursor-pointer items-start gap-4 rounded-none border border-slate-900/10 bg-white/96 p-5 text-left shadow-[0_12px_32px_-22px_rgba(10,12,16,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-slate-100 p-2 transition-transform duration-300 group-hover:scale-105">
                     <Image
@@ -293,7 +293,7 @@ export function StackCTASection() {
             {[...rowA, ...rowA, ...rowA, ...rowA].map((item, idx) => (
               <div
                 key={`a-${idx}`}
-                className="flex items-center gap-3.5 rounded-none border border-slate-900/10 bg-white/96 px-5 py-3.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.22)] transition-colors hover:border-[#0097d9]/50 md:bg-white/92 md:backdrop-blur-md"
+                className="flex items-center gap-3.5 rounded-none border border-slate-900/10 bg-white/96 px-5 py-3.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.22)] transition-colors hover:border-[#0097d9]/50"
               >
                 <span className="flex h-9 w-9 items-center justify-center bg-slate-100 p-1.5">
                   <Image
@@ -315,7 +315,7 @@ export function StackCTASection() {
             {[...rowB, ...rowB, ...rowB, ...rowB].map((item, idx) => (
               <div
                 key={`b-${idx}`}
-                className="flex items-center gap-3.5 rounded-none border border-slate-900/10 bg-white/96 px-5 py-3.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.22)] transition-colors hover:border-[#0097d9]/50 md:bg-white/92 md:backdrop-blur-md"
+                className="flex items-center gap-3.5 rounded-none border border-slate-900/10 bg-white/96 px-5 py-3.5 shadow-[0_10px_28px_-20px_rgba(10,12,16,0.22)] transition-colors hover:border-[#0097d9]/50"
               >
                 <span className="flex h-9 w-9 items-center justify-center bg-slate-100 p-1.5">
                   <Image
@@ -398,7 +398,7 @@ export function StackCTASection() {
 
         {/* Closing CTA — sharp light architectural orbital station block right above the dark Footer */}
         <div className="mt-20 sm:mt-24">
-          <div className="relative w-full overflow-hidden border border-slate-900/14 bg-white/96 shadow-[0_26px_64px_-34px_rgba(10,12,16,0.22)] md:bg-white/90 md:backdrop-blur-md">
+          <div className="relative w-full overflow-hidden border border-slate-900/14 bg-white/96 shadow-[0_26px_64px_-34px_rgba(10,12,16,0.22)]">
             {/* Subtle top hairline highlight */}
             <div
               aria-hidden="true"

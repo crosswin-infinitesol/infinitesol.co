@@ -66,6 +66,7 @@ export function OrbitScrollWorldHost() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [entryBloomDone, setEntryBloomDone] = useState(false);
+  const [veilOpaque, setVeilOpaque] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -98,8 +99,26 @@ export function OrbitScrollWorldHost() {
     let smoothMX = 0;
     let smoothMY = 0;
     let prevNow = performance.now();
+    let hiddenBehindVeil = scrollTelemetry.veilOpaque;
+    const lastOp: string[] = ORBIT_PLATES.map((_, i) => (i === 0 ? '1' : '0'));
+    const lastTransform = ORBIT_PLATES.map(() => '');
+    let bloomPaused = false;
+
+    const setBloomPaused = (paused: boolean) => {
+      if (paused === bloomPaused) return;
+      bloomPaused = paused;
+      if (bloomRef.current) {
+        bloomRef.current.style.animationPlayState = paused ? 'paused' : 'running';
+      }
+    };
 
     const tick = (now: number) => {
+      raf = 0;
+      if (hiddenBehindVeil) {
+        setBloomPaused(true);
+        return;
+      }
+
       const dt = Math.min(0.05, Math.max(0.001, (now - prevNow) * 0.001));
       prevNow = now;
       // Track scroll progress 1:1 — animateScrollToY already drives smooth frame-by-frame motion,
@@ -133,51 +152,72 @@ export function OrbitScrollWorldHost() {
               ? 0
               : smooth(scaled - (i - 1));
 
-        layer.style.opacity = op > 0.002 ? op.toFixed(3) : '0';
+        const opStr = op > 0.002 ? op.toFixed(3) : '0';
+        if (opStr !== lastOp[i]) {
+          lastOp[i] = opStr;
+          layer.style.opacity = opStr;
+        }
+
+        if (i === 0) {
+          setBloomPaused(op <= 0.002);
+        }
 
         if (op <= 0.002) return;
 
+        let transformStr: string;
         if (mq.matches) {
-          img.style.transform = 'scale(1.02)';
-          if (i === 0) {
-            if (bloomRef.current) bloomRef.current.style.transform = 'scale(1.02)';
-            if (entryBloomRef.current) entryBloomRef.current.style.transform = 'scale(1.02)';
-          }
-          return;
-        }
-
-        const d = clamp(scaled - i, -1, 1);
-        if (isTouch) {
+          transformStr = 'scale(1.02)';
+        } else if (isTouch) {
+          const d = clamp(scaled - i, -1, 1);
           const mobileScale = clamp(1.02 + Math.abs(d) * 0.035 + d * 0.015, 1.02, 1.07);
-          const mobileTransform = `scale(${mobileScale.toFixed(4)})`;
-          img.style.transform = mobileTransform;
-          if (i === 0) {
-            if (bloomRef.current) bloomRef.current.style.transform = mobileTransform;
-            if (entryBloomRef.current) entryBloomRef.current.style.transform = mobileTransform;
-          }
-          return;
+          transformStr = `scale(${mobileScale.toFixed(4)})`;
+        } else {
+          const d = clamp(scaled - i, -1, 1);
+          const scale = clamp(1.04 + d * 0.035 + Math.abs(d) * 0.02, 1.02, 1.11);
+          const tx = -smoothMX * 12 - d * 14;
+          const ty = smoothMY * 8 + d * 6;
+          transformStr = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
         }
 
-        const scale = clamp(1.04 + d * 0.035 + Math.abs(d) * 0.02, 1.02, 1.11);
-        const tx = -smoothMX * 12 - d * 14;
-        const ty = smoothMY * 8 + d * 6;
-        const transformStr = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        if (transformStr !== lastTransform[i]) {
+          lastTransform[i] = transformStr;
+          img.style.transform = transformStr;
 
-        img.style.transform = transformStr;
-
-        // Keep real-pixel halation layers locked pixel-for-pixel onto Plate 01!
-        if (i === 0) {
-          if (bloomRef.current) bloomRef.current.style.transform = transformStr;
-          if (entryBloomRef.current) entryBloomRef.current.style.transform = transformStr;
+          // Keep real-pixel halation layers locked pixel-for-pixel onto Plate 01!
+          if (i === 0) {
+            if (bloomRef.current) bloomRef.current.style.transform = transformStr;
+            if (entryBloomRef.current) entryBloomRef.current.style.transform = transformStr;
+          }
         }
       });
 
       raf = requestAnimationFrame(tick);
     };
 
-    raf = requestAnimationFrame(tick);
+    const onVeil = (e: Event) => {
+      const nextOpaque = Boolean((e as CustomEvent<boolean>).detail);
+      hiddenBehindVeil = nextOpaque;
+      setVeilOpaque(nextOpaque);
+      if (nextOpaque) {
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+        setBloomPaused(true);
+      } else {
+        setBloomPaused(lastOp[0] === '0');
+        prevNow = performance.now();
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+    };
+
+    window.addEventListener('orbit:veil', onVeil);
+    if (!hiddenBehindVeil) {
+      raf = requestAnimationFrame(tick);
+    }
     return () => {
-      cancelAnimationFrame(raf);
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('orbit:veil', onVeil);
       mq.removeEventListener('change', onMq);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('pointermove', onPointerMove);
@@ -213,7 +253,7 @@ export function OrbitScrollWorldHost() {
               }}
               src={assetPath(plate.src)}
               alt=""
-              decoding="sync"
+              decoding={i === 0 ? 'sync' : 'async'}
               loading="eager"
               className="h-full w-full object-cover will-change-transform"
               style={{
@@ -281,8 +321,12 @@ export function OrbitScrollWorldHost() {
 
       {/* Subtle circular GLSL bokeh stardust motes floating quietly in depth */}
       {mounted && !reducedMotion && (
-        <div className="pointer-events-none absolute inset-0 z-25 animate-[fadeIn_1.1s_ease-out_forwards]">
-          <OrbitDustOverlay isMobile={isMobile} />
+        <div
+          className={`pointer-events-none absolute inset-0 z-25 animate-[fadeIn_1.1s_ease-out_forwards] ${
+            veilOpaque ? 'invisible' : 'visible'
+          }`}
+        >
+          <OrbitDustOverlay isMobile={isMobile} paused={veilOpaque} />
         </div>
       )}
 
