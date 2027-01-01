@@ -62,11 +62,11 @@ export function OrbitScrollWorldHost() {
   const imgRefs = useRef<(HTMLImageElement | null)[]>([]);
   const bloomRef = useRef<HTMLImageElement>(null);
   const entryBloomRef = useRef<HTMLImageElement>(null);
+  const dustWrapRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [entryBloomDone, setEntryBloomDone] = useState(false);
-  const [veilOpaque, setVeilOpaque] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -197,7 +197,9 @@ export function OrbitScrollWorldHost() {
     const onVeil = (e: Event) => {
       const nextOpaque = Boolean((e as CustomEvent<boolean>).detail);
       hiddenBehindVeil = nextOpaque;
-      setVeilOpaque(nextOpaque);
+      if (dustWrapRef.current) {
+        dustWrapRef.current.style.visibility = nextOpaque ? 'hidden' : 'visible';
+      }
       if (nextOpaque) {
         if (raf) {
           cancelAnimationFrame(raf);
@@ -322,11 +324,10 @@ export function OrbitScrollWorldHost() {
       {/* Subtle circular GLSL bokeh stardust motes floating quietly in depth */}
       {mounted && !reducedMotion && (
         <div
-          className={`pointer-events-none absolute inset-0 z-25 animate-[fadeIn_1.1s_ease-out_forwards] ${
-            veilOpaque ? 'invisible' : 'visible'
-          }`}
+          ref={dustWrapRef}
+          className="pointer-events-none absolute inset-0 z-25 animate-[fadeIn_1.1s_ease-out_forwards]"
         >
-          <OrbitDustOverlay isMobile={isMobile} paused={veilOpaque} />
+          <OrbitDustOverlay isMobile={isMobile} />
         </div>
       )}
 

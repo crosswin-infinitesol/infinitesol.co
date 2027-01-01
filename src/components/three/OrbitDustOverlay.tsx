@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { scrollTelemetry } from '@/store/useSceneStore';
@@ -52,8 +52,24 @@ const bokehFragmentShader = /* glsl */ `
 function AmbientBokehStars({ isMobile }: { isMobile: boolean }) {
   const dustRef = useRef<THREE.Points>(null);
   const matRef = useRef<THREE.ShaderMaterial>(null);
-  const { camera, gl } = useThree();
+  const { camera, gl, setFrameloop, invalidate } = useThree();
   const count = isMobile ? 72 : 300;
+
+  useEffect(() => {
+    const sync = (opaque: boolean) => {
+      setFrameloop(opaque ? 'demand' : 'always');
+      if (!opaque) invalidate();
+    };
+    const onVeil = (e: Event) => {
+      sync(Boolean((e as CustomEvent<boolean>).detail));
+    };
+    sync(scrollTelemetry.veilOpaque);
+    window.addEventListener('orbit:veil', onVeil);
+    return () => {
+      window.removeEventListener('orbit:veil', onVeil);
+      setFrameloop('always');
+    };
+  }, [setFrameloop, invalidate]);
 
   const { positions, speeds, colors, sizes, opacities, phases } = useMemo(() => {
     const pos = new Float32Array(count * 3);
@@ -145,16 +161,10 @@ function AmbientBokehStars({ isMobile }: { isMobile: boolean }) {
   );
 }
 
-export default function OrbitDustOverlay({
-  isMobile = false,
-  paused = false,
-}: {
-  isMobile?: boolean;
-  paused?: boolean;
-}) {
+export default function OrbitDustOverlay({ isMobile = false }: { isMobile?: boolean }) {
   return (
     <Canvas
-      frameloop={paused ? 'demand' : 'always'}
+      frameloop="always"
       dpr={isMobile ? [1, 1] : [1, 1.5]}
       camera={{ position: [0, 0, 7.2], fov: 44, near: 0.1, far: 40 }}
       gl={{

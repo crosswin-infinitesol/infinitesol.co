@@ -189,7 +189,7 @@ export default function IndustriesPage() {
           {/* Fine architectural telemetry grid */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.38]"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[168px] opacity-[0.38]"
             style={{
               backgroundImage:
                 'linear-gradient(to right, rgba(15,23,42,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.045) 1px, transparent 1px)',
@@ -198,6 +198,15 @@ export default function IndustriesPage() {
                 'linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,1) 140px)',
               maskImage:
                 'linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,1) 140px)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 top-[168px] opacity-[0.38]"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(15,23,42,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.045) 1px, transparent 1px)',
+              backgroundSize: '84px 84px',
             }}
           />
 

@@ -150,11 +150,10 @@ export function IntegrationsDeliverySection() {
 
       if (!sectionAlreadyPassed) {
         gsap.from('.orbital-entry', {
-          scale: 0.94,
           opacity: 0,
-          duration: 1.05,
+          duration: 0.65,
           ease: 'power2.out',
-          clearProps: 'transform,opacity',
+          clearProps: 'opacity',
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top 85%',

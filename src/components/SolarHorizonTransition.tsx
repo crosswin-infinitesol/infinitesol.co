@@ -21,18 +21,14 @@ interface SolarHorizonTransitionProps {
  * No stickers, no cut-out images, no hard strip seam or SVG edge lines.
  * As `#light-dock` scrolls into view, the ENTIRE screen smoothly dissolves from
  * deep dark space into pure sunlit gallery white (`#f3f6fa -> #ffffff -> #edf2f7`).
- * Wakes strictly on scroll/resize and sleeps once settled (zero idle CPU/layout reads).
+ * Tracks scroll 1:1 via a single rAF coalesce per frame (zero secondary lerp lag,
+ * zero idle CPU) so Lenis/touch scrolling drives the morph instantaneously.
  */
 export function SolarHorizonTransition({ zIndex = 15 }: SolarHorizonTransitionProps) {
   const veilRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isTouch = window.matchMedia('(pointer: coarse)').matches;
-    const direct = reduce || isTouch;
     let raf = 0;
-    let smoothP = 0;
-    let initialized = false;
     let lastOpaque = false;
     let lastVisible = false;
     let lastOpStr = '';
@@ -52,25 +48,12 @@ export function SolarHorizonTransition({ zIndex = 15 }: SolarHorizonTransitionPr
       if (dock && veil) {
         const r = dock.getBoundingClientRect();
         const vh = window.innerHeight || 1;
-        // 0 until #light-dock genuinely scrolls into view below the fold; 1 once crossing upper third
-        const raw = smoothstep(clamp((vh * 0.92 - r.top) / (vh * 0.62), 0, 1));
+        // 0 until #light-dock genuinely scrolls into view below the fold; 1 once crossing upper third.
+        // Direct 1:1 tracking (no secondary exponential lerp) eliminates rubber-band lag mid-transition.
+        const p = smoothstep(clamp((vh * 0.92 - r.top) / (vh * 0.62), 0, 1));
 
-        let settled = true;
-        if (!initialized || direct) {
-          smoothP = raw;
-          initialized = true;
-        } else {
-          const diff = raw - smoothP;
-          if (Math.abs(diff) <= 0.002) {
-            smoothP = raw;
-          } else {
-            smoothP += diff * 0.14;
-            settled = false;
-          }
-        }
-
-        const visible = smoothP > 0.004;
-        const opStr = visible ? smoothP.toFixed(3) : '0';
+        const visible = p > 0.004;
+        const opStr = visible ? p.toFixed(3) : '0';
         if (opStr !== lastOpStr) {
           lastOpStr = opStr;
           veil.style.opacity = opStr;
@@ -80,11 +63,7 @@ export function SolarHorizonTransition({ zIndex = 15 }: SolarHorizonTransitionPr
           veil.style.visibility = visible ? 'visible' : 'hidden';
         }
 
-        setOpaque(smoothP >= 0.995);
-
-        if (!settled) {
-          raf = requestAnimationFrame(tick);
-        }
+        setOpaque(p >= 0.995);
       }
     };
 
@@ -114,6 +93,7 @@ export function SolarHorizonTransition({ zIndex = 15 }: SolarHorizonTransitionPr
         zIndex,
         opacity: 0,
         visibility: 'hidden',
+        contain: 'strict',
         background:
           'linear-gradient(180deg, #f3f6fa 0%, #ffffff 50%, #edf2f7 100%)',
       }}

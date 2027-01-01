@@ -107,12 +107,14 @@ export function CornerSpaceAtmosphere() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-[1] overflow-hidden transition-opacity duration-700 ease-out ${
-        inWhiteScreen ? 'opacity-100' : 'opacity-0'
-      }`}
+      className="pointer-events-none fixed inset-0 z-[1] overflow-hidden"
     >
-      {/* Bottom-left true-alpha orbital cloud wisp */}
-      <div className="absolute -bottom-2 -left-2 w-[68vw] max-w-[720px] select-none">
+      {/* Bottom-left true-alpha orbital cloud wisp (opacity transition scoped strictly to cloud, not full viewport) */}
+      <div
+        className={`absolute -bottom-2 -left-2 w-[68vw] max-w-[720px] select-none transition-opacity duration-500 ease-out ${
+          inWhiteScreen ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
         <div className="corner-cloud-drift">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
