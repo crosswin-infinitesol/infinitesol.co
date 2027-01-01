@@ -36,7 +36,7 @@ export function Footer() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={assetPath('/images/orbit-06-global.jpg')}
+          src={assetPath('/images/orbit-06-global.webp')}
           alt=""
           loading="lazy"
           decoding="async"

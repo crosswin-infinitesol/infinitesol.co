@@ -14,11 +14,11 @@ import { useSceneStore } from '@/store/useSceneStore';
 gsap.registerPlugin(ScrollTrigger);
 
 const STAGE_BACK_IMAGES: Record<string, string> = {
-  '01': '/images/card-01-inception-back.jpg',
-  '02': '/images/card-02-architecture-back.jpg',
-  '03': '/images/card-03-security-back.jpg',
-  '04': '/images/card-04-build-back.jpg',
-  '05': '/images/card-05-release-back.jpg',
+  '01': '/images/card-01-inception-back.webp',
+  '02': '/images/card-02-architecture-back.webp',
+  '03': '/images/card-03-security-back.webp',
+  '04': '/images/card-04-build-back.webp',
+  '05': '/images/card-05-release-back.webp',
 };
 
 const FLIP_WINDOWS: [number, number][] = [

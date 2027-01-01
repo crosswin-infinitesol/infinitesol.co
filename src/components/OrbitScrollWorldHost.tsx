@@ -13,33 +13,33 @@ const OrbitDustOverlay = dynamic(() => import('./three/OrbitDustOverlay'), {
 
 const ORBIT_PLATES: { src: string; mobileSrc?: string; origin: string }[] = [
   {
-    src: '/images/orbit-01-hero.jpg',
-    mobileSrc: '/images/orbit-01-hero-mobile.jpg',
+    src: '/images/orbit-01-hero.webp',
+    mobileSrc: '/images/orbit-01-hero-mobile.webp',
     origin: '50% 48%',
   },
   {
-    src: '/images/orbit-02-systems.jpg',
-    mobileSrc: '/images/orbit-02-systems-mobile.jpg',
+    src: '/images/orbit-02-systems.webp',
+    mobileSrc: '/images/orbit-02-systems-mobile.webp',
     origin: '52% 48%',
   },
   {
-    src: '/images/orbit-03-products.jpg',
-    mobileSrc: '/images/orbit-03-products-mobile.jpg',
+    src: '/images/orbit-03-products.webp',
+    mobileSrc: '/images/orbit-03-products-mobile.webp',
     origin: '50% 46%',
   },
   {
-    src: '/images/orbit-04-industries.jpg',
-    mobileSrc: '/images/orbit-04-industries-mobile.jpg',
+    src: '/images/orbit-04-industries.webp',
+    mobileSrc: '/images/orbit-04-industries-mobile.webp',
     origin: '52% 44%',
   },
   {
-    src: '/images/orbit-05-ai.jpg',
-    mobileSrc: '/images/orbit-05-ai-mobile.jpg',
+    src: '/images/orbit-05-ai.webp',
+    mobileSrc: '/images/orbit-05-ai-mobile.webp',
     origin: '50% 48%',
   },
   {
-    src: '/images/orbit-06-global.jpg',
-    mobileSrc: '/images/orbit-06-global-mobile.jpg',
+    src: '/images/orbit-06-global.webp',
+    mobileSrc: '/images/orbit-06-global-mobile.webp',
     origin: '50% 50%',
   },
 ];

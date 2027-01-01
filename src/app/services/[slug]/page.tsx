@@ -48,10 +48,10 @@ function pickHeroImage(category: string, kind: 'service' | 'hire') {
     if (category === 'Cloud & APIs') return '/images/hire-cloud-api.jpg';
     return '/images/hire-web.jpg';
   }
-  if (category === 'AI & Data') return '/images/orbit-05-ai.jpg';
-  if (category === 'Design & Web' || category === 'Mobile & Apps') return '/images/orbit-03-products.jpg';
+  if (category === 'AI & Data') return '/images/orbit-05-ai.webp';
+  if (category === 'Design & Web' || category === 'Mobile & Apps') return '/images/orbit-03-products.webp';
   if (category === 'Growth') return '/images/page-industries.jpg';
-  if (category === 'Cloud & Ops') return '/images/orbit-02-systems.jpg';
+  if (category === 'Cloud & Ops') return '/images/orbit-02-systems.webp';
   return '/images/page-services.jpg';
 }
 

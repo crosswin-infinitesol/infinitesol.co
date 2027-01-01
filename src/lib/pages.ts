@@ -116,7 +116,7 @@ export function getAllIndustries() {
     slug,
     page,
     label: INDUSTRY_LABELS[slug] ?? getShortLabel(slug),
-    image: INDUSTRY_IMAGES[slug] ?? '/images/orbit-04-industries.jpg',
+    image: INDUSTRY_IMAGES[slug] ?? '/images/orbit-04-industries.webp',
     href: `/industries/${slug}`,
   }));
 }
@@ -128,7 +128,7 @@ export function getIndustry(slug: string) {
     slug,
     page,
     label: INDUSTRY_LABELS[slug] ?? getShortLabel(slug),
-    image: INDUSTRY_IMAGES[slug] ?? '/images/orbit-04-industries.jpg',
+    image: INDUSTRY_IMAGES[slug] ?? '/images/orbit-04-industries.webp',
   };
 }
 
