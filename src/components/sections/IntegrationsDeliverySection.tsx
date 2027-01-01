@@ -8,7 +8,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { DELIVERY_STAGES } from '@/data/homepage';
 import { AI_SERVICE_PAGES } from '@/data/ai-pages';
 import { assetPath } from '@/lib/utils';
-import { RevealLine, useRevealOnView } from '@/components/EditorialReveal';
+import { RevealItem, RevealLine, useRevealOnView } from '@/components/EditorialReveal';
 import { useSceneStore } from '@/store/useSceneStore';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -381,41 +381,46 @@ export function IntegrationsDeliverySection() {
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {AI_SERVICE_PAGES.map((item, idx) => (
-            <Link
+            <RevealItem
               key={item.slug}
-              href={`/services/${item.slug}`}
-              onPointerEnter={() => setCursorLabel('EXPLORE')}
-              onPointerLeave={() => setCursorLabel('')}
-              className={`group relative flex flex-col justify-between overflow-hidden rounded-none border border-slate-900/12 bg-white/96 p-6 text-left shadow-[0_12px_32px_-22px_rgba(10,12,16,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/55 md:bg-white/92 md:backdrop-blur-md ${
+              index={idx}
+              className={`h-full ${
                 idx === AI_SERVICE_PAGES.length - 1 ? 'sm:col-span-2 lg:col-span-2' : ''
               }`}
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#0097d9] transition-transform duration-300 group-hover:scale-x-100"
-              />
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#007eb5] sm:text-[10px]">
-                    {item.category}
-                  </span>
-                  <span className="font-mono text-[11px] tracking-[0.18em] text-slate-400 sm:text-[10px]">
-                    0{idx + 1}
-                  </span>
+              <Link
+                href={`/services/${item.slug}`}
+                onPointerEnter={() => setCursorLabel('EXPLORE')}
+                onPointerLeave={() => setCursorLabel('')}
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-none border border-slate-900/12 bg-white/96 p-6 text-left shadow-[0_12px_32px_-22px_rgba(10,12,16,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/55 md:bg-white/92 md:backdrop-blur-md"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#0097d9] transition-transform duration-300 group-hover:scale-x-100"
+                />
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#007eb5] sm:text-[10px]">
+                      {item.category}
+                    </span>
+                    <span className="font-mono text-[11px] tracking-[0.18em] text-slate-400 sm:text-[10px]">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h3 className="mt-3.5 font-display text-[1.35rem] font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10] sm:text-xl">
+                    {item.label}
+                  </h3>
+                  <p className="mt-2.5 text-[14.5px] leading-[1.6] text-slate-600 sm:mt-2 sm:text-[13px] sm:leading-relaxed">
+                    {item.page.description}
+                  </p>
                 </div>
-                <h3 className="mt-3.5 font-display text-[1.35rem] font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10] sm:text-xl">
-                  {item.label}
-                </h3>
-                <p className="mt-2.5 text-[14.5px] leading-[1.6] text-slate-600 sm:mt-2 sm:text-[13px] sm:leading-relaxed">
-                  {item.page.description}
-                </p>
-              </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-slate-900/10 pt-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a0c10] transition-colors group-hover:text-[#007eb5] sm:text-[10px]">
-                <span>Explore approach</span>
-                <ArrowUpRight className="h-4 w-4 text-[#0097d9] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
-            </Link>
+                <div className="mt-6 flex items-center justify-between border-t border-slate-900/10 pt-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a0c10] transition-colors group-hover:text-[#007eb5] sm:text-[10px]">
+                  <span>Explore approach</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#0097d9] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+              </Link>
+            </RevealItem>
           ))}
         </div>
       </div>

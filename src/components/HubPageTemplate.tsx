@@ -8,7 +8,7 @@ import { MagneticCursor } from '@/components/MagneticCursor';
 import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
 import { CornerSpaceAtmosphere } from '@/components/CornerSpaceAtmosphere';
-import { EditorialSectionHeading } from '@/components/EditorialReveal';
+import { EditorialSectionHeading, RevealItem } from '@/components/EditorialReveal';
 import { assetPath, CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
 export interface HubCardItem {
@@ -206,46 +206,47 @@ export function HubPageTemplate({
 
                 <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {group.items.map((item, idx) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="group flex flex-col justify-between overflow-hidden rounded-none border border-slate-900/12 bg-white/92 shadow-[0_14px_36px_-26px_rgba(10,12,16,0.2)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50"
-                    >
-                      {item.image && (
-                        <div className="relative h-44 w-full overflow-hidden bg-slate-900">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={assetPath(item.image)}
-                            alt={item.title}
-                            loading="lazy"
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                        </div>
-                      )}
-                      <div className="flex flex-1 flex-col justify-between p-6">
-                        <div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
-                              {item.tag}
-                            </span>
-                            <span className="font-mono text-[10px] text-slate-400">
-                              {String(idx + 1).padStart(2, '0')}
-                            </span>
+                    <RevealItem key={item.href} index={idx} className="h-full">
+                      <Link
+                        href={item.href}
+                        className="group flex h-full flex-col justify-between overflow-hidden rounded-none border border-slate-900/12 bg-white/92 shadow-[0_14px_36px_-26px_rgba(10,12,16,0.2)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50"
+                      >
+                        {item.image && (
+                          <div className="relative h-44 w-full overflow-hidden bg-slate-900">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={assetPath(item.image)}
+                              alt={item.title}
+                              loading="lazy"
+                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
                           </div>
-                          <h3 className="mt-3 font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10]">
-                            {item.title}
-                          </h3>
-                          <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-600">
-                            {item.description}
-                          </p>
-                        </div>
+                        )}
+                        <div className="flex flex-1 flex-col justify-between p-6">
+                          <div>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
+                                {item.tag}
+                              </span>
+                              <span className="font-mono text-[10px] text-slate-400">
+                                {String(idx + 1).padStart(2, '0')}
+                              </span>
+                            </div>
+                            <h3 className="mt-3 font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10]">
+                              {item.title}
+                            </h3>
+                            <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-slate-600">
+                              {item.description}
+                            </p>
+                          </div>
 
-                        <div className="mt-6 flex items-center justify-between border-t border-slate-900/10 pt-4 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0a0c10] transition group-hover:text-[#007eb5]">
-                          <span>Explore page</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          <div className="mt-6 flex items-center justify-between border-t border-slate-900/10 pt-4 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0a0c10] transition group-hover:text-[#007eb5]">
+                            <span>Explore page</span>
+                            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </div>
                         </div>
-                      </div>
-                    </Link>
+                      </Link>
+                    </RevealItem>
                   ))}
                 </div>
               </section>

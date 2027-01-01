@@ -138,3 +138,37 @@ export function EditorialSectionHeading({
     </div>
   );
 }
+
+interface RevealItemProps {
+  children: React.ReactNode;
+  index?: number;
+  className?: string;
+}
+
+/**
+ * Staggered scroll-triggered reveal wrapper for cards & grid boxes.
+ * Isolated from inner card `hover:` transforms so hover stays instant at 0ms delay.
+ * Immediately visible when already above the fold (Back-nav) or under `prefers-reduced-motion`.
+ */
+export function RevealItem({
+  children,
+  index = 0,
+  className = '',
+}: RevealItemProps) {
+  const { ref, visible } = useRevealOnView<HTMLDivElement>(0.08);
+  const delayMs = Math.min(index, 6) * 55;
+
+  return (
+    <div
+      ref={ref}
+      className={`transition-[transform,opacity] duration-[640ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+        visible
+          ? 'translate-y-0 scale-100 opacity-100'
+          : 'translate-y-6 scale-[0.985] opacity-0'
+      } ${className}`}
+      style={{ transitionDelay: `${delayMs}ms` }}
+    >
+      {children}
+    </div>
+  );
+}

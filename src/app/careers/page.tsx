@@ -8,7 +8,7 @@ import { BriefModal } from '@/components/BriefModal';
 import { CipherText } from '@/components/CipherText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
 import { CornerSpaceAtmosphere } from '@/components/CornerSpaceAtmosphere';
-import { EditorialSectionHeading } from '@/components/EditorialReveal';
+import { EditorialSectionHeading, RevealItem } from '@/components/EditorialReveal';
 import { OPEN_ROLES, OFFICES } from '@/data/homepage';
 import { assetPath, CONTACT_EMAIL, IS_SEO_ENABLED, SITE_URL } from '@/lib/utils';
 
@@ -298,42 +298,41 @@ export default function CareersPage() {
 
             <div className="mt-10 grid gap-5 md:grid-cols-2">
               {OPEN_ROLES.map((role, idx) => (
-                <article
-                  key={role.title}
-                  className="group flex flex-col justify-between rounded-none border border-slate-900/12 bg-white/90 p-7 shadow-[0_14px_38px_-26px_rgba(10,12,16,0.2)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50 sm:p-8"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
-                        {role.area}
-                      </span>
-                      <span className="font-mono text-[11px] tracking-[0.18em] text-slate-400">
-                        0{idx + 1}
-                      </span>
+                <RevealItem key={role.title} index={idx} className="h-full">
+                  <article className="group flex h-full flex-col justify-between rounded-none border border-slate-900/12 bg-white/90 p-7 shadow-[0_14px_38px_-26px_rgba(10,12,16,0.2)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#0097d9]/50 sm:p-8">
+                    <div>
+                      <div className="flex items-center justify-between gap-4">
+                        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#007eb5]">
+                          {role.area}
+                        </span>
+                        <span className="font-mono text-[11px] tracking-[0.18em] text-slate-400">
+                          0{idx + 1}
+                        </span>
+                      </div>
+                      <h3 className="mt-4 font-display text-2xl font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10]">
+                        {role.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                        {role.summary}
+                      </p>
                     </div>
-                    <h3 className="mt-4 font-display text-2xl font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10]">
-                      {role.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                      {role.summary}
-                    </p>
-                  </div>
 
-                  <div className="mt-8 flex items-center justify-between border-t border-slate-900/10 pt-5">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
-                      India · UAE
-                    </span>
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-                        `Application - ${role.title}`
-                      )}`}
-                      className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a0c10] transition group-hover:text-[#007eb5]"
-                    >
-                      Apply for this role
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                </article>
+                    <div className="mt-8 flex items-center justify-between border-t border-slate-900/10 pt-5">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
+                        India · UAE
+                      </span>
+                      <a
+                        href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+                          `Application - ${role.title}`
+                        )}`}
+                        className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a0c10] transition group-hover:text-[#007eb5]"
+                      >
+                        Apply for this role
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  </article>
+                </RevealItem>
               ))}
             </div>
           </section>

@@ -9,7 +9,7 @@ import { CipherText } from '@/components/CipherText';
 import { BrandText } from '@/components/BrandText';
 import { SolarHorizonTransition } from '@/components/SolarHorizonTransition';
 import { CornerSpaceAtmosphere } from '@/components/CornerSpaceAtmosphere';
-import { EditorialSectionHeading } from '@/components/EditorialReveal';
+import { EditorialSectionHeading, RevealItem } from '@/components/EditorialReveal';
 import {
   cleanCopy,
   extractFaqs,
@@ -461,25 +461,24 @@ export function EditorialPageTemplate({
                             return (
                               <div key={uIdx} className="grid gap-4 md:grid-cols-2">
                                 {u.items.map((card, cIdx) => (
-                                  <article
-                                    key={`${cIdx}-${card.title}`}
-                                    className="rounded-none border border-slate-900/12 bg-white/90 p-6 shadow-[0_12px_32px_-24px_rgba(10,12,16,0.18)] backdrop-blur-md sm:p-7"
-                                  >
-                                    <div className="flex items-center justify-between gap-4">
-                                      <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-[#007eb5]">
-                                        {String(cIdx + 1).padStart(2, '0')}
-                                      </span>
-                                      <span className="h-1.5 w-1.5 rounded-full bg-[#0097d9]" />
-                                    </div>
-                                    <h3 className="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10]">
-                                      {card.title}
-                                    </h3>
-                                    {card.body && (
-                                      <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                                        {card.body}
-                                      </p>
-                                    )}
-                                  </article>
+                                  <RevealItem key={`${cIdx}-${card.title}`} index={cIdx} className="h-full">
+                                    <article className="h-full rounded-none border border-slate-900/12 bg-white/90 p-6 shadow-[0_12px_32px_-24px_rgba(10,12,16,0.18)] backdrop-blur-md transition-colors duration-300 hover:border-[#0097d9]/45 sm:p-7">
+                                      <div className="flex items-center justify-between gap-4">
+                                        <span className="font-mono text-[10px] font-semibold tracking-[0.2em] text-[#007eb5]">
+                                          {String(cIdx + 1).padStart(2, '0')}
+                                        </span>
+                                        <span className="h-1.5 w-1.5 rounded-full bg-[#0097d9]" />
+                                      </div>
+                                      <h3 className="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10]">
+                                        {card.title}
+                                      </h3>
+                                      {card.body && (
+                                        <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                                          {card.body}
+                                        </p>
+                                      )}
+                                    </article>
+                                  </RevealItem>
                                 ))}
                               </div>
                             );
@@ -577,24 +576,25 @@ export function EditorialPageTemplate({
                 />
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {relatedLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="group flex items-center justify-between gap-3 border border-slate-900/12 bg-white/88 px-5 py-4 transition hover:-translate-y-0.5 hover:border-[#0097d9]/50"
-                  >
-                    <div className="min-w-0">
-                      {link.tag && (
-                        <span className="block font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#007eb5]">
-                          {link.tag}
+                {relatedLinks.map((link, rIdx) => (
+                  <RevealItem key={link.href} index={rIdx} className="h-full">
+                    <Link
+                      href={link.href}
+                      className="group flex h-full items-center justify-between gap-3 border border-slate-900/12 bg-white/88 px-5 py-4 transition hover:-translate-y-0.5 hover:border-[#0097d9]/50"
+                    >
+                      <div className="min-w-0">
+                        {link.tag && (
+                          <span className="block font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#007eb5]">
+                            {link.tag}
+                          </span>
+                        )}
+                        <span className="mt-0.5 block truncate font-display text-base font-semibold text-[#0a0c10]">
+                          {link.label}
                         </span>
-                      )}
-                      <span className="mt-0.5 block truncate font-display text-base font-semibold text-[#0a0c10]">
-                        {link.label}
-                      </span>
-                    </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0097d9]" />
-                  </Link>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0097d9]" />
+                    </Link>
+                  </RevealItem>
                 ))}
               </div>
             </section>
