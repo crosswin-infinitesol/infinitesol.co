@@ -151,10 +151,12 @@ interface RevealItemProps {
   children: React.ReactNode;
   index?: number;
   className?: string;
+  /** Render as `li` inside `ul`/`ol` to keep list markup semantically valid. */
+  as?: 'div' | 'li';
 }
 
 /**
- * Staggered scroll-triggered reveal wrapper for cards & grid boxes.
+ * Staggered scroll-triggered reveal wrapper for cards, checklist boxes & FAQ rows.
  * Isolated from inner card `hover:` transforms so hover stays instant at 0ms delay.
  * Immediately visible when already above the fold (Back-nav) or under `prefers-reduced-motion`.
  */
@@ -162,8 +164,9 @@ export function RevealItem({
   children,
   index = 0,
   className = '',
+  as = 'div',
 }: RevealItemProps) {
-  const { ref, visible } = useRevealOnView<HTMLDivElement>(0.08);
+  const { ref, visible } = useRevealOnView<HTMLElement>(0.08);
   const delayMs = Math.min(index, 6) * 55;
   const [settled, setSettled] = useState(false);
 
@@ -173,18 +176,25 @@ export function RevealItem({
     return () => clearTimeout(t);
   }, [visible, delayMs]);
 
+  const cls = `transition-[transform,opacity] duration-[640ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+    settled ? '' : 'will-change-transform'
+  } ${
+    visible
+      ? 'translate-y-0 scale-100 opacity-100'
+      : 'translate-y-6 scale-[0.985] opacity-0'
+  } ${className}`;
+  const style = { transitionDelay: settled ? '0ms' : `${delayMs}ms` };
+
+  if (as === 'li') {
+    return (
+      <li ref={ref as React.RefObject<HTMLLIElement>} className={cls} style={style}>
+        {children}
+      </li>
+    );
+  }
+
   return (
-    <div
-      ref={ref}
-      className={`transition-[transform,opacity] duration-[640ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        settled ? '' : 'will-change-transform'
-      } ${
-        visible
-          ? 'translate-y-0 scale-100 opacity-100'
-          : 'translate-y-6 scale-[0.985] opacity-0'
-      } ${className}`}
-      style={{ transitionDelay: settled ? '0ms' : `${delayMs}ms` }}
-    >
+    <div ref={ref as React.RefObject<HTMLDivElement>} className={cls} style={style}>
       {children}
     </div>
   );

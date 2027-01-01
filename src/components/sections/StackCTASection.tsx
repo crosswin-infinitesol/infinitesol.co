@@ -8,7 +8,7 @@ import { ArrowUpRight, Mail, MessageSquare, Plus } from 'lucide-react';
 import { HOME_FAQS, INTEGRATIONS, OFFICES, TECH_CATEGORIES } from '@/data/homepage';
 import { useSceneStore } from '@/store/useSceneStore';
 import { MagneticButton } from '@/components/MagneticButton';
-import { RevealLine, useRevealOnView } from '@/components/EditorialReveal';
+import { RevealItem, RevealLine, useRevealOnView } from '@/components/EditorialReveal';
 import { assetPath, CONTACT_EMAIL, WHATSAPP_URL } from '@/lib/utils';
 
 const LOWER_ORBIT_NODES = [
@@ -378,20 +378,22 @@ export function StackCTASection() {
 
           <div className="divide-y divide-slate-900/12 border-y border-slate-900/12 lg:col-span-7">
             {HOME_FAQS.map((faq, idx) => (
-              <details key={faq.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[1.15rem] font-medium leading-snug text-[#0a0c10] sm:text-lg">
-                  <span className="flex items-baseline gap-3">
-                    <span className="shrink-0 font-mono text-[11px] font-semibold tracking-[0.18em] text-[#007eb5] sm:text-[10px]">
-                      Q.{String(idx + 1).padStart(2, '0')}
+              <RevealItem key={faq.q} index={idx}>
+                <details className="group py-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[1.15rem] font-medium leading-snug text-[#0a0c10] sm:text-lg">
+                    <span className="flex items-baseline gap-3">
+                      <span className="shrink-0 font-mono text-[11px] font-semibold tracking-[0.18em] text-[#007eb5] sm:text-[10px]">
+                        Q.{String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span>{faq.q}</span>
                     </span>
-                    <span>{faq.q}</span>
-                  </span>
-                  <Plus className="h-5 w-5 shrink-0 text-[#007eb5] transition-transform duration-300 group-open:rotate-45" />
-                </summary>
-                <p className="mt-3 max-w-2xl pl-9 text-[15px] leading-[1.62] text-slate-600 sm:text-sm sm:leading-relaxed">
-                  {faq.a}
-                </p>
-              </details>
+                    <Plus className="h-5 w-5 shrink-0 text-[#007eb5] transition-transform duration-300 group-open:rotate-45" />
+                  </summary>
+                  <p className="mt-3 max-w-2xl pl-9 text-[15px] leading-[1.62] text-slate-600 sm:text-sm sm:leading-relaxed">
+                    {faq.a}
+                  </p>
+                </details>
+              </RevealItem>
             ))}
           </div>
         </div>

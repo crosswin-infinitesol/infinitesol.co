@@ -369,22 +369,25 @@ export default function CareersPage() {
                 </p>
 
                 <ul className="space-y-3">
-                  {APPLY_CHECKLIST.map((item) => (
-                    <li
+                  {APPLY_CHECKLIST.map((item, idx) => (
+                    <RevealItem
+                      as="li"
                       key={item}
-                      className="flex items-center gap-3 rounded-none border border-slate-900/10 bg-white/90 px-5 py-3.5 text-sm text-[#0a0c10] shadow-[0_6px_18px_-16px_rgba(10,12,16,0.18)]"
+                      index={idx}
+                      className="flex items-center gap-3 rounded-none border border-slate-900/10 bg-white/95 px-5 py-3.5 text-sm text-[#0a0c10] shadow-[0_6px_18px_-16px_rgba(10,12,16,0.18)]"
                     >
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0097d9]" />
                       <span>{item}</span>
-                    </li>
+                    </RevealItem>
                   ))}
                 </ul>
 
                 <div className="grid gap-4 pt-4 sm:grid-cols-3">
-                  {OFFICES.map((office) => (
-                    <div
+                  {OFFICES.map((office, idx) => (
+                    <RevealItem
                       key={`${office.city}-${office.phone}`}
-                      className="rounded-none border border-slate-900/10 bg-white/85 p-5"
+                      index={idx}
+                      className="h-full rounded-none border border-slate-900/10 bg-white/95 p-5"
                     >
                       <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#007eb5]">
                         <MapPin className="h-3.5 w-3.5 shrink-0" />
@@ -399,7 +402,7 @@ export default function CareersPage() {
                       >
                         {office.phone}
                       </a>
-                    </div>
+                    </RevealItem>
                   ))}
                 </div>
               </div>
@@ -416,16 +419,18 @@ export default function CareersPage() {
             />
 
             <div className="divide-y divide-slate-900/12 border-y border-slate-900/12 lg:col-span-7">
-              {CAREERS_FAQS.map((faq) => (
-                <details key={faq.q} className="group py-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-medium text-[#0a0c10]">
-                    <span>{faq.q}</span>
-                    <Plus className="h-5 w-5 shrink-0 text-[#007eb5] transition-transform duration-300 group-open:rotate-45" />
-                  </summary>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600">
-                    {faq.a}
-                  </p>
-                </details>
+              {CAREERS_FAQS.map((faq, idx) => (
+                <RevealItem key={faq.q} index={idx}>
+                  <details className="group py-5">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-medium text-[#0a0c10]">
+                      <span>{faq.q}</span>
+                      <Plus className="h-5 w-5 shrink-0 text-[#007eb5] transition-transform duration-300 group-open:rotate-45" />
+                    </summary>
+                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600">
+                      {faq.a}
+                    </p>
+                  </details>
+                </RevealItem>
               ))}
             </div>
           </section>

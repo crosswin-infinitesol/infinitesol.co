@@ -428,16 +428,18 @@ export function EditorialPageTemplate({
                       <div className="divide-y divide-slate-900/12 border-y border-slate-900/12 lg:col-span-7">
                         {units.map((u, uIdx) =>
                           u.kind === 'faqs'
-                            ? u.items.map((faq) => (
-                                <details key={faq.q} className="group py-5">
-                                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-medium text-[#0a0c10]">
-                                    <span>{faq.q}</span>
-                                    <Plus className="h-5 w-5 shrink-0 text-[#007eb5] transition-transform duration-300 group-open:rotate-45" />
-                                  </summary>
-                                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600">
-                                    {faq.a}
-                                  </p>
-                                </details>
+                            ? u.items.map((faq, fIdx) => (
+                                <RevealItem key={faq.q} index={fIdx}>
+                                  <details className="group py-5">
+                                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-medium text-[#0a0c10]">
+                                      <span>{faq.q}</span>
+                                      <Plus className="h-5 w-5 shrink-0 text-[#007eb5] transition-transform duration-300 group-open:rotate-45" />
+                                    </summary>
+                                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600">
+                                      {faq.a}
+                                    </p>
+                                  </details>
+                                </RevealItem>
                               ))
                             : u.kind === 'p' ? (
                                 <p key={uIdx} className="py-4 text-sm leading-relaxed text-slate-600">
@@ -495,14 +497,16 @@ export function EditorialPageTemplate({
                           if (u.kind === 'ul') {
                             return (
                               <ul key={uIdx} className="grid gap-3 sm:grid-cols-2">
-                                {u.items.map((item) => (
-                                  <li
+                                {u.items.map((item, iIdx) => (
+                                  <RevealItem
+                                    as="li"
                                     key={item}
-                                    className="flex items-start gap-3 rounded-none border border-slate-900/10 bg-white/90 px-5 py-3.5 text-sm text-[#0a0c10]"
+                                    index={iIdx}
+                                    className="flex items-start gap-3 rounded-none border border-slate-900/10 bg-white/95 px-5 py-3.5 text-sm text-[#0a0c10]"
                                   >
                                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0097d9]" />
                                     <span>{item}</span>
-                                  </li>
+                                  </RevealItem>
                                 ))}
                               </ul>
                             );
@@ -550,14 +554,16 @@ export function EditorialPageTemplate({
                           if (u.kind === 'ul') {
                             return (
                               <ul key={uIdx} className="space-y-2.5 pt-2">
-                                {u.items.map((item) => (
-                                  <li
+                                {u.items.map((item, iIdx) => (
+                                  <RevealItem
+                                    as="li"
                                     key={item}
-                                    className="flex items-start gap-3 rounded-none border border-slate-900/10 bg-white/90 px-5 py-3.5 text-sm text-[#0a0c10] shadow-[0_6px_18px_-16px_rgba(10,12,16,0.16)]"
+                                    index={iIdx}
+                                    className="flex items-start gap-3 rounded-none border border-slate-900/10 bg-white/95 px-5 py-3.5 text-sm text-[#0a0c10] shadow-[0_6px_18px_-16px_rgba(10,12,16,0.16)]"
                                   >
                                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0097d9]" />
                                     <span>{item}</span>
-                                  </li>
+                                  </RevealItem>
                                 ))}
                               </ul>
                             );
