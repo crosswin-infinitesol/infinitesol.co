@@ -308,6 +308,66 @@ html.lenis body {
   animation: cornerCloudDrift 28s ease-in-out infinite reverse;
 }
 
+/* Smooth continuous playing-card wave motion for the 5 AI-DLC delivery cards */
+@keyframes stageCardWave {
+  0%, 100% {
+    transform: translate3d(0, -10px, 0) rotate(-1.15deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(1.15deg);
+  }
+}
+
+@keyframes stageCardWaveMobile {
+  0%, 100% {
+    transform: translate3d(0, -4px, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+.stage-card-wave {
+  animation: stageCardWave 5.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+.stage-card-wave:hover {
+  animation-play-state: paused;
+}
+
+/* Crisp airy circular dot divider matching playing-card checklist rows */
+.card-dot-rule {
+  background-image: radial-gradient(circle, rgba(15, 23, 42, 0.24) 1px, transparent 1.35px);
+  background-size: 7px 2px;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+}
+
+/* 3D playing-card flip shell (isolated from backdrop-blur & wave wrapper for zero flicker) */
+.flip-scene {
+  perspective: 1100px;
+}
+.flip-card-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+@media (max-width: 767px) {
+  .stage-card-wave {
+    animation-name: stageCardWaveMobile;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .film-grain,
   .text-prism,
@@ -322,7 +382,8 @@ html.lenis body {
   .sat-ping,
   .orbit-drift,
   .corner-cloud-drift,
-  .corner-cloud-drift-slow {
+  .corner-cloud-drift-slow,
+  .stage-card-wave {
     animation: none !important;
   }
 }

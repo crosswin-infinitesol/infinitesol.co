@@ -1,16 +1,103 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { DELIVERY_STAGES } from '@/data/homepage';
 import { AI_SERVICE_PAGES } from '@/data/ai-pages';
-import { TiltGlassCard } from '@/components/TiltGlassCard';
+import { assetPath } from '@/lib/utils';
 import { useSceneStore } from '@/store/useSceneStore';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const STAGE_BACK_IMAGES: Record<string, string> = {
+  '01': '/images/card-01-inception-back.jpg',
+  '02': '/images/card-02-architecture-back.jpg',
+  '03': '/images/card-03-security-back.jpg',
+  '04': '/images/card-04-build-back.jpg',
+  '05': '/images/card-05-release-back.jpg',
+};
+
+const FLIP_WINDOWS: [number, number][] = [
+  [0.06, 0.24],
+  [0.22, 0.40],
+  [0.38, 0.56],
+  [0.54, 0.72],
+  [0.70, 0.88],
+];
+
+function clamp(v: number, a = 0, b = 1) {
+  return Math.min(b, Math.max(a, v));
+}
+
+function smoothstep(v: number) {
+  const x = clamp(v);
+  return x * x * (3 - 2 * x);
+}
+
+/** Crisp geometric block glyph marks inspired by playing-card corner pips. */
+function StagePixelMark({
+  step,
+  variant = 'light',
+}: {
+  step: string;
+  variant?: 'light' | 'dark';
+}) {
+  const main = variant === 'dark' ? '#eef4fa' : '#0a0c10';
+  const accent = variant === 'dark' ? '#5cc8f5' : '#0097d9';
+
+  switch (step) {
+    case '01':
+      return (
+        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true">
+          <rect x="3" y="3" width="12" height="5" fill={main} />
+          <rect x="3" y="8" width="5" height="5" fill={main} />
+          <rect x="8" y="10" width="13" height="4" fill={main} />
+          <rect x="16" y="14" width="5" height="7" fill={main} />
+          <rect x="3" y="16" width="10" height="5" fill={accent} />
+        </svg>
+      );
+    case '02':
+      return (
+        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true">
+          <rect x="8" y="3" width="13" height="5" fill={main} />
+          <rect x="3" y="8" width="5" height="8" fill={main} />
+          <rect x="8" y="16" width="13" height="5" fill={main} />
+          <rect x="15" y="10" width="4" height="4" fill={accent} />
+        </svg>
+      );
+    case '03':
+      return (
+        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true">
+          <rect x="4" y="3" width="16" height="4" fill={main} />
+          <rect x="4" y="7" width="4" height="7" fill={main} />
+          <rect x="16" y="7" width="4" height="7" fill={main} />
+          <rect x="10" y="9" width="4" height="4" fill={accent} />
+          <rect x="6" y="14" width="12" height="4" fill={main} />
+          <rect x="9.5" y="18" width="5" height="3" fill={main} />
+        </svg>
+      );
+    case '04':
+      return (
+        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="18" fill={main} />
+          <rect x="11" y="3" width="10" height="7" fill={main} />
+          <rect x="11" y="13" width="10" height="4" fill={accent} />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true">
+          <rect x="3" y="3" width="14" height="5" fill={main} />
+          <rect x="16" y="3" width="5" height="12" fill={main} />
+          <rect x="3" y="10" width="5" height="11" fill={main} />
+          <rect x="8" y="16" width="9" height="5" fill={accent} />
+        </svg>
+      );
+  }
+}
 
 const AMBIENT_NODES = [
   { left: '8%', top: '18%', size: 4, delay: '0s', cyan: true },
@@ -25,31 +112,35 @@ const AMBIENT_NODES = [
 
 export function IntegrationsDeliverySection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const runwayRef = useRef<HTMLDivElement>(null);
+  const flipRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const sceneRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const wavePathRef = useRef<SVGPathElement>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
+  const [mobileRevealed, setMobileRevealed] = useState<boolean[]>(() =>
+    DELIVERY_STAGES.map(() => false)
+  );
   const setCursorLabel = useSceneStore((s) => s.setCursorLabel);
 
   useEffect(() => {
+    const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mqDesk = window.matchMedia('(min-width: 1024px)');
+    const sync = () => {
+      setReducedMotion(mqReduce.matches);
+      setIsDesktop(mqDesk.matches);
+    };
+    sync();
+    mqReduce.addEventListener('change', sync);
+    mqDesk.addEventListener('change', sync);
+    return () => {
+      mqReduce.removeEventListener('change', sync);
+      mqDesk.removeEventListener('change', sync);
+    };
+  }, []);
+
+  useEffect(() => {
     const ctx = gsap.context(() => {
-      const grid = sectionRef.current?.querySelector('.delivery-grid');
-      const gridAlreadyPassed =
-        grid instanceof HTMLElement &&
-        grid.getBoundingClientRect().top < window.innerHeight * 0.92;
-
-      if (!gridAlreadyPassed) {
-        gsap.from('.delivery-card', {
-          y: 30,
-          opacity: 0,
-          duration: 0.68,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.delivery-grid',
-            start: 'top 85%',
-            once: true,
-          },
-        });
-      }
-
       const sectionAlreadyPassed =
         sectionRef.current &&
         sectionRef.current.getBoundingClientRect().top < window.innerHeight * 0.92;
@@ -72,6 +163,89 @@ export function IntegrationsDeliverySection() {
 
     return () => ctx.revert();
   }, []);
+
+  // Desktop (>= 1024px): smooth sticky scroll-scrubbed sequential 3D card flip (reversible).
+  useEffect(() => {
+    if (reducedMotion || !isDesktop) {
+      if (reducedMotion) {
+        flipRefs.current.forEach((el) => {
+          if (el) el.style.transform = 'rotateY(0deg)';
+        });
+        if (wavePathRef.current) wavePathRef.current.style.strokeDashoffset = '0';
+      }
+      return;
+    }
+
+    let raf = 0;
+    const smoothT = DELIVERY_STAGES.map(() => 0);
+
+    const tick = () => {
+      const runway = runwayRef.current;
+      if (runway) {
+        const rect = runway.getBoundingClientRect();
+        const maxScroll = Math.max(1, runway.offsetHeight - window.innerHeight);
+        const p = clamp(-rect.top / maxScroll, 0, 1);
+
+        let totalReveal = 0;
+        DELIVERY_STAGES.forEach((_, idx) => {
+          const el = flipRefs.current[idx];
+          if (!el) return;
+          const [start, end] = FLIP_WINDOWS[idx];
+          const targetT = smoothstep((p - start) / (end - start));
+
+          smoothT[idx] += (targetT - smoothT[idx]) * 0.22;
+          const t = Math.abs(targetT - smoothT[idx]) < 0.002 ? targetT : smoothT[idx];
+          totalReveal += t;
+
+          const deg = (1 - t) * 180;
+          const liftY = -Math.sin(t * Math.PI) * 14;
+          const scale = 1 + Math.sin(t * Math.PI) * 0.03;
+          el.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) rotateY(${deg.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        });
+
+        // Smoothly draw the sweeping orbital wave ribbon behind cards as 01 -> 05 reveal
+        if (wavePathRef.current) {
+          const ribbonProgress = clamp(totalReveal / DELIVERY_STAGES.length, 0, 1);
+          wavePathRef.current.style.strokeDashoffset = (1 - ribbonProgress).toFixed(4);
+        }
+      }
+
+      raf = requestAnimationFrame(tick);
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [isDesktop, reducedMotion]);
+
+  // Mobile (< 1024px): natural one-by-one 3D flip as each card enters view (no sticky pin).
+  useEffect(() => {
+    if (reducedMotion || isDesktop) return;
+    const observers: IntersectionObserver[] = [];
+
+    sceneRefs.current.forEach((node, idx) => {
+      if (!node) return;
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setMobileRevealed((prev) => {
+                if (prev[idx]) return prev;
+                const next = [...prev];
+                next[idx] = true;
+                return next;
+              });
+              io.disconnect();
+            }
+          });
+        },
+        { threshold: 0.28, rootMargin: '0px 0px -6% 0px' }
+      );
+      io.observe(node);
+      observers.push(io);
+    });
+
+    return () => observers.forEach((io) => io.disconnect());
+  }, [isDesktop, reducedMotion]);
 
   return (
     <section
@@ -222,52 +396,213 @@ export function IntegrationsDeliverySection() {
         </div>
       </div>
 
-      {/* AI-Driven Development */}
-      <div className="relative z-10 mx-auto mt-24 max-w-6xl px-6 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-xl">
-            <span className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#007eb5] sm:text-[11px] sm:tracking-[0.24em]">
-              <span className="h-[1px] w-8 bg-[#0097d9]" />
-              AI-driven development
-            </span>
-            <h2 className="mt-4 font-display text-[clamp(2.15rem,7.8vw,3.45rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-[#0a0c10] sm:text-[clamp(2.1rem,4.2vw,3.45rem)]">
-              Built with AI.{' '}
-              <span className="not-italic text-[#0082bd]">Guided by engineers.</span>
-            </h2>
-          </div>
-          <p className="max-w-sm text-[15.5px] leading-[1.62] text-slate-600 sm:text-sm sm:leading-relaxed">
-            AI accelerates discovery, specs, coding and verification across every cycle — while engineers stay accountable for architecture, security and release decisions.
-          </p>
-        </div>
-
-        <div className="delivery-grid mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-          {DELIVERY_STAGES.map((stage, idx) => (
-            <TiltGlassCard
-              key={stage.step}
-              tone="light"
-              accent={idx % 2 === 0 ? '#0097d9' : '#0a0c10'}
-              className="delivery-card flex h-full flex-col p-6"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[13px] font-semibold tracking-[0.2em] text-[#007eb5] sm:text-xs">
-                  {stage.step}
+      {/* AI-Driven Development — Sticky Scroll-Scrubbed 3D Flip Deck (Desktop) / One-by-One Reveal (Mobile) */}
+      <div
+        ref={runwayRef}
+        className={`relative z-10 mt-24 ${reducedMotion ? 'lg:h-auto' : 'lg:h-[260svh]'}`}
+      >
+        <div
+          className={
+            reducedMotion
+              ? ''
+              : 'lg:sticky lg:top-0 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:py-8'
+          }
+        >
+          <div className="mx-auto w-full max-w-6xl px-6 sm:px-8">
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div className="max-w-xl">
+                <span className="inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#007eb5] sm:text-[11px] sm:tracking-[0.24em]">
+                  <span className="h-[1px] w-8 bg-[#0097d9]" />
+                  AI-driven development
                 </span>
-                <span className="relative flex h-2 w-2 items-center justify-center">
-                  <span
-                    className="sat-ping absolute inline-flex h-full w-full rounded-full bg-[#0097d9]/50"
-                    style={{ animationDelay: `${idx * 0.45}s` }}
-                  />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#0097d9]" />
-                </span>
+                <h2 className="mt-4 font-display text-[clamp(2.15rem,7.8vw,3.45rem)] font-medium uppercase leading-[1.03] tracking-[-0.03em] text-[#0a0c10] sm:text-[clamp(2.1rem,4.2vw,3.45rem)]">
+                  Built with AI.{' '}
+                  <span className="not-italic text-[#0082bd]">Guided by engineers.</span>
+                </h2>
               </div>
-              <h3 className="mt-5 font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-[#0a0c10] sm:text-lg">
-                {stage.title}
-              </h3>
-              <p className="mt-3 text-[14.5px] leading-[1.6] text-slate-600 sm:text-xs sm:leading-relaxed">
-                {stage.description}
+              <p className="max-w-sm text-[15.5px] leading-[1.62] text-slate-600 sm:text-sm sm:leading-relaxed">
+                AI accelerates discovery, specs, coding and verification across every cycle — while engineers stay accountable for architecture, security and release decisions.
               </p>
-            </TiltGlassCard>
-          ))}
+            </div>
+          </div>
+
+          <div className="relative mx-auto mt-10 w-full max-w-[1480px] px-6 sm:px-8 lg:mt-11">
+            {/* Desktop sweeping curved orbital wave ribbon drifting organically behind all 5 cards */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1400 260"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute -inset-x-6 top-1/2 z-0 hidden h-[260px] w-[calc(100%+3rem)] -translate-y-1/2 overflow-visible lg:block"
+              fill="none"
+            >
+              {/* Soft wide silver-slate background ribbon (echoing the Lusion sweeping arc) */}
+              <path
+                d="M -20 130 C 170 18, 320 238, 520 124 S 880 18, 1100 138 S 1300 222, 1420 104"
+                stroke="rgba(15,23,42,0.07)"
+                strokeWidth="18"
+                strokeLinecap="round"
+              />
+              {/* Delicate dashed orbital companion echo */}
+              <path
+                d="M -20 152 C 170 40, 320 260, 520 146 S 880 40, 1100 160 S 1300 244, 1420 126"
+                stroke="rgba(0,151,217,0.18)"
+                strokeWidth="1"
+                strokeDasharray="4 9"
+              />
+              {/* Scroll-scrubbed cyan orbital thread drawing behind each card as it flips open */}
+              <path
+                ref={wavePathRef}
+                pathLength="1"
+                d="M -20 130 C 170 18, 320 238, 520 124 S 880 18, 1100 138 S 1300 222, 1420 104"
+                stroke="#0097d9"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeOpacity="0.82"
+                strokeDasharray="1"
+                strokeDashoffset={reducedMotion ? 0 : 1}
+              />
+            </svg>
+
+            {/* Mobile subtle continuous vertical dashed thread behind stacked cards */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-8 left-1/2 z-0 w-px -translate-x-1/2 border-l border-dashed border-[#0097d9]/28 sm:hidden"
+            />
+
+            <div className="delivery-grid relative z-10 grid gap-5 pb-4 pt-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
+              {DELIVERY_STAGES.map((stage, idx) => {
+                const isSecurity = stage.step === '03';
+                const mobileOpen = reducedMotion || mobileRevealed[idx];
+                return (
+                  <div
+                    key={stage.step}
+                    ref={(el) => {
+                      sceneRefs.current[idx] = el;
+                    }}
+                    className="flip-scene relative h-full"
+                  >
+                    {/* Outer wave wrapper (GPU translate/tilt) separated from 3D flip inner */}
+                    <div
+                      className="stage-card-wave relative z-10 h-full"
+                      style={{ animationDelay: `${idx * -0.82}s` }}
+                    >
+                      <div
+                        ref={(el) => {
+                          flipRefs.current[idx] = el;
+                        }}
+                        className="flip-card-inner h-full"
+                        style={
+                          isDesktop && !reducedMotion
+                            ? { transform: 'rotateY(180deg)' }
+                            : {
+                                transform: mobileOpen ? 'rotateY(0deg)' : 'rotateY(180deg)',
+                                transition: reducedMotion
+                                  ? 'none'
+                                  : 'transform 0.68s cubic-bezier(0.22, 1, 0.36, 1)',
+                              }
+                        }
+                      >
+                        {/* FRONT FACE — Crisp sunlit Lusion playing card (solid bg-white, zero blur) */}
+                        <article
+                          className={`flip-face relative flex h-full flex-col justify-between rounded-[14px] border bg-white px-5 py-6 text-[#0a0c10] shadow-[0_18px_40px_-24px_rgba(10,12,16,0.22)] transition-colors duration-300 sm:px-6 sm:py-7 ${
+                            isSecurity
+                              ? 'border-[#0097d9]/40 hover:border-[#0097d9]/80'
+                              : 'border-slate-900/14 hover:border-[#0097d9]/65'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="min-w-0">
+                                <span className="block font-mono text-[10px] font-semibold tracking-[0.2em] text-[#007eb5]">
+                                  {stage.step}
+                                </span>
+                                <span className="mt-1 block whitespace-nowrap font-display text-[14.5px] font-semibold uppercase leading-none tracking-[0.04em] text-[#0a0c10] sm:text-[15px]">
+                                  {stage.shortLabel}
+                                </span>
+                              </div>
+                              <StagePixelMark step={stage.step} variant="light" />
+                            </div>
+
+                            <h3 className="mt-4 font-display text-[13.5px] font-medium leading-snug tracking-[-0.01em] text-slate-500">
+                              {stage.title}
+                            </h3>
+
+                            <ul className="mt-4">
+                              {stage.points.map((point) => (
+                                <li
+                                  key={point}
+                                  className="card-dot-rule py-3.5 text-[13.5px] font-medium leading-snug text-[#0a0c10]"
+                                >
+                                  {point}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <div
+                            aria-hidden="true"
+                            className="mt-6 flex rotate-180 items-start justify-between gap-2 opacity-90"
+                          >
+                            <div className="min-w-0">
+                              <span className="block font-mono text-[10px] font-semibold tracking-[0.2em] text-[#007eb5]">
+                                {stage.step}
+                              </span>
+                              <span className="mt-1 block whitespace-nowrap font-display text-[14.5px] font-semibold uppercase leading-none tracking-[0.04em] text-[#0a0c10] sm:text-[15px]">
+                                {stage.shortLabel}
+                              </span>
+                            </div>
+                            <StagePixelMark step={stage.step} variant="light" />
+                          </div>
+                        </article>
+
+                        {/* BACK FACE — Bespoke sci-fi orbital artwork matched across all 5 stages */}
+                        <div
+                          aria-hidden="true"
+                          className={`flip-face flip-face-back overflow-hidden rounded-[14px] border bg-[#070a10] text-white shadow-[0_20px_46px_-22px_rgba(10,12,16,0.45)] ${
+                            isSecurity ? 'border-[#5cc8f5]/45' : 'border-white/15'
+                          }`}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={assetPath(STAGE_BACK_IMAGES[stage.step])}
+                            alt=""
+                            loading="eager"
+                            decoding="sync"
+                            className="h-full w-full object-cover object-center"
+                          />
+                          <div
+                            className="pointer-events-none absolute inset-0"
+                            style={{
+                              background:
+                                'linear-gradient(180deg, rgba(6,8,14,0.72) 0%, rgba(6,8,14,0.04) 24%, rgba(6,8,14,0) 70%, rgba(6,8,14,0.8) 100%)',
+                            }}
+                          />
+                          <div className="pointer-events-none absolute inset-3 flex flex-col justify-between border border-white/14 p-3.5 sm:inset-3.5 sm:p-4">
+                            <div className="flex items-start justify-between gap-2">
+                              <div>
+                                <span className="block font-mono text-[10px] font-semibold tracking-[0.22em] text-[#5cc8f5]">
+                                  {stage.step}
+                                </span>
+                                <span className="mt-1 block whitespace-nowrap font-display text-[13px] font-semibold uppercase leading-none tracking-[0.06em] text-white/95">
+                                  {stage.shortLabel}
+                                </span>
+                              </div>
+                              <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-[#5cc8f5] shadow-[0_0_8px_rgba(92,200,245,0.9)]" />
+                            </div>
+
+                            <div className="flex items-center justify-between border-t border-white/16 pt-2.5 font-mono text-[9.5px] uppercase tracking-[0.22em] text-slate-200/85">
+                              <span>STEP {stage.step}</span>
+                              <span className="font-semibold text-[#5cc8f5]">SCROLL</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

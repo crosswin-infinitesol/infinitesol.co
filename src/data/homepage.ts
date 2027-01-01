@@ -451,33 +451,73 @@ export const INTEGRATIONS = [
 export const DELIVERY_STAGES = [
   {
     step: '01',
-    title: 'Intent & spec inception',
+    shortLabel: 'INCEPTION',
+    title: 'Intent & specs',
     description:
-      'Clarify goals, constraints and testable acceptance criteria into structured specs before code begins.',
+      'Clarify goals, compliance scope, data privacy boundaries and testable acceptance criteria into structured specs before code begins.',
+    points: [
+      'Goals & outcomes',
+      'Risk & compliance scope',
+      'Acceptance criteria',
+      'Structured specs',
+      'Data privacy boundaries',
+    ],
   },
   {
     step: '02',
-    title: 'Context & architecture design',
+    shortLabel: 'ARCHITECTURE',
+    title: 'Context & design',
     description:
-      'Define ADRs, typed API contracts and scoped system boundaries shared by engineers and agents.',
+      'Define ADRs, typed API contracts, threat models and scoped system boundaries shared by engineers and agents.',
+    points: [
+      'ADRs & decisions',
+      'Typed API contracts',
+      'Threat modeling',
+      'System boundaries',
+      'Shared agent context',
+    ],
   },
   {
     step: '03',
-    title: 'Task decomposition & guardrails',
+    shortLabel: 'SECURITY',
+    title: 'Security & guardrails',
     description:
-      'Break work into bounded tasks with review gates, tool permissions and explicit human approvals.',
+      'Enforce bounded task scopes, least-privilege tool access, secret isolation, review gates and explicit human sign-off.',
+    points: [
+      'Bounded task scopes',
+      'Least-privilege tools',
+      'Secret & data isolation',
+      'Code review gates',
+      'Human sign-off',
+    ],
   },
   {
     step: '04',
-    title: 'Agent-assisted build & verification',
+    shortLabel: 'BUILD',
+    title: 'Build & verification',
     description:
-      'Implement rapidly with AI coding agents alongside automated unit, type and integration checks.',
+      'Implement rapidly with AI coding agents backed by automated unit, type, integration, SAST and dependency security checks.',
+    points: [
+      'AI coding agents',
+      'Unit & integration tests',
+      'Static & type checks',
+      'SAST & dependency scans',
+      'Security verification',
+    ],
   },
   {
     step: '05',
-    title: 'Release, telemetry & iteration',
+    shortLabel: 'RELEASE',
+    title: 'Release & telemetry',
     description:
-      'Ship transparently with living docs, monitoring and production feedback guiding the next cycle.',
+      'Ship via staged rollouts with living docs, audit logs, live monitoring and production feedback guiding the next cycle.',
+    points: [
+      'Staged rollouts',
+      'Living documentation',
+      'Audit logs & monitoring',
+      'Runtime telemetry',
+      'Feedback-led iteration',
+    ],
   },
 ];
 

@@ -28,10 +28,10 @@ export function HomePageClient() {
         {/* Full-viewport seamless dark -> white daylight morph veil */}
         <SolarHorizonTransition zIndex={15} />
 
-        {/* Unified sunlit white orbital-activity dock (transparent over seamless fixed veil) */}
+        {/* Unified sunlit white orbital-activity dock (overflow-x-clip keeps sticky card runway working) */}
         <div
           id="light-dock"
-          className="relative z-20 overflow-hidden bg-transparent text-[#0a0c10]"
+          className="relative z-20 overflow-x-clip bg-transparent text-[#0a0c10]"
         >
           <CornerSpaceAtmosphere />
           {/* Global subtle telemetry grid running cleanly through white sections */}
